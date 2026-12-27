@@ -9,23 +9,28 @@ import { continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfi
 export type Caption = { w: string; f: number }; // text as displayed, first frame
 
 const FONT = "CaptionFont";
+const FONT_AR = "CaptionFontArabic"; // Arabic captions: Almarai Bold, committed in public/fonts
 // Poppins metrics (units per em 1000): ascender 1050, x-height 548
 const EM_PER_XHEIGHT = 1 / 0.548, ASCENT = 1.05;
 export const CAPTION_TUNE = { xHeight: 36, baseline: 682, outline: 4, shadow: 2 }; // at 960 px frame height
+
+const loadFace = (family: string, file: string) =>
+  new FontFace(family, `url(${staticFile(file)})`).load().then((f) => {
+    (document.fonts as unknown as { add: (f: FontFace) => void }).add(f);
+  });
 
 export const useCaptionFont = () => {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const h = delayRender("caption font");
-    const face = new FontFace(FONT, `url(${staticFile("fonts/Poppins-Bold.ttf")})`);
-    face.load().then((f) => {
-      (document.fonts as unknown as { add: (f: FontFace) => void }).add(f);
-      setReady(true);
-      continueRender(h);
-    });
+    Promise.all([loadFace(FONT, "fonts/Poppins-Bold.ttf"), loadFace(FONT_AR, "fonts/Almarai-Bold.ttf")])
+      .then(() => { setReady(true); continueRender(h); })
+      .catch(() => { setReady(true); continueRender(h); });
   }, []);
   return ready;
 };
+
+const ARABIC = /[\u0600-\u06FF]/;
 
 export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
   const frame = useCurrentFrame();
@@ -35,9 +40,11 @@ export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
   for (const c of captions) if (c.f <= frame) word = c.w; else break;
   if (!ready || word === null) return null;
   const k = height / 960, size = CAPTION_TUNE.xHeight * EM_PER_XHEIGHT * k;
+  const arabic = ARABIC.test(word);
   const base: React.CSSProperties = {
     position: "absolute", left: 0, width, textAlign: "center", whiteSpace: "nowrap",
-    top: CAPTION_TUNE.baseline * k - ASCENT * size, fontFamily: FONT, fontSize: size, lineHeight: 1.4, fontWeight: 700,
+    top: CAPTION_TUNE.baseline * k - ASCENT * size, fontFamily: arabic ? FONT_AR : FONT, fontSize: size, lineHeight: 1.4, fontWeight: 700,
+    direction: arabic ? "rtl" : "ltr", unicodeBidi: "plaintext",
     WebkitTextStroke: `${CAPTION_TUNE.outline * 2 * k}px #000`, paintOrder: "stroke fill", letterSpacing: 0,
   };
   const s = CAPTION_TUNE.shadow * k;

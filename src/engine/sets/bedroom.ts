@@ -36,11 +36,11 @@ const plasterCanvas = (p: BedroomParams, seed: number) => {
   ctx.fillStyle = p.plaster; ctx.fillRect(0, 0, S, S);
   // mottling: a few soft patches a shade darker, then a grain overlay
   const a = new THREE.Color(p.plasterDark), c = new THREE.Color();
-  for (let i = 0; i < 26; i++) {
-    c.copy(a).lerp(new THREE.Color(p.plaster), r() * 0.7);
-    ctx.globalAlpha = 0.10 + r() * 0.14;
+  for (let i = 0; i < 90; i++) {
+    c.copy(a).lerp(new THREE.Color(p.plaster), r() * 0.5);
+    ctx.globalAlpha = 0.04 + r() * 0.06;
     ctx.fillStyle = "#" + c.getHexString();
-    const w = 40 + r() * 150, h = 30 + r() * 120;
+    const w = 14 + r() * 46, h = 10 + r() * 40;
     ctx.beginPath(); ctx.ellipse(r() * S, r() * S, w / 2, h / 2, r() * 3, 0, Math.PI * 2); ctx.fill();
   }
   // stains: low alpha, near the floor line and around the window

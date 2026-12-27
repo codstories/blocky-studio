@@ -137,7 +137,20 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
 
   // window in the back wall, right of centre, with a shutter panel ajar and the night outside
   const winX = WIN.x, winY0 = WIN.y0, winY1 = WIN.y1, winW = WIN.w;
-  const skyMat = new THREE.MeshStandardMaterial({ color: "#0c1a3a", emissive: new THREE.Color("#12244a"), emissiveIntensity: 0.9, roughness: 1 });
+  const skyCanvas = (() => {
+    const S = 256, { canvas, ctx } = makeCanvas(S), sr = rng(77);
+    const grd = ctx.createLinearGradient(0, 0, 0, S);
+    grd.addColorStop(0, "#081026"); grd.addColorStop(1, "#1e3d70");
+    ctx.fillStyle = grd; ctx.fillRect(0, 0, S, S);
+    for (let i = 0; i < 130; i++) {
+      const x = sr() * S, y = sr() * S * 0.8, rad = 0.4 + sr() * 1.1;
+      ctx.globalAlpha = 0.35 + sr() * 0.65; ctx.fillStyle = "#fdf6e6";
+      ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    return canvas;
+  })();
+  const skyMat = new THREE.MeshStandardMaterial({ map: toTexture(skyCanvas, [1, 1]), color: "#ffffff", emissive: new THREE.Color("#ffffff"), emissiveMap: toTexture(skyCanvas, [1, 1]), emissiveIntensity: 0.75, roughness: 1 });
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(winW, winY1 - winY0), skyMat);
   sky.position.set(winX, (winY0 + winY1) / 2, -D / 2 - 0.05); scene.add(sky);
   const frameMat = flat(p.woodDark, { roughness: 0.95 });

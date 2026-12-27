@@ -83,12 +83,12 @@ export function buildSky(p: SkyParams, radius = 9000): THREE.Mesh {
         }
         col = mix(uHaze, col, smoothstep(0.0, uHazeHeight, h));
         if (uStars > 0.0) {
-          vec2 sp = vec2(atan(d.z, d.x), asin(clamp(d.y, -1.0, 1.0))) * 60.0;
+          vec2 sp = vec2(atan(d.z, d.x), asin(clamp(d.y, -1.0, 1.0))) * 150.0;
           vec2 cell = floor(sp), f = fract(sp) - 0.5;
-          float on = step(0.86, hash(cell));
-          float dd = smoothstep(0.42, 0.0, length(f));
+          float on = step(0.88, hash(cell));
+          float dd = smoothstep(0.26, 0.02, length(f));
           float tw = 0.55 + 0.45 * hash(cell + 3.1);
-          col += vec3(1.0, 0.97, 0.9) * on * dd * tw * uStarBright * uStars * smoothstep(0.02, 0.25, d.y);
+          col += vec3(1.0, 0.97, 0.9) * on * dd * tw * uStarBright * uStars * smoothstep(0.02, 0.25, d.y) * 0.9;
         }
         if (uMoonSize > 0.0) {
           float md = dot(d, uMoonDir);

@@ -23,7 +23,6 @@ export class Engine {
   private stage: Stage;
   private composers = new Map<Stage, EffectComposer>();
   private update: (frame: number) => void;
-  private shadowFrame = Number.NaN;
   private sampleCount: (frame: number) => number;
 
   /** `scale` = supersampling factor: the GL canvas is scale x the output size and the host downsamples it */
@@ -38,9 +37,7 @@ export class Engine {
     // Asking for PCFShadowMap directly renders identically and stops a per-frame console flood that is very expensive
     // under software GL (every warning crosses the Chrome DevTools pipe).
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
-    // Sub-frame motion-blur samples all share one shadow map: shadows are re-rendered once per output frame, not once
-    // per sample. On a software rasteriser a 4096^2 shadow pass dominates the frame, so this is most of the win.
-    this.renderer.shadowMap.autoUpdate = false;
+
     const gl = this.renderer.getContext();
     const ext = gl.getExtension("WEBGL_debug_renderer_info");
     this.info = {
@@ -76,13 +73,6 @@ export class Engine {
 
   /** Draw the scene at time `frame` (may be fractional). Must depend on nothing but `frame`. */
   renderFrame(frame: number) {
-    // the shadow map is refreshed for the first sample of each whole frame and reused by the rest of that frame's
-    // motion-blur samples: their shadow positions differ by a fraction of a pixel, which the soft shadow hides
-    const whole = Math.floor(frame);
-    if (whole !== this.shadowFrame) {
-      this.shadowFrame = whole;
-      this.renderer.shadowMap.needsUpdate = true;
-    }
     this.update(frame);
     const s = this.stage;
     if (s.post) {

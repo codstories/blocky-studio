@@ -8,9 +8,12 @@ Reference implementation: `src/engine/sets/bedroom.ts` (hero frame in `projects/
 ## 1. Engine conventions
 
 - Units are studs. A character is 5 studs tall, the ground plane is `y = 0`, the street runs along `-Z`.
-- A set is a function `(scene: THREE.Scene, params, seed) => { spots?: [number, number, number][] }` registered in
-  `src/engine/sets/index.ts` with `sets.add("<name>", ...)`. Return every position a scene builder may put an actor or
-  a light on in `spots`; that is the only placement API.
+- A set is a function `(scene: THREE.Scene, params, seed)` registered in `src/engine/sets/index.ts` with
+  `sets.add("<name>", ...)`. It returns a `SetResult` - `{ vfx?: Vfx[]; spots?: [number, number, number][] }` - or
+  nothing at all. `spots` lists every position a scene builder may put an actor or a light on; that is the only
+  placement API. The engine normalises the return shape in `setResult()` (`src/engine/sets/index.ts`), so a bare
+  `Vfx[]`, a `SetResult`, and `undefined` are all accepted. Do not invent a fourth shape: if a set needs to return
+  something new, it goes on `SetResult` and every set gets it.
 - Frame: 1920x1080, 30 fps, vertical fov 47 by default (`Engine.makeCamera`, `src/engine/Engine.ts:55`).
 - Shadows: `PCFShadowMap` only (`PCFSoftShadowMap` does not exist in this three.js build). Never set
   `renderer.shadowMap.autoUpdate = false`; it hides cast-shadow-only geometry such as hair and hats.

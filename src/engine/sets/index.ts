@@ -12,9 +12,20 @@ import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 import { buildBedroom, BEDROOM_DEFAULTS, type BedroomParams } from "./bedroom";
+import { buildEgyptianFlat, EGYPTIAN_FLAT_DEFAULTS, type EgyptianFlatParams } from "./egyptianFlat";
 
-/** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
-export type SetBuilder = (scene: THREE.Scene, params: Record<string, unknown>, seed: number) => void | Vfx[];
+/** a set may return effects it placed itself (e.g. flames on its fire bowls) and the positions a scene builder may
+ *  put an actor or a light on. Both are optional: a set that returns nothing is valid. */
+export type SetResult = { vfx?: Vfx[]; spots?: [number, number, number][] };
+export type SetBuilder = (scene: THREE.Scene, params: Record<string, unknown>, seed: number) => void | Vfx[] | SetResult;
+
+/** normalise the three accepted return shapes (nothing, a bare Vfx array, or a result object) in one place, so a set
+ *  never has to invent its own convention and reel.ts never has to guess. */
+export const setResult = (r: void | Vfx[] | SetResult): { vfx: Vfx[]; spots: [number, number, number][] } => {
+  if (!r) return { vfx: [], spots: [] };
+  if (Array.isArray(r)) return { vfx: r, spots: ((r as Vfx[] & { spots?: [number, number, number][] }).spots ?? []) };
+  return { vfx: r.vfx ?? [], spots: r.spots ?? [] };
+};
 export const sets = new Registry<SetBuilder>("set");
 
 sets.add("tabletPlaza", (scene, p) => buildTabletPlaza(scene, { ...(plazaDefaults as unknown as TabletPlazaParams), ...p }));
@@ -48,6 +59,10 @@ sets.add("kitchen", (scene, p) => {
 sets.add("bedroom", (scene, p) => {
   const q = p as Partial<BedroomParams>;
   buildBedroom(scene, { ...BEDROOM_DEFAULTS, ...q, clock: { ...BEDROOM_DEFAULTS.clock, ...q.clock }, rug: { ...BEDROOM_DEFAULTS.rug, ...q.rug } });
+});
+sets.add("egyptianFlat", (scene, p, seed) => {
+  const q = p as Partial<EgyptianFlatParams>;
+  return buildEgyptianFlat(scene, { ...EGYPTIAN_FLAT_DEFAULTS, ...q }, seed);
 });
 sets.add("fireCourtyard", (scene, p, seed) => buildCourtyard(scene, { ...FIRE_COURTYARD, ...(p as Partial<CourtyardParams>) }, seed));
 sets.add("waterCourtyard", (scene, p, seed) => buildCourtyard(scene, { ...WATER_COURTYARD, ...(p as Partial<CourtyardParams>) }, seed));

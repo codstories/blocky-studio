@@ -11,7 +11,7 @@ import { cameraSpeed, evalCamera } from "../camera/eval";
 import { evalStep } from "../core/ease";
 import { programs, type Engine, type Stage } from "../Engine";
 import { applyLook, contactShadow, looks } from "../looks";
-import { sets } from "../sets";
+import { sets, setResult } from "../sets";
 import { buildCrowd } from "../avatar/crowd";
 import { vfx } from "../vfx";
 import { hash01 } from "../core/rng";
@@ -31,10 +31,11 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   const look = { ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>;
   const focus = spec.actors[0] ? new THREE.Vector3(spec.actors[0].pos[0], 2, spec.actors[0].pos[1]) : new THREE.Vector3(0, 2, 0);
   applyLook(scene, look, spec.shadow ? new THREE.Vector3(...spec.shadow.focus) : focus, spec.shadow?.extent ?? 14);
-  const setFx = sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13) ?? [];
+  const setOut = setResult(sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13));
+  const setFx = setOut.vfx;
   // a look may ask for real lights at the set's fire bowls: warm pools on the ground with a falloff ring
   if (look.pools) {
-    const spots = (setFx as { bowlSpots?: [number, number, number][] }).bowlSpots ?? [];
+    const spots = setOut.spots;
     for (const [bx, by, bz] of spots) {
       const pl = new THREE.PointLight(new THREE.Color(look.pools.color ?? "#ffb066"), look.pools.intensity, look.pools.distance, 2);
       pl.position.set(bx, look.pools.y ?? by + 0.2, bz);

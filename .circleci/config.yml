@@ -1,5 +1,19 @@
 version: 2.1
 
+parameters:
+  start_frame:
+    type: integer
+    default: 88
+  end_frame:
+    type: integer
+    default: 97
+  props:
+    type: string
+    default: projects/example/final.json
+  concurrency:
+    type: integer
+    default: 2
+
 jobs:
   render-shard:
     docker:
@@ -8,16 +22,12 @@ jobs:
     parameters:
       start_frame:
         type: integer
-        default: 88
       end_frame:
         type: integer
-        default: 97
       props:
         type: string
-        default: projects/example/final.json
       concurrency:
         type: integer
-        default: 2
     steps:
       - checkout
       - run:
@@ -35,12 +45,12 @@ jobs:
           name: Render shard
           command: |
             mkdir -p out
-            npx remotion render src/index.ts Final out/seg_<< pipeline.parameters.start_frame >>_<< pipeline.parameters.end_frame >>.mp4 \
-              --props=<< pipeline.parameters.props >> \
-              --frames=<< pipeline.parameters.start_frame >>-<< pipeline.parameters.end_frame >> \
+            npx remotion render src/index.ts Final out/seg_<< parameters.start_frame >>_<< parameters.end_frame >>.mp4 \
+              --props=<< parameters.props >> \
+              --frames=<< parameters.start_frame >>-<< parameters.end_frame >> \
               --muted --codec=h264 --crf=18 --pixel-format=yuv420p \
               --gl=swangle --bundle-cache=false \
-              --concurrency=<< pipeline.parameters.concurrency >> --timeout=300000
+              --concurrency=<< parameters.concurrency >> --timeout=300000
       - store_artifacts:
           path: out
           destination: segment
@@ -48,4 +58,8 @@ jobs:
 workflows:
   shard:
     jobs:
-      - render-shard
+      - render-shard:
+          start_frame: << pipeline.parameters.start_frame >>
+          end_frame: << pipeline.parameters.end_frame >>
+          props: << pipeline.parameters.props >>
+          concurrency: << pipeline.parameters.concurrency >>

@@ -217,8 +217,8 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   clockBody.castShadow = true; scene.add(clockBody);
   const display = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.4), new THREE.MeshStandardMaterial({ color: "#2a0806", emissive: new THREE.Color(p.clock.color), emissiveIntensity: 2.6 * p.clock.glow, roughness: 0.5 }));
   display.position.set(night.position.x, 2.5, night.position.z + 0.36); scene.add(display);
-  const clockLight = new THREE.PointLight(new THREE.Color(p.clock.color), 4 * p.clock.glow, 5.5, 2);
-  clockLight.position.set(night.position.x, 2.6, night.position.z + 0.8); scene.add(clockLight);
+  const clockLight = new THREE.PointLight(new THREE.Color(p.clock.color), 1.6 * p.clock.glow, 3.6, 2);
+  clockLight.position.set(night.position.x, 2.55, night.position.z + 0.55); scene.add(clockLight);
 
   // wardrobe on the right wall
   const ward = new THREE.Group();

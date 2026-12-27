@@ -8,7 +8,7 @@
     "id": "night_stair",
     "frames": 2,
     "set": "stairStreet",
-    "look": "NIGHT_STARS",
+    "look": "INTERIOR_NIGHT",
     "actors": [],
     "camera": {
      "fov": 47,

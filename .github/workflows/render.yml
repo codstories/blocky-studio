@@ -2,6 +2,16 @@ name: Render example video
 
 on:
   workflow_dispatch:
+    inputs:
+      concurrency:
+        description: Remotion concurrency (tabs)
+        default: "2"
+      timeout_ms:
+        description: Per-frame render timeout in milliseconds
+        default: "300000"
+      props:
+        description: Props file for the Final composition
+        default: projects/example/final.json
 
 jobs:
   render:
@@ -29,9 +39,9 @@ jobs:
         run: npm ci
 
       - name: Render
-        run: npx remotion render src/index.ts Final out/video.mp4 --props=projects/example/final.json --gl=swangle --concurrency=2
+        run: npx remotion render src/index.ts Final out/video.mp4 --props=${{ inputs.props }} --gl=swangle --concurrency=${{ inputs.concurrency }} --timeout=${{ inputs.timeout_ms }}
 
       - uses: actions/upload-artifact@v4
         with:
-          name: blocky-video
+          name: blocky-video-${{ inputs.concurrency }}x
           path: out/video.mp4

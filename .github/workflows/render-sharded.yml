@@ -3,9 +3,12 @@ name: Render sharded
 on:
   workflow_dispatch:
     inputs:
-      shards:
-        description: Number of parallel segment jobs
-        default: "3"
+      min_frames:
+        description: Scenes shorter than this merge into their neighbour
+        default: "8"
+      max_frames:
+        description: Longest frame range one job may take (split if a scene is longer)
+        default: "600"
       start_frame:
         description: First frame of the range (inclusive)
         default: "0"
@@ -29,29 +32,66 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
+      - uses: actions/checkout@v4
+
       - id: plan
-        name: Split the frame range
+        name: Split on scene boundaries
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os, math
-          shards = int(os.environ["SHARDS"]); a = int(os.environ["START"]); b = int(os.environ["END"])
-          total = b - a + 1
-          per = math.ceil(total / shards)
+          import json, os, sys, math
+          props = json.load(open(os.environ["PROPS"]))
+          shots = props["shots"]["shots"]
+          a, b = int(os.environ["START"]), int(os.environ["END"])
+          lo, hi = int(os.environ["MIN"]), int(os.environ["MAX"])
+          # absolute frame range of every scene in the composition
+          scenes, acc = [], 0
+          for i, sh in enumerate(shots):
+              n = int(sh["frames"])
+              scenes.append({"name": sh.get("id", f"scene{i}"), "start": acc, "end": acc + n - 1})
+              acc += n
+          total_frames = acc
+          b = min(b, total_frames - 1)
+          # clip to the requested window and drop scenes outside it
+          clipped = []
+          for sc in scenes:
+              s0, e0 = max(sc["start"], a), min(sc["end"], b)
+              if s0 <= e0:
+                  clipped.append({"name": sc["name"], "start": s0, "end": e0})
+          # merge scenes that are too short to be worth a job into their neighbour
+          merged = []
+          for sc in clipped:
+              if merged and (sc["end"] - sc["start"] + 1) < lo:
+                  merged[-1]["end"] = sc["end"]
+                  merged[-1]["name"] += "+" + sc["name"]
+              elif merged and (merged[-1]["end"] - merged[-1]["start"] + 1) < lo:
+                  merged[-1]["end"] = sc["end"]
+                  merged[-1]["name"] += "+" + sc["name"]
+              else:
+                  merged.append(dict(sc))
+          # a scene longer than one job may take is cut into equal parts
           rows = []
-          for i in range(shards):
-              s = a + i * per
-              e = min(b, s + per - 1)
-              if s > b:
-                  break
-              rows.append({"index": f"{i:02d}", "start": s, "end": e})
+          for sc in merged:
+              n = sc["end"] - sc["start"] + 1
+              parts = max(1, math.ceil(n / hi))
+              size = math.ceil(n / parts)
+              for k in range(parts):
+                  s0 = sc["start"] + k * size
+                  e0 = min(sc["end"], s0 + size - 1)
+                  if s0 > e0:
+                      continue
+                  rows.append({"index": f"{len(rows):02d}", "start": s0, "end": e0,
+                               "scene": sc["name"] + (f" part {k+1}/{parts}" if parts > 1 else "")})
           print("matrix=" + json.dumps({"include": rows}))
-          import sys
-          print(f"total frames {total} over {len(rows)} shards", file=sys.stderr)
+          for r in rows:
+              print(f'  {r["index"]}  {r["scene"]:<24} frames {r["start"]}-{r["end"]}  ({r["end"]-r["start"]+1})', file=sys.stderr)
+          print(f'{len(rows)} jobs over {b - a + 1} frames of {total_frames}', file=sys.stderr)
           PY
         env:
-          SHARDS: ${{ inputs.shards }}
+          PROPS: ${{ inputs.props }}
           START: ${{ inputs.start_frame }}
           END: ${{ inputs.end_frame }}
+          MIN: ${{ inputs.min_frames }}
+          MAX: ${{ inputs.max_frames }}
 
   audio:
     needs: plan

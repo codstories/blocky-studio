@@ -13,7 +13,7 @@
       "lit": 0.6
      }
     },
-    "look": "DUSK_MAGENTA",
+    "look": "DUSK_MAGENTA_CINE",
     "actors": [
      {
       "character": "pip",
@@ -90,7 +90,7 @@
       "lit": 0.6
      }
     },
-    "look": "DUSK_MAGENTA",
+    "look": "DUSK_MAGENTA_CINE",
     "actors": [
      {
       "character": "pip",
@@ -169,7 +169,7 @@
     "setParams": {
      "chairs": []
     },
-    "look": "INTERIOR_NEUTRAL",
+    "look": "INTERIOR_NEUTRAL_CINE",
     "actors": [
      {
       "character": "nana",
@@ -277,7 +277,7 @@
     "setParams": {
      "chairs": []
     },
-    "look": "INTERIOR_NEUTRAL",
+    "look": "INTERIOR_NEUTRAL_CINE",
     "actors": [
      {
       "character": "pip",

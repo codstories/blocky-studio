@@ -1,0 +1,37 @@
+name: Render example video
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install headless Chrome libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 \
+            libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 \
+            || true
+          sudo apt-get install -y -qq --no-install-recommends libasound2t64 \
+            || sudo apt-get install -y -qq --no-install-recommends libasound2 \
+            || true
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Render
+        run: npx remotion render src/index.ts Final out/video.mp4 --props=projects/example/final.json --gl=swangle --concurrency=2
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blocky-video
+          path: out/video.mp4

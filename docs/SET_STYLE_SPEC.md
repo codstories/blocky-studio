@@ -63,7 +63,7 @@ Day exterior - `DAY_HIGHKEY`: hemi `#ffffff`/`#c8d2dc` 2.7, key `#fffdf5` 2.0 fr
 saturation 1.22, vignette 0.
 Night - `NIGHT_STARS`: sky with star field (`stars 1.0, starBright 1.0`) and a moon (`size 0.022`), hemi `#6e9cd8`
 over `#34364a` at 1.75, dim cool key `#a8c4ee` 0.55, bloom 0.42/0.86, exposure 1.3, saturation 1.24, vignette 0.
-Night interiors reuse `NIGHT_STARS` light levels plus one warm point light per practical source (clock, lamp, screen):
+Night interiors use `INTERIOR_NIGHT` (dim cool ambient, exposure 1.0, bloom threshold 1.0 so practicals glow without clipping) plus one warm point light per practical source (clock, lamp, screen):
 `PointLight(#ffb066, intensity 60-130, distance 20-38, decay 2)`, never a shadow-casting point light.
 A set may override lights per shot with `lookOverrides.lights` (see `projects/example-ar/final_highkey.json`, shot 3).
 

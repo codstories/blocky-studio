@@ -135,6 +135,8 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
     const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.22), frameMat);
     b.position.set(x, y, -D / 2 + 0.18); b.castShadow = true; scene.add(b);
   }
+  const outside = new THREE.PointLight(new THREE.Color("#ffb066"), 90, 26, 2);
+  outside.position.set(winX - 2.2, 6.2, -D / 2 - 3.4); scene.add(outside);
   const shutter = new THREE.Mesh(new THREE.BoxGeometry(winW / 2, winY1 - winY0, 0.16), flat(p.wood, { roughness: 0.92 }));
   shutter.position.set(winX - winW / 4 - 0.1, (winY0 + winY1) / 2, -D / 2 + 0.42);
   shutter.rotation.y = -0.55; shutter.castShadow = true; scene.add(shutter);

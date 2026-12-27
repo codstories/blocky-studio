@@ -10,7 +10,8 @@
     "set": "fireStreet",
     "setParams": {
      "houses": {
-      "lit": 0.6
+      "lit": 0.6,
+      "glow": 1.0
      }
     },
     "look": "NIGHT_STARS",
@@ -87,7 +88,8 @@
     "set": "fireStreet",
     "setParams": {
      "houses": {
-      "lit": 0.6
+      "lit": 0.6,
+      "glow": 1.0
      }
     },
     "look": "NIGHT_STARS",
@@ -385,7 +387,8 @@
     "setParams": {
      "flames": false,
      "houses": {
-      "lit": 0.05
+      "lit": 0.05,
+      "glow": 1.0
      }
     },
     "look": "NIGHT_STARS",
@@ -457,7 +460,8 @@
     "setParams": {
      "flames": false,
      "houses": {
-      "lit": 0.05
+      "lit": 0.05,
+      "glow": 1.0
      }
     },
     "look": "NIGHT_STARS",

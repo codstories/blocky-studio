@@ -20,7 +20,7 @@ export type TownStreetParams = {
     /** the right-hand row may stand further out and start further away than the left one */
     rightX?: number; rightZ0?: number;
     width: [number, number]; depth: number; height: [number, number]; roof: [number, number];
-    wall: string; wallDark: string; roofColor: string; roofDark: string; window: string; windowLit: string; lit: number; trim: string;
+    wall: string; wallDark: string; roofColor: string; roofDark: string; window: string; windowLit: string; lit: number; trim: string; /** emissive strength of the lit windows, 0 = painted on only */ glow?: number;
   };
   kerb: { x: number; height: number; color: string } | null;
   bowls: { x: number; z0: number; z1: number; step: number; pedestal: string; bowl: string; scale?: number } | null;
@@ -106,7 +106,25 @@ const facade = (h: TownStreetParams["houses"], stone: ReturnType<typeof wallSton
       ctx.fillStyle = r() < h.lit ? h.windowLit : h.window; ctx.fillRect(x, y, ww, wh);
       flat(x - 4, y - 4, ww + 8, wh + 8, 0.2); // the opening sits back in the wall
     }
-  return reliefMaterial(canvas, height, { repeat, strength: 3, cavity: 0.3, roughness: 0.85 });
+  const mat = reliefMaterial(canvas, height, { repeat, strength: 3, cavity: 0.3, roughness: 0.85 });
+  // lit windows also glow: an emissive map that is black except the warm panes and a soft spill around them
+  const { canvas: ecan, ctx: ectx } = makeCanvas(S);
+  ectx.fillStyle = "#000000"; ectx.fillRect(0, 0, S, S);
+  const er = rng(seed * 3 + 1); // same sequence as the albedo pass, so the same windows light up
+  for (let a = 0; a < cols; a++)
+    for (let b = 0; b < rows; b++) {
+      const w = S / cols, hh = S / rows, ww = w * 0.24, wh = hh * 0.34, x = a * w + (w - ww) / 2, y = b * hh + hh * 0.3;
+      if (!(er() < h.lit)) continue;
+      const cx = x + ww / 2, cy = y + wh / 2, rad = Math.max(ww, wh) * 2.4;
+      const grd = ectx.createRadialGradient(cx, cy, 1, cx, cy, rad);
+      grd.addColorStop(0, "rgba(255,186,110,0.55)"); grd.addColorStop(0.45, "rgba(255,170,96,0.18)"); grd.addColorStop(1, "rgba(255,160,90,0)");
+      ectx.fillStyle = grd; ectx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+      ectx.fillStyle = "#ffd9a0"; ectx.fillRect(x, y, ww, wh);
+    }
+  mat.emissive = new THREE.Color("#ffffff");
+  mat.emissiveMap = toTexture(ecan, repeat);
+  mat.emissiveIntensity = h.glow ?? 0;
+  return mat;
 };
 
 export const buildTownStreet = (scene: THREE.Scene, p: TownStreetParams) => {
@@ -144,6 +162,67 @@ export const buildTownStreet = (scene: THREE.Scene, p: TownStreetParams) => {
       g.position.set(sx * (hx + h.depth / 2 + r() * 2.5), 0, z - w / 2); // separate buildings, slightly staggered
       scene.add(g);
       z -= w + h.gap; i++;
+    }
+  }
+
+  // small static dressing: cheap boxes and cylinders that give the street readable objects at phone size
+  {
+    const wood = new THREE.MeshStandardMaterial({ color: "#6b4a30", roughness: 0.9 });
+    const woodDark = new THREE.MeshStandardMaterial({ color: "#49321f", roughness: 0.95 });
+    const metal = new THREE.MeshStandardMaterial({ color: "#3a3a42", roughness: 0.6, metalness: 0.45 });
+    const red = new THREE.MeshStandardMaterial({ color: "#8a3a32", roughness: 0.85 });
+    const green = new THREE.MeshStandardMaterial({ color: "#3f6b4a", roughness: 0.85 });
+    const put = (o: THREE.Object3D, x: number, y: number, z: number, ry = 0) => {
+      o.position.set(x, y, z); o.rotation.y = ry; o.castShadow = true; o.receiveShadow = true; scene.add(o); return o;
+    };
+    const kerbX = p.kerb ? -p.kerb.x + 1.6 : -6;
+    const kind = ["barrel", "crate", "bin", "bench", "cart", "sacks", "post"];
+    let dz = p.houses.z0 - 9;
+    for (let i = 0; dz > p.houses.z1 + 10; i++, dz -= 7 + r() * 7) {
+      const k = kind[Math.floor(r() * kind.length)], x = kerbX - 0.4 - r() * 2.2, ry = r() * Math.PI * 2;
+      if (k === "barrel") {
+        const b = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.8, 1.9, 10), wood);
+        const band = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.88, 0.18, 10), metal); band.position.y = 0.6;
+        const band2 = band.clone(); band2.position.y = -0.6;
+        const grp = new THREE.Group(); grp.add(b, band, band2); put(grp, x, 0.95, dz, ry);
+      } else if (k === "crate") {
+        put(new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.2, 1.5), woodDark), x, 0.6, dz, ry);
+        put(new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.9, 1.1), wood), x + 0.35, 1.65, dz - 0.2, ry + 0.5);
+      } else if (k === "bin") {
+        const bin = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.62, 1.7, 9), metal);
+        const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.82, 0.16, 9), red); lid.position.y = 0.9;
+        const grp = new THREE.Group(); grp.add(bin, lid); put(grp, x, 0.85, dz, ry);
+      } else if (k === "bench") {
+        const seat = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.22, 0.9), wood); seat.position.y = 1.0;
+        const back = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.9, 0.18), wood); back.position.set(0, 1.5, -0.36);
+        const grp = new THREE.Group(); grp.add(seat, back);
+        for (const dx of [-1.2, 1.2]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.0, 0.7), metal); leg.position.set(dx, 0.5, 0); grp.add(leg); }
+        put(grp, x, 0, dz, ry);
+      } else if (k === "cart") {
+        const bed = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.35, 1.9), wood); bed.position.y = 1.15;
+        const side = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.7, 0.14), woodDark); side.position.set(0, 1.5, 0.9);
+        const grp = new THREE.Group(); grp.add(bed, side);
+        for (const dx of [-1.1, 1.1]) { const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.16, 12), woodDark); wheel.rotation.x = Math.PI / 2; wheel.position.set(dx, 0.85, 0); grp.add(wheel); }
+        const shaft = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.14, 0.14), woodDark); shaft.position.set(3.0, 1.1, 0); grp.add(shaft);
+        put(grp, x, 0, dz, ry);
+      } else if (k === "sacks") {
+        for (let n = 0; n < 3; n++) {
+          const sack = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 6), n % 2 ? green : wood);
+          sack.scale.set(1, 1.25, 1); put(sack, x + n * 0.9 - 0.9, 0.68, dz + (n % 2) * 0.5, r() * 3);
+        }
+      } else {
+        put(new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 6.5, 8), metal), x, 3.25, dz);
+        put(new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.14, 0.14), metal), x + 0.7, 6.3, dz);
+        const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.7), new THREE.MeshStandardMaterial({ color: "#ffcf8a", emissive: new THREE.Color("#ffb060"), emissiveIntensity: 1.6, roughness: 0.6 }));
+        put(lamp, x + 1.35, 5.8, dz);
+      }
+    }
+    const wire = new THREE.MeshStandardMaterial({ color: "#22242c", roughness: 0.8 });
+    for (let i = 0; i < 7; i++) {
+      const zz = p.houses.z0 - 12 - i * 18 - r() * 6, y = 8.2 + r() * 1.6, len = 26 + r() * 10;
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, len, 4), wire);
+      w.rotation.z = Math.PI / 2; w.rotation.y = 0.25 + r() * 0.2; w.position.set(-p.houses.x + 1.5, y, zz);
+      scene.add(w);
     }
   }
 

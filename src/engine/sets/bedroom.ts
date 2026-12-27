@@ -112,8 +112,18 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   ceil.rotation.x = Math.PI / 2; ceil.position.y = H; scene.add(ceil);
 
   // walls: back (-Z), left (-X), right (+X)
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.5), wallMat(W, H));
-  backWall.position.set(0, H / 2, -D / 2); backWall.receiveShadow = true; scene.add(backWall);
+  // the back wall is built in four pieces so the window is a real opening onto the night, not a frame on plaster
+  const WIN = { x: 2.6, y0: 4.2, y1: 7.4, w: 3.6 };
+  const wallPiece = (w: number, hh: number, x: number, y: number) => {
+    if (w <= 0.01 || hh <= 0.01) return;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, hh, 0.5), wallMat(w, hh));
+    m.position.set(x, y, -D / 2); m.receiveShadow = true; m.castShadow = true; scene.add(m);
+  };
+  const wx0 = WIN.x - WIN.w / 2, wx1 = WIN.x + WIN.w / 2;
+  wallPiece(wx0 + W / 2, H, (wx0 - W / 2) / 2, H / 2);
+  wallPiece(W / 2 - wx1, H, (wx1 + W / 2) / 2, H / 2);
+  wallPiece(WIN.w, WIN.y0, WIN.x, WIN.y0 / 2);
+  wallPiece(WIN.w, H - WIN.y1, WIN.x, (WIN.y1 + H) / 2);
   for (const s of [-1, 1]) {
     const wl = new THREE.Mesh(new THREE.BoxGeometry(0.5, H, D), wallMat(D, H));
     wl.position.set(s * W / 2, H / 2, 0); wl.receiveShadow = true; scene.add(wl);
@@ -126,7 +136,7 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   }
 
   // window in the back wall, right of centre, with a shutter panel ajar and the night outside
-  const winX = 2.6, winY0 = 4.2, winY1 = 7.4, winW = 3.6;
+  const winX = WIN.x, winY0 = WIN.y0, winY1 = WIN.y1, winW = WIN.w;
   const skyMat = new THREE.MeshStandardMaterial({ color: "#0c1a3a", emissive: new THREE.Color("#12244a"), emissiveIntensity: 0.9, roughness: 1 });
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(winW, winY1 - winY0), skyMat);
   sky.position.set(winX, (winY0 + winY1) / 2, -D / 2 - 0.05); scene.add(sky);
@@ -194,7 +204,7 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   clockBody.castShadow = true; scene.add(clockBody);
   const display = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.4), new THREE.MeshStandardMaterial({ color: "#2a0806", emissive: new THREE.Color(p.clock.color), emissiveIntensity: 2.6 * p.clock.glow, roughness: 0.5 }));
   display.position.set(night.position.x, 2.5, night.position.z + 0.36); scene.add(display);
-  const clockLight = new THREE.PointLight(new THREE.Color(p.clock.color), 8 * p.clock.glow, 7, 2);
+  const clockLight = new THREE.PointLight(new THREE.Color(p.clock.color), 4 * p.clock.glow, 5.5, 2);
   clockLight.position.set(night.position.x, 2.6, night.position.z + 0.8); scene.add(clockLight);
 
   // wardrobe on the right wall

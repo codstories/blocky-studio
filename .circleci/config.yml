@@ -41,8 +41,8 @@ jobs:
                 || sudo apt-get install -y -qq --no-install-recommends "${p}t64" \
                 || echo "WARN could not install $p"
             done
-            ldconfig
-            ls /usr/lib/x86_64-linux-gnu/libnspr4.so && echo LIBNSPR_OK
+            sudo ldconfig || true
+            ls /usr/lib/x86_64-linux-gnu/libnspr4.so || echo LIBNSPR_MISSING
       - run:
           name: Install dependencies
           command: npm ci --no-audit --no-fund

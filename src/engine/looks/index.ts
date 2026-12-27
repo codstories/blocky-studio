@@ -13,6 +13,8 @@ export type LookPreset = {
     key: { color: string; intensity: number; from: [number, number, number]; shadow?: boolean };
   };
   post: PostParams;
+  /** real point lights at the set's fire bowls: a pool of light on the ground with a falloff ring */
+  pools?: { color?: string; intensity: number; distance: number; y?: number };
 };
 export const looks = new Registry<LookPreset>("look");
 
@@ -57,6 +59,11 @@ looks.add("INTERIOR_HIGHKEY", {"sky": {"top": "#ffffff", "horizon": "#f4f7fb", "
 /** NIGHT_HIGHKEY: the same flat, bright, saturated treatment as the reference, kept at night so the story's
  *  lanterns still read as night: deep blue sky, cool even fill, warm lamp glow, no haze, no vignette. */
 looks.add("NIGHT_HIGHKEY", {"sky": {"top": "#1b4a86", "horizon": "#5a92cc", "gradientHeight": 0.5, "haze": "#6fa3d8", "hazeHeight": 0.03, "cloudLight": "#7aa6d6", "cloudDark": "#2e558a", "cloudCover": 0.3, "cloudScale": 1.2, "cloudSeed": 4}, "fog": {"color": "#4a7cb4", "density": 0.0011}, "lights": {"hemi": {"sky": "#a8c8ec", "ground": "#7a6a58", "intensity": 2.4}, "key": {"color": "#ffe8c8", "intensity": 1.5, "from": [-0.45, 0.85, 0.5], "shadow": true}}, "post": {"toneMapping": "none", "exposure": 1.16, "bloom": {"strength": 0.32, "radius": 0.7, "threshold": 0.9}, "ao": {"radius": 1.2, "intensity": 0.9}, "grade": {"saturation": 1.26, "contrast": 1.02, "lift": [0.02, 0.03, 0.06], "gain": [1.0, 1.0, 1.04], "gamma": 1.0, "vignette": 0}}});
+
+/** NIGHT_STARS: the night look of the second reference. Deep navy sky with a star field and a moon, cool blue
+ *  ambient so shadows read blue, warm point lights in the fire bowls pooling on the cobbles, saturation kept,
+ *  no vignette. Dark, not murky. */
+looks.add("NIGHT_STARS", {"sky": {"top": "#0a1636", "horizon": "#1e3d70", "gradientHeight": 0.55, "haze": "#26456f", "hazeHeight": 0.03, "cloudLight": "#2c4d7e", "cloudDark": "#12224a", "cloudCover": 0.12, "cloudScale": 1.1, "cloudSeed": 5, "stars": 1.0, "starBright": 1.0, "moon": {"dir": [-0.35, 0.5, -0.8], "size": 0.022, "color": "#f6f2e2"}}, "fog": {"color": "#16305a", "density": 0.0016}, "lights": {"hemi": {"sky": "#5e8ccc", "ground": "#2a2c3e", "intensity": 1.45}, "key": {"color": "#a8c4ee", "intensity": 0.55, "from": [0.4, 0.85, 0.35], "shadow": true}}, "pools": {"color": "#ffae5c", "intensity": 60, "distance": 26, "y": 2.4}, "post": {"toneMapping": "none", "exposure": 1.3, "bloom": {"strength": 0.5, "radius": 0.72, "threshold": 0.78}, "ao": {"radius": 1.2, "intensity": 0.9}, "grade": {"saturation": 1.24, "contrast": 1.03, "lift": [0.008, 0.012, 0.028], "gain": [1.02, 1.0, 1.02], "gamma": 1.0, "vignette": 0}}});
 
 /** add sky, fog and lights to a scene. The shadow box is fitted once around `focus` (never per frame). */
 export const applyLook = (scene: THREE.Scene, look: LookPreset, focus = new THREE.Vector3(0, 2, 0), shadowExtent = 14) => {

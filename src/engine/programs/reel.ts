@@ -32,6 +32,15 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   const focus = spec.actors[0] ? new THREE.Vector3(spec.actors[0].pos[0], 2, spec.actors[0].pos[1]) : new THREE.Vector3(0, 2, 0);
   applyLook(scene, look, spec.shadow ? new THREE.Vector3(...spec.shadow.focus) : focus, spec.shadow?.extent ?? 14);
   const setFx = sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13) ?? [];
+  // a look may ask for real lights at the set's fire bowls: warm pools on the ground with a falloff ring
+  if (look.pools) {
+    const spots = (setFx as { bowlSpots?: [number, number, number][] }).bowlSpots ?? [];
+    for (const [bx, by, bz] of spots) {
+      const pl = new THREE.PointLight(new THREE.Color(look.pools.color ?? "#ffb066"), look.pools.intensity, look.pools.distance, 2);
+      pl.position.set(bx, look.pools.y ?? by + 0.2, bz);
+      scene.add(pl);
+    }
+  }
   const actors = spec.actors.map((a) => {
     const def = CAST[a.character];
     if (!def) throw new Error(`shot ${spec.id}: unknown character "${a.character}". Known: ${Object.keys(CAST).join(", ")}`);

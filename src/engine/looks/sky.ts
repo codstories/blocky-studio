@@ -14,6 +14,11 @@ export interface SkyParams {
   cloudCover: number;
   cloudScale: number;
   cloudSeed: number;
+  /** star field strength (0 = none). Points are hashed over the sky direction. */
+  stars?: number;
+  starBright?: number;
+  /** a moon disc: direction the moon sits in, angular radius in radians, colour */
+  moon?: { dir: [number, number, number]; size: number; color: string };
 }
 
 /** Procedural sky dome: vertical gradient + horizon haze + fBm clouds projected on a flat cloud layer. */
@@ -33,6 +38,11 @@ export function buildSky(p: SkyParams, radius = 9000): THREE.Mesh {
       uCover: { value: p.cloudCover },
       uScale: { value: p.cloudScale },
       uSeed: { value: p.cloudSeed },
+      uStars: { value: p.stars ?? 0 },
+      uStarBright: { value: p.starBright ?? 1 },
+      uMoonDir: { value: new THREE.Vector3(...(p.moon?.dir ?? [0, 1, 0])).normalize() },
+      uMoonSize: { value: p.moon?.size ?? 0 },
+      uMoonColor: { value: new THREE.Color(p.moon?.color ?? "#ffffff") },
     },
     vertexShader: /* glsl */ `
       varying vec3 vDir;
@@ -46,6 +56,8 @@ export function buildSky(p: SkyParams, radius = 9000): THREE.Mesh {
       varying vec3 vDir;
       uniform vec3 uTop, uHorizon, uHaze, uCloudLight, uCloudDark;
       uniform float uGradientHeight, uHazeHeight, uCover, uScale, uSeed;
+      uniform float uStars, uStarBright, uMoonSize;
+      uniform vec3 uMoonDir, uMoonColor;
       float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float noise(vec2 p) {
         vec2 i = floor(p), f = fract(p);
@@ -70,6 +82,20 @@ export function buildSky(p: SkyParams, radius = 9000): THREE.Mesh {
           col = mix(col, mix(uCloudDark, uCloudLight, shade), c);
         }
         col = mix(uHaze, col, smoothstep(0.0, uHazeHeight, h));
+        if (uStars > 0.0) {
+          vec2 sp = vec2(atan(d.z, d.x), asin(clamp(d.y, -1.0, 1.0))) * 60.0;
+          vec2 cell = floor(sp), f = fract(sp) - 0.5;
+          float on = step(0.86, hash(cell));
+          float dd = smoothstep(0.42, 0.0, length(f));
+          float tw = 0.55 + 0.45 * hash(cell + 3.1);
+          col += vec3(1.0, 0.97, 0.9) * on * dd * tw * uStarBright * uStars * smoothstep(0.02, 0.25, d.y);
+        }
+        if (uMoonSize > 0.0) {
+          float md = dot(d, uMoonDir);
+          float disc = smoothstep(cos(uMoonSize * 1.08), cos(uMoonSize), md);
+          float halo = smoothstep(cos(uMoonSize * 2.8), cos(uMoonSize * 1.1), md) * 0.18;
+          col = mix(col, uMoonColor, clamp(disc + halo, 0.0, 1.0));
+        }
         gl_FragColor = vec4(col, 1.0);
       }`,
   });

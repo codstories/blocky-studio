@@ -41,7 +41,8 @@ jobs:
                   break
               rows.append({"index": f"{i:02d}", "start": s, "end": e})
           print("matrix=" + json.dumps({"include": rows}))
-          print(f"total frames {total} over {len(rows)} shards")
+          import sys
+          print(f"total frames {total} over {len(rows)} shards", file=sys.stderr)
           PY
         env:
           SHARDS: ${{ inputs.shards }}

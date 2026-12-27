@@ -1,0 +1,51 @@
+version: 2.1
+
+jobs:
+  render-shard:
+    docker:
+      - image: cimg/node:20.19
+    resource_class: medium
+    parameters:
+      start_frame:
+        type: integer
+        default: 88
+      end_frame:
+        type: integer
+        default: 97
+      props:
+        type: string
+        default: projects/example/final.json
+      concurrency:
+        type: integer
+        default: 2
+    steps:
+      - checkout
+      - run:
+          name: Headless Chrome libraries
+          command: |
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends \
+              libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+              libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+              libgbm1 libasound2 || true
+      - run:
+          name: Install dependencies
+          command: npm ci --no-audit --no-fund
+      - run:
+          name: Render shard
+          command: |
+            mkdir -p out
+            npx remotion render src/index.ts Final out/seg_<< pipeline.parameters.start_frame >>_<< pipeline.parameters.end_frame >>.mp4 \
+              --props=<< pipeline.parameters.props >> \
+              --frames=<< pipeline.parameters.start_frame >>-<< pipeline.parameters.end_frame >> \
+              --muted --codec=h264 --crf=18 --pixel-format=yuv420p \
+              --gl=swangle --bundle-cache=false \
+              --concurrency=<< pipeline.parameters.concurrency >> --timeout=300000
+      - store_artifacts:
+          path: out
+          destination: segment
+
+workflows:
+  shard:
+    jobs:
+      - render-shard

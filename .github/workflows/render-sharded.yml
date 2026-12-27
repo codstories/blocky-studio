@@ -68,7 +68,7 @@ jobs:
             || sudo apt-get install -y -qq --no-install-recommends libasound2 || true
       - run: npm ci
       - name: Render audio only
-        run: npx remotion render src/index.ts Final out/audio.wav --codec=wav --props=${{ inputs.props }} --frames=${{ inputs.start_frame }}-${{ inputs.end_frame }} --gl=swangle --concurrency=2
+        run: npx remotion render src/index.ts AudioOnly out/audio.wav --codec=wav --props=${{ inputs.props }} --frames=${{ inputs.start_frame }}-${{ inputs.end_frame }} --gl=swangle --concurrency=2
       - uses: actions/upload-artifact@v4
         with:
           name: segment-audio

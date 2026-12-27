@@ -1,5 +1,5 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Audio, Composition, staticFile } from "remotion";
 import { CanvasHost } from "./remotion/CanvasHost";
 import { Final, type FinalProps } from "./remotion/Final";
 
@@ -9,6 +9,10 @@ const SAMPLE = {
   shots: { fps: 30, width: 720, height: 960, shots: [{ id: "sample", frames: 30, set: "fireStreet", look: "DAY_SUN", actors: [{ character: "pip", pos: [0, 0] }], camera: { keys: [{ f: 0, pos: [0, 4, 12], target: [0, 3.6, 0] }] } }] },
   captions: [{ w: "sample", f: 0 }],
 } as unknown as FinalProps;
+// Audio-only pass for sharded renders: the video is cut into frame ranges rendered in parallel,
+// so the soundtrack is rendered once here (no canvas, seconds instead of minutes) and muxed at the end.
+const AudioTrack: React.FC<FinalProps> = ({ audio }) => (audio ? <Audio src={staticFile(audio)} /> : null);
+
 const SHEETS: [string, string, number, number, number][] = [
   // id, program, frames, width, height
   ["CastSheet", "sheet.cast", 30, 1280, 720],
@@ -24,6 +28,13 @@ export const Root: React.FC = () => (
       calculateMetadata={({ props }) => {
         const s = props.shots as unknown as { shots: { frames: number }[]; width?: number; height?: number };
         return { durationInFrames: frames(s), width: s.width ?? 720, height: s.height ?? 960 };
+      }}
+    />
+    <Composition
+      id="AudioOnly" component={AudioTrack} fps={30} width={720} height={960} durationInFrames={30} defaultProps={SAMPLE}
+      calculateMetadata={({ props }) => {
+        const s = props.shots as unknown as { shots: { frames: number }[] };
+        return { durationInFrames: frames(s) };
       }}
     />
     {/* Preview sheets. --props=projects/<name>/sheet.json (from scripts/sheet-props.ts) shows your own cast. */}

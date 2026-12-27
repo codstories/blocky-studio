@@ -12,7 +12,10 @@ const FONT = "CaptionFont";
 const FONT_AR = "CaptionFontArabic"; // Arabic captions: Almarai Bold, committed in public/fonts
 // Poppins metrics (units per em 1000): ascender 1050, x-height 548
 const EM_PER_XHEIGHT = 1 / 0.548, ASCENT = 1.05;
-export const CAPTION_TUNE = { xHeight: 36, baseline: 682, outline: 4, shadow: 2 }; // at 960 px frame height
+// The reference shorts put the baseline at y=682 of 960; for the YouTube long-form format the captions sit at the
+// bottom of the frame like normal subtitles, so the baseline is a fraction of the frame height instead of a pixel
+// value measured on a 960-tall frame. Size, outline and shadow still scale with frame height.
+export const CAPTION_TUNE = { xHeight: 36, baselineFrac: 0.92, outline: 4, shadow: 2 };
 
 const loadFace = (family: string, file: string) =>
   new FontFace(family, `url(${staticFile(file)})`).load().then((f) => {
@@ -43,7 +46,7 @@ export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
   const arabic = ARABIC.test(word);
   const base: React.CSSProperties = {
     position: "absolute", left: 0, width, textAlign: "center", whiteSpace: "nowrap",
-    top: CAPTION_TUNE.baseline * k - ASCENT * size, fontFamily: arabic ? FONT_AR : FONT, fontSize: size, lineHeight: 1.4, fontWeight: 700,
+    top: CAPTION_TUNE.baselineFrac * height - ASCENT * size, fontFamily: arabic ? FONT_AR : FONT, fontSize: size, lineHeight: 1.4, fontWeight: 700,
     direction: arabic ? "rtl" : "ltr", unicodeBidi: "plaintext",
     WebkitTextStroke: `${CAPTION_TUNE.outline * 2 * k}px #000`, paintOrder: "stroke fill", letterSpacing: 0,
   };

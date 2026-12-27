@@ -13,6 +13,7 @@ import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 import { buildBedroom, BEDROOM_DEFAULTS, type BedroomParams } from "./bedroom";
 import { buildEgyptianFlat, EGYPTIAN_FLAT_DEFAULTS, type EgyptianFlatParams } from "./egyptianFlat";
+import { buildStairStreet, STAIR_STREET_DEFAULTS, type StairStreetParams } from "./stairStreet";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls) and the positions a scene builder may
  *  put an actor or a light on. Both are optional: a set that returns nothing is valid. */
@@ -23,7 +24,10 @@ export type SetBuilder = (scene: THREE.Scene, params: Record<string, unknown>, s
  *  never has to invent its own convention and reel.ts never has to guess. */
 export const setResult = (r: void | Vfx[] | SetResult): { vfx: Vfx[]; spots: [number, number, number][] } => {
   if (!r) return { vfx: [], spots: [] };
-  if (Array.isArray(r)) return { vfx: r, spots: ((r as Vfx[] & { spots?: [number, number, number][] }).spots ?? []) };
+  if (Array.isArray(r)) {
+    const legacy = r as Vfx[] & { spots?: [number, number, number][]; bowlSpots?: [number, number, number][] };
+    return { vfx: r, spots: legacy.spots ?? legacy.bowlSpots ?? [] };
+  }
   return { vfx: r.vfx ?? [], spots: r.spots ?? [] };
 };
 export const sets = new Registry<SetBuilder>("set");
@@ -64,6 +68,7 @@ sets.add("egyptianFlat", (scene, p, seed) => {
   const q = p as Partial<EgyptianFlatParams>;
   return buildEgyptianFlat(scene, { ...EGYPTIAN_FLAT_DEFAULTS, ...q }, seed);
 });
+sets.add("stairStreet", (scene, p) => buildStairStreet(scene, { ...STAIR_STREET_DEFAULTS, ...(p as Partial<StairStreetParams>) }));
 sets.add("fireCourtyard", (scene, p, seed) => buildCourtyard(scene, { ...FIRE_COURTYARD, ...(p as Partial<CourtyardParams>) }, seed));
 sets.add("waterCourtyard", (scene, p, seed) => buildCourtyard(scene, { ...WATER_COURTYARD, ...(p as Partial<CourtyardParams>) }, seed));
 sets.add("volcano", (scene, p, seed) => {

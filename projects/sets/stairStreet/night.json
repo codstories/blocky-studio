@@ -1,0 +1,44 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "shots": [
+   {
+    "id": "night_stair",
+    "frames": 2,
+    "set": "stairStreet",
+    "look": "NIGHT_STARS",
+    "actors": [],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -1.55,
+        2.7,
+        -1.2
+       ],
+       "target": [
+        -3.4,
+        4.7,
+        7.0
+       ]
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      -3,
+      2,
+      2
+     ],
+     "extent": 26
+    },
+    "motionBlur": "off"
+   }
+  ]
+ },
+ "captions": []
+}

@@ -1,0 +1,44 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "shots": [
+   {
+    "id": "day_street",
+    "frames": 2,
+    "set": "stairStreet",
+    "look": "DAY_HIGHKEY",
+    "actors": [],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        6.4,
+        3.8,
+        5.6
+       ],
+       "target": [
+        -1.4,
+        3.4,
+        -10.5
+       ]
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      2,
+      2,
+      -6
+     ],
+     "extent": 40
+    },
+    "motionBlur": "off"
+   }
+  ]
+ },
+ "captions": []
+}

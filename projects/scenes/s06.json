@@ -805,8 +805,8 @@
    "pip": {
     "skin": "#d9a27a",
     "hair": {
-     "style": "bun",
-     "color": "#2a6f6a"
+     "style": "sidePart",
+     "color": "#241a14"
     },
     "outfit": {
      "torso": {

@@ -72,16 +72,27 @@ export const buildHair = (style: HairStyle, color: string) => {
       add(grp, cap(R + 0.04, 0.6, 20), mat, [0, 0.8, 0]);
       add(grp, new THREE.CylinderGeometry(R + 0.42, R + 0.5, 0.09, 24), mat, [0, 0.82, -0.06], [-0.12, 0, 0]);
       break;
-    case "headscarf": { // a tarha: one smooth covering over the whole skull, a band at the forehead, a drape behind.
-      // The dome is finely tessellated and stands 0.1 clear of the head: a coarse dome cuts inside the head's curve
-      // between its facets and the skin shows through as brown patches, which is exactly how this first came back.
+    case "headscarf": { // a tarha: crown, a flared rim above the brow, panels down to the shoulders, a drape behind
+      // Shape notes (head-local: chin at 0, crown at 1.2, face on +Z, eyes at v 0.56):
+      //   - no brim: the crown flares outward as it comes down and the rim ring sits level with the flare's bottom,
+      //     so the silhouette from crown to jaw is one continuous line;
+      //   - the side panels are four-sided tapers that start under the crown and widen downward, so there is no step
+      //     at the temple;
+      //   - the panels and the neck piece run to the shoulders and close behind the neck, leaving only the face open.
       mat.flatShading = false;
-      const dome = new THREE.SphereGeometry(R + 0.1, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.66);
-      add(grp, dome, mat, [0, 0.46, 0], [0, 0, 0], [1, 1.22, 1]);
-      add(grp, new THREE.CylinderGeometry(R + 0.11, R + 0.13, 0.2, 28), mat, [0, 0.8, 0]);      // the band
-      add(grp, box, mat, [0, 0.3, -0.44], [0.1, 0, 0], [1.18, 1.15, 0.44]);                     // the drape at the back
-      add(grp, box, mat, [0, 0.0, -0.52], [0.06, 0, 0], [0.84, 0.72, 0.3]);                     // the tail
-      for (const sx of [-1, 1]) add(grp, box, mat, [sx * 0.57, 0.4, -0.03], [0, 0, sx * 0.05], [0.22, 1.05, 0.8]); // the sides, framing the face
+      const crown = new THREE.SphereGeometry(R + 0.05, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2);
+      add(grp, crown, mat, [0, 0.86, 0], [0, 0, 0], [1, 0.6, 1]);
+      add(grp, new THREE.CylinderGeometry(R + 0.05, R + 0.085, 0.16, 28, 1, true), mat, [0, 0.8, 0]);
+      add(grp, new THREE.CylinderGeometry(R + 0.085, R + 0.085, 0.07, 28), mat, [0, 0.715, 0]);
+      for (const sx of [-1, 1]) {
+        add(grp, new THREE.CylinderGeometry(0.1, 0.23, 0.8, 4), mat, [sx * 0.5, 0.42, -0.1], [0.02, Math.PI / 4, sx * 0.05]);
+      }
+      add(grp, box, mat, [0, 0.12, -0.4], [0.04, 0, 0], [0.96, 0.56, 0.42]);
+      add(grp, box, mat, [0, 0.3, -0.44], [0.1, 0, 0], [1.18, 1.15, 0.44]);
+      add(grp, box, mat, [0, 0.0, -0.52], [0.06, 0, 0], [0.84, 0.72, 0.3]);
+      const grey = new THREE.MeshStandardMaterial({ color: "#cfc9c0", roughness: 0.85, flatShading: true });
+      for (const sx of [-1, 1])
+        add(grp, box, grey, [sx * 0.5, 0.66, 0.16], [0.1, sx * 0.45, 0], [0.19, 0.13, 0.17]);
       break;
     }
     case "beanie": // H11

@@ -14,6 +14,7 @@ import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./
 import { buildBedroom, BEDROOM_DEFAULTS, type BedroomParams } from "./bedroom";
 import { buildEgyptianFlat, EGYPTIAN_FLAT_DEFAULTS, type EgyptianFlatParams } from "./egyptianFlat";
 import { buildStairStreet, STAIR_STREET_DEFAULTS, type StairStreetParams } from "./stairStreet";
+import { buildEgyptRoof, ROOF_DEFAULTS, ROOF_NIGHT, type EgyptRoofParams } from "./egyptRoof";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls) and the positions a scene builder may
  *  put an actor or a light on. Both are optional: a set that returns nothing is valid. */
@@ -75,3 +76,11 @@ sets.add("volcano", (scene, p, seed) => {
   const q = p as Partial<VolcanoParams>;
   return buildVolcano(scene, { ...VOLCANO_DEFAULTS, ...q, houses: q.houses === null ? null : { ...VOLCANO_DEFAULTS.houses!, ...q.houses } }, seed);
 });
+
+/** the rooftop: day and night are the same geometry, only the practicals and the town windows change */
+const roof = (base: EgyptRoofParams): SetBuilder => (scene, p) => {
+  const q = p as Partial<EgyptRoofParams>;
+  return buildEgyptRoof(scene, { ...base, ...q, deck: { ...base.deck, ...q.deck }, town: { ...base.town, ...q.town } });
+};
+sets.add("egyptRoof", roof(ROOF_DEFAULTS));
+sets.add("egyptRoofNight", roof(ROOF_NIGHT));

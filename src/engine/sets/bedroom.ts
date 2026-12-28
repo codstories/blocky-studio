@@ -109,8 +109,9 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   wallPiece(W / 2 - wx1, H, (wx1 + W / 2) / 2, H / 2);
   wallPiece(WIN.w, WIN.y0, WIN.x, WIN.y0 / 2);
   wallPiece(WIN.w, H - WIN.y1, WIN.x, (WIN.y1 + H) / 2);
-  const wl = new THREE.Mesh(new THREE.BoxGeometry(0.5, H, D), wallMat(D, H));
-  wl.position.set(-W / 2, H / 2, 0); wl.receiveShadow = true; scene.add(wl);
+  // both side walls run past the camera side and past the corridor, so no shot can see round the end of them
+  const wl = new THREE.Mesh(new THREE.BoxGeometry(0.5, H, D + 3), wallMat(D + 3, H));
+  wl.position.set(-W / 2, H / 2, 1.5); wl.receiveShadow = true; scene.add(wl);
   // the right wall carries the bedroom door, so scenes 4 and 8b have a real doorway and a corridor beyond it
   const rightPiece = (d: number, hh: number, z: number, y: number) => {
     if (d <= 0.01 || hh <= 0.01) return;
@@ -118,7 +119,7 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
     m.position.set(W / 2, y, z); m.receiveShadow = true; m.castShadow = true; scene.add(m);
   };
   rightPiece(DR.z0 + D / 2, H, (-D / 2 + DR.z0) / 2, H / 2);
-  rightPiece(D / 2 - DR.z1, H, (DR.z1 + D / 2) / 2, H / 2);
+  rightPiece(D / 2 + 3 - DR.z1, H, (DR.z1 + D / 2 + 3) / 2, H / 2);
   rightPiece(DR.z1 - DR.z0, H - DR.top, (DR.z0 + DR.z1) / 2, (H + DR.top) / 2);
   // skirting: a darker skirt so nothing meets the floor in a clean line
   const skirtMat = flat(p.skirting, { roughness: 0.95 });

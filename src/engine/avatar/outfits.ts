@@ -36,8 +36,21 @@ const hem = (g: CanvasRenderingContext2D, S: number, trim: string, u0 = 0, u1 = 
   g.fillRect(u0 * S, 0.968 * S, (u1 - u0) * S, 0.012 * S);
 };
 
+const tint = (hex: string, k: number) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexString();
+
 const body = (g: CanvasRenderingContext2D, S: number, p: TorsoPrint) => {
   g.fillStyle = p.color; g.fillRect(0, 0, S, S);
+  if (p.kind === "plain") {
+    // a plain shirt still has to read as clothing: a button placket, three buttons, a hem and a collar opening
+    const dark = tint(p.color, 0.86), light = tint(p.color, 1.06);
+    g.fillStyle = light; g.fillRect(0.476 * S, 0.05 * S, 0.048 * S, 0.91 * S);
+    g.fillStyle = dark;
+    g.fillRect(0.476 * S, 0.05 * S, 0.007 * S, 0.91 * S); g.fillRect(0.517 * S, 0.05 * S, 0.007 * S, 0.91 * S);
+    for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(0.5 * S, (0.27 + k * 0.23) * S, 0.015 * S, 0, Math.PI * 2); g.fill(); }
+    g.fillRect(0, 0.942 * S, S, 0.009 * S);
+    g.beginPath(); g.moveTo(0.33 * S, 0.02 * S); g.lineTo(0.5 * S, 0.125 * S); g.lineTo(0.67 * S, 0.02 * S);
+    g.lineTo(0.67 * S, 0.055 * S); g.lineTo(0.5 * S, 0.16 * S); g.lineTo(0.33 * S, 0.055 * S); g.closePath(); g.fill();
+  }
   if (p.kind === "stripes") {
     const n = p.bands ?? 7; g.fillStyle = p.color2;
     for (let i = 0; i < n; i++) g.fillRect(0, ((i * 2 + 1) / (n * 2)) * S, S, S / (n * 2));
@@ -124,11 +137,13 @@ export const headTexture = (skin: string, expression: string, opts?: FaceOpts) =
     const F = 512, face = document.createElement("canvas");
     face.width = face.height = F;
     drawFace(face.getContext("2d")!, F, spec, opts);
-    // columns covering angles -80..80 degrees around the front
+    // the face sits in the middle band of the head, not over all of it: the reference head is mostly plain skin
+    // with small eyes, and a face drawn to the full head height reads as a baby on a giant head
+    const vTop = 0.22, vBot = 0.90, spread = 0.58;
     for (let x = 0; x < 1024; x++) {
       const ang = (x / 1024 - 0.5) * Math.PI * 2;
       if (Math.abs(ang) > 1.4) continue;
-      const sx = (0.5 + Math.sin(ang) / 2) * F;
-      g.drawImage(face, sx, 0, 1, F, x, 0, 1, 512);
+      const sx = (0.5 + (Math.sin(ang) / 2) * spread) * F;
+      g.drawImage(face, sx, 0, 1, F, x, vTop * 512, 1, (vBot - vTop) * 512);
     }
   });

@@ -17,7 +17,8 @@ export const HEAD_W = 2.0;
 export const HEAD_H = 1.75;
 const BASE_W = 1.2, BASE_H = 1.2;
 const TORSO_W = 2.0, TORSO_H = 1.35, TORSO_D = 1.0;
-const LEG_W = 0.95, LEG_H = 1.45, LEG_D = 1.0, SHOE_H = 0.4, SHOE_D = 1.35;
+const LEG_W = 0.86, LEG_H = 1.45, LEG_D = 1.0, SHOE_H = 0.4, SHOE_D = 1.35;
+const LEG_GAP = 0.07; // the two legs stand apart, so they read as two legs
 const ARM_W = 0.62, ARM_H = 1.15, ARM_D = 0.8, HAND_H = 0.42;
 const HIP_Y = SHOE_H + LEG_H; // 1.85
 const TORSO_Y = HIP_Y + TORSO_H / 2; // 2.525
@@ -40,7 +41,7 @@ export const headGeometry = () => {
 /** hair and hats are authored for the 1.2 x 1.2 head: scale them with it */
 export const hairScale: [number, number, number] = [HEAD_W / BASE_W, HEAD_H / BASE_H, HEAD_W / BASE_W];
 const LIMB = new THREE.BoxGeometry(ARM_W, ARM_H, ARM_D);
-const HAND = new THREE.BoxGeometry(ARM_W * 0.98, HAND_H, ARM_D * 0.98);
+const HAND = new THREE.BoxGeometry(ARM_W * 0.96, HAND_H, ARM_D * 0.96);
 const LEG = new THREE.BoxGeometry(LEG_W, LEG_H, LEG_D);
 const FOOT = new THREE.BoxGeometry(LEG_W * 1.02, SHOE_H, SHOE_D);
 const TORSO = new THREE.BoxGeometry(TORSO_W, TORSO_H, TORSO_D);
@@ -68,9 +69,13 @@ export class Avatar {
     torso.position.y = TORSO_Y;
     this.lean.add(torso);
 
+    // each limb is tinted a shade off the torso, so the arm and leg boxes read as separate volumes instead of
+    // melting into one slab of the same colour
     const armM = mat({ map: armSide(outfit, skin) }), armTop = mat({ color: outfit.sleeves?.color ?? outfit.torso.color });
+    armM.color.setScalar(0.9); armTop.color.setScalar(0.9);
     const hand = mat({ color: skin });
     const legM = mat({ map: legSide(outfit, skin) }), legTop = mat({ color: outfit.legs.color }), sole = mat({ color: outfit.legs.shoes ?? "#0c0a0e" });
+    legM.color.setScalar(0.92); legTop.color.setScalar(0.92);
     for (const s of ["L", "R"] as const) {
       const sx = s === "L" ? 1 : -1;
       // shoulder pivot at the top corner of the torso; the arm box hangs outside it, the hand below the sleeve
@@ -84,7 +89,7 @@ export class Avatar {
       this.shoulder[s].add(h);
       this.lean.add(this.shoulder[s]);
       // hip pivot at the top of the leg; the leg box hangs below it and the foot sticks out in front
-      this.hip[s].position.set(sx * (LEG_W / 2), HIP_Y, 0);
+      this.hip[s].position.set(sx * (LEG_W / 2 + LEG_GAP), HIP_Y, 0);
       const leg = shadow(new THREE.Mesh(LEG, [legM, legM, legTop, legM, legM, legM]));
       leg.position.y = -LEG_H / 2;
       this.hip[s].add(leg);

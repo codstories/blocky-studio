@@ -51,6 +51,7 @@ def main():
     ap.add_argument("--film", default="projects/scenes/film.json")
     ap.add_argument("--out", required=True)
     ap.add_argument("--ass", default=None)
+    ap.add_argument("--srt", default=None)
     ap.add_argument("--max-tempo", type=float, default=1.15)
     ap.add_argument("--min-gap", type=float, default=0.35)
     ap.add_argument("--lead-in", type=float, default=0.6)
@@ -176,6 +177,8 @@ def main():
     stats = None
     if args.ass:
         stats = write_ass(rows, args.ass)
+    if args.srt:
+        write_srt(rows, args.srt)
     if args.report:
         json.dump({"total_seconds": total, "fit": fit, "captions": stats, "lines": rows,
                    "tempo_used": sum(1 for r in rows if r["tempo"] > 1.0),
@@ -228,6 +231,32 @@ def fit_caption(text, max_w=1800.0, size=74.0, floor=52.0):
         chunks.append(cur)
     total = sum(len(c) for c in chunks) or 1
     return [(c, len(c) / total, size) for c in chunks]
+
+
+def srt_time(t):
+    h = int(t // 3600); m = int((t % 3600) // 60); s = int(t % 60); ms = int(round((t - int(t)) * 1000))
+    if ms == 1000:
+        s, ms = s + 1, 0
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def write_srt(rows, path):
+    out, n = [], 0
+    for i, r in enumerate(rows):
+        text = (r["text"] or "").strip()
+        if not text:
+            continue
+        end = rows[i + 1]["start"] - 0.02 if i + 1 < len(rows) else r["end"]
+        end = max(end, r["end"])
+        t = r["start"]
+        pieces = fit_caption(text)
+        for piece, share, _size in pieces:
+            d = max(0.4, (end - t) * share) if len(pieces) > 1 else end - t
+            n += 1
+            out.append(f"{n}\n{srt_time(t)} --> {srt_time(t + d)}\n{piece}\n\n")
+            t += d
+    open(path, "w", encoding="utf-8").write("".join(out))
+    return n
 
 
 def write_ass(rows, path):

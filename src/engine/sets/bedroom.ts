@@ -39,7 +39,7 @@ export const BEDROOM_DEFAULTS: BedroomParams = {
 
 const plasterCanvas = (p: BedroomParams, seed: number) =>
   // the shared worn-plaster recipe: scuffs, a faded band at the base and hairline cracks, never big soft clouds
-  wornPlasterCanvas({ seed, paint: p.plaster, plaster: p.plaster, plasterDark: p.plasterDark, baseBand: 0.6, scuffs: 110, cracks: 8 }).canvas;
+  wornPlasterCanvas({ seed, paint: p.plaster, plaster: p.plaster, plasterDark: p.plasterDark, baseBand: 0.6, scuffs: 34, cracks: 6 }).canvas;
 
 const tileCanvas = (p: BedroomParams, seed: number) => {
   const S = 512, n = 8, h = S / n, { canvas, ctx } = makeCanvas(S), r = rng(seed);
@@ -282,13 +282,30 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   // an open notebook, for the scenes where it matters
   if (p.notebook !== false) {
     const nb = new THREE.Group();
-    const page = flat("#efe9dc", { roughness: 0.95 });
+    const cover = flat(p.blue, { roughness: 0.9 }), page = flat("#f4efe3", { roughness: 1 }), pageEdge = flat("#dbd0b8", { roughness: 1 });
     for (const sx of [-1, 1]) {
-      const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.05, 0.95), page);
-      leaf.position.set(sx * 0.37, 0, 0); leaf.rotation.z = sx * 0.06; nb.add(leaf);
+      // a cover board, then a stack of leaves whose edges stagger, so it reads as pages and not a white tile
+      const board = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.06, 0.98), cover);
+      board.position.set(sx * 0.38, -0.05, 0); board.rotation.z = sx * 0.05; nb.add(board);
+      for (let k = 0; k < 5; k++) {
+        const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.7 - k * 0.008, 0.03, 0.94 - k * 0.01), k === 4 ? page : pageEdge);
+        leaf.position.set(sx * (0.37 + (k % 2) * 0.008), 0.015 + k * 0.028, (k % 2 ? 1 : -1) * 0.006);
+        leaf.rotation.z = sx * (0.05 + k * 0.004);
+        nb.add(leaf);
+      }
     }
-    const spine = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.07, 0.95), flat(p.blue, { roughness: 0.9 }));
+    const spine = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.1, 0.98), cover);
     nb.add(spine);
+    // a pen resting on the open page
+    const pen = new THREE.Group();
+    const penBody = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.86, 8), flat("#2a2a30", { roughness: 0.5 }));
+    penBody.rotation.z = Math.PI / 2; pen.add(penBody);
+    const penNib = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.13, 8), flat("#c9b48a", { roughness: 0.4, metalness: 0.4 }));
+    penNib.rotation.z = -Math.PI / 2; penNib.position.x = 0.49; pen.add(penNib);
+    const penClip = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.02, 0.05), flat("#c9b48a", { roughness: 0.4, metalness: 0.4 }));
+    penClip.position.set(-0.2, 0.05, 0); pen.add(penClip);
+    pen.position.set(0.06, 0.16, 0.6); pen.rotation.y = -0.22;
+    nb.add(pen);
     nb.position.set(bed.position.x + 0.6, 1.78, bed.position.z + 0.9); nb.rotation.y = 0.35;
     nb.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
     scene.add(nb);

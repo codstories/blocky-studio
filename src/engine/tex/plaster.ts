@@ -51,13 +51,16 @@ export const wornPlasterCanvas = (o: WornPlasterOpts): { canvas: HTMLCanvasEleme
     ctx.fillStyle = shade(o.paint, 0.92); ctx.globalAlpha = 0.35; ctx.fillRect(cx - rad * 2, cy - rad * 2, rad * 4, rad * 4);
     ctx.globalAlpha = 1; ctx.restore();
   }
-  // thin scuffs: few, long and faint, so they read as wear rather than scratches on glass
-  for (let i = 0; i < (o.scuffs ?? 22); i++) {
-    const x = r() * S, y = r() * S, len = 10 + r() * 44, a = r() * Math.PI, w = 0.7 + r() * 1.1;
-    ctx.strokeStyle = r() < 0.6 ? `rgba(120,100,80,${0.025 + r() * 0.03})` : `rgba(255,252,244,${0.02 + r() * 0.025})`;
-    ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y);
-    ctx.quadraticCurveTo(x + Math.cos(a) * len * 0.5 + (r() - 0.5) * 6, y + Math.sin(a) * len * 0.5 + (r() - 0.5) * 6, x + Math.cos(a) * len, y + Math.sin(a) * len);
-    ctx.stroke();
+  // rubbed wear: short soft smudges with no line in them, a few wider than tall. Long thin strokes read as
+  // scratches on glass at any size, which is exactly the note the walls came back with.
+  for (let i = 0; i < (o.scuffs ?? 18); i++) {
+    const x = r() * S, y = r() * S, rad = 4 + r() * 11, a = r() * Math.PI, stretch = 1.5 + r() * 1.6, dark = r() < 0.6;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(stretch, 0.6);
+    const g2 = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
+    g2.addColorStop(0, dark ? `rgba(124,104,82,${0.05 + r() * 0.05})` : `rgba(255,252,244,${0.04 + r() * 0.04})`);
+    g2.addColorStop(1, dark ? "rgba(124,104,82,0)" : "rgba(255,252,244,0)");
+    ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
   const band = o.baseBand ?? 0.5;
   if (band > 0) {

@@ -54,10 +54,11 @@ export const buildCrowd = (spec: CrowdSpec) => {
     g.add(im);
     return im;
   };
-  const leg = () => new THREE.BoxGeometry(0.975, 2, 1).translate(0, -1, 0); // pivot at the hip
-  const legL = mk(leg()), legR = mk(leg()), torso = mk(new THREE.BoxGeometry(2, 2, 1));
-  const armL = mk(new THREE.BoxGeometry(1, 2, 1).translate(0.5, -1, 0)), armR = mk(new THREE.BoxGeometry(1, 2, 1).translate(-0.5, -1, 0));
-  const hair = mk(new THREE.SphereGeometry(0.68, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.75, 1));
+  const leg = () => new THREE.BoxGeometry(0.95, 1.85, 1).translate(0, -0.925, 0); // pivot at the hip, foot at y = 0
+  // same proportions as the Avatar: short torso, arms that hang outside it, a head as wide as the shoulders
+  const legL = mk(leg()), legR = mk(leg()), torso = mk(new THREE.BoxGeometry(2, 1.35, 1));
+  const armL = mk(new THREE.BoxGeometry(0.62, 1.15, 0.8).translate(0.31, -0.575, 0)), armR = mk(new THREE.BoxGeometry(0.62, 1.15, 0.8).translate(-0.31, -0.575, 0));
+  const hair = mk(new THREE.SphereGeometry(1.12, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.72, 1));
   const [x0, z0, x1, z1] = spec.area, W = Math.max(0.01, x1 - x0), D = Math.max(0.01, z1 - z0);
   const faces = MOODS[spec.mood ?? ((spec.cheer ?? 0) > 0.4 ? "cheer" : "calm")] ?? MOODS.calm;
   const baseYaw = ((spec.facing ?? 0) * Math.PI) / 180, walkYaw = ((spec.walkDir ?? spec.facing ?? 0) * Math.PI) / 180;
@@ -129,11 +130,11 @@ export const buildCrowd = (spec: CrowdSpec) => {
       } else if (hash01(w.i, seed) < 0.25) up = upR = 0.1; // a few hold their arms slightly forward
       base.makeRotationY(yaw).setPosition(x, bob, z);
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
-      put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);
-      put(torso, w.i, 0, 3, 0); put(hair, w.i, 0, 4.72, 0);
-      put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
+      put(legL, w.i, 0.475, 1.85, 0, -swing); put(legR, w.i, -0.475, 1.85, 0, swing);
+      put(torso, w.i, 0, 2.525, 0); put(hair, w.i, 0, 4.31, 0);
+      put(armL, w.i, 1, 3.2, 0, -up); put(armR, w.i, -1, 3.2, 0, -upR);
       const grp = groups.get(w.skin + ":" + w.face)!;
-      put(grp.im, w.slot, 0, 3.96, 0);
+      put(grp.im, w.slot, 0, 3.2, 0);
     }
     for (const im of [legL, legR, torso, armL, armR, hair]) im.instanceMatrix.needsUpdate = true;
     const k = Math.ceil(f);

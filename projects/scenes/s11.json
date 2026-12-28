@@ -1,0 +1,513 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "shots": [
+   {
+    "id": "s11_a",
+    "frames": 300,
+    "set": "egyptRoof",
+    "setParams": {
+     "railing": "intact"
+    },
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "mariam",
+      "pos": [
+       -1.9,
+       -6.6
+      ],
+      "y": 0,
+      "yaw": 180,
+      "scale": 0.72,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 45,
+        "v": "worried"
+       },
+       {
+        "f": 200,
+        "v": "worried"
+       }
+      ],
+      "talk": [
+       [
+        40,
+        90
+       ],
+       [
+        200,
+        260
+       ]
+      ]
+     },
+     {
+      "character": "pip",
+      "pos": [
+       -0.1,
+       -7.4
+      ],
+      "y": 0,
+      "yaw": 200,
+      "faces": [
+       {
+        "f": 0,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 120,
+        "v": "worried"
+       },
+       {
+        "f": 250,
+        "v": "worried"
+       }
+      ],
+      "talk": [
+       [
+        110,
+        170
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 45,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -2.8,
+        5.0,
+        -11.6
+       ],
+       "target": [
+        -0.6,
+        3.6,
+        -6.0
+       ]
+      },
+      {
+       "f": 299,
+       "pos": [
+        -2.2,
+        5.0,
+        -10.8
+       ],
+       "target": [
+        -0.6,
+        3.6,
+        -6.0
+       ],
+       "ease": "linear"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 60,
+       "f1": 230,
+       "ampDeg": [
+        0.35,
+        0.85
+       ],
+       "mode": "random"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      -1,
+      1,
+      -6
+     ],
+     "extent": 34
+    },
+    "motionBlur": "auto"
+   },
+   {
+    "id": "s11_b",
+    "frames": 450,
+    "set": "egyptRoof",
+    "setParams": {
+     "railing": "intact",
+     "railingBreak": {
+      "at": 60,
+      "dur": 90
+     }
+    },
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       -0.1,
+       -7.4
+      ],
+      "y": 0,
+      "yaw": 200,
+      "clips": [
+       {
+        "clip": "reachForward",
+        "at": 0
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 70,
+        "v": "hollowShock"
+       },
+       {
+        "f": 150,
+        "v": "worried"
+       },
+       {
+        "f": 240,
+        "v": "deadpan"
+       }
+      ],
+      "talk": [
+       [
+        70,
+        100
+       ],
+       [
+        160,
+        195
+       ],
+       [
+        215,
+        245
+       ]
+      ]
+     },
+     {
+      "character": "mariam",
+      "pos": [
+       -1.9,
+       -6.6
+      ],
+      "y": 0,
+      "yaw": 170,
+      "scale": 0.72,
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       },
+       {
+        "f": 110,
+        "v": "hollowShock"
+       },
+       {
+        "f": 210,
+        "v": "worried"
+       }
+      ],
+      "talk": [
+       [
+        110,
+        150
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 44,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.6,
+        5.2,
+        -3.2
+       ],
+       "target": [
+        -0.6,
+        3.4,
+        -7.4
+       ]
+      },
+      {
+       "f": 449,
+       "pos": [
+        1.8,
+        4.9,
+        -4.0
+       ],
+       "target": [
+        -0.6,
+        3.2,
+        -7.4
+       ],
+       "ease": "linear"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 52,
+       "f1": 96,
+       "ampDeg": [
+        0.7,
+        1.4
+       ],
+       "mode": "random",
+       "decay": 1.6
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      -1,
+      1,
+      -6
+     ],
+     "extent": 32
+    },
+    "motionBlur": "auto"
+   },
+   {
+    "id": "s11_c",
+    "frames": 300,
+    "set": "egyptRoof",
+    "setParams": {
+     "railing": "broken"
+    },
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       -0.9,
+       -6.9
+      ],
+      "y": 0,
+      "yaw": 195,
+      "clips": [
+       {
+        "clip": "armsUp",
+        "at": 10
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       },
+       {
+        "f": 100,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 275,
+        "v": "scream"
+       }
+      ],
+      "talk": [
+       [
+        10,
+        45
+       ],
+       [
+        55,
+        95
+       ],
+       [
+        175,
+        215
+       ],
+       [
+        282,
+        299
+       ]
+      ]
+     },
+     {
+      "character": "mariam",
+      "pos": [
+       -1.5,
+       -6.4
+      ],
+      "y": 0,
+      "yaw": 150,
+      "scale": 0.72,
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       },
+       {
+        "f": 120,
+        "v": "scream"
+       },
+       {
+        "f": 240,
+        "v": "worried"
+       }
+      ],
+      "talk": [
+       [
+        110,
+        160
+       ],
+       [
+        235,
+        275
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 40,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -0.9,
+        4.6,
+        -10.6
+       ],
+       "target": [
+        -1.0,
+        3.4,
+        -6.8
+       ]
+      },
+      {
+       "f": 299,
+       "pos": [
+        -1.2,
+        4.4,
+        -10.0
+       ],
+       "target": [
+        -1.0,
+        3.4,
+        -6.8
+       ],
+       "ease": "linear"
+      }
+     ],
+     "shake": [
+      {
+       "f0": 0,
+       "f1": 299,
+       "ampDeg": [
+        0.25,
+        0.5
+       ],
+       "mode": "random"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      -1,
+      1,
+      -6
+     ],
+     "extent": 30
+    },
+    "motionBlur": "auto"
+   }
+  ],
+  "cast": {
+   "pip": {
+    "skin": "#d9a27a",
+    "hair": {
+     "style": "sidePart",
+     "color": "#241a14"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#e6e1d4"
+     },
+     "sleeves": {
+      "color": "#e6e1d4",
+      "cuff": "#8a7a66"
+     },
+     "legs": {
+      "color": "#5a6472",
+      "shoes": "#2a2a30"
+     }
+    }
+   },
+   "nana": {
+    "skin": "#b98562",
+    "hair": {
+     "style": "headscarf",
+     "color": "#455c6b"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "stripes",
+      "color": "#8a5a52",
+      "color2": "#e6d8c2",
+      "bands": 6
+     },
+     "sleeves": {
+      "color": "#8a5a52"
+     },
+     "legs": {
+      "color": "#4a3a50",
+      "shoes": "#f2f0ee"
+     }
+    }
+   },
+   "am": {
+    "skin": "#a8785a",
+    "hair": {
+     "style": "tufts",
+     "color": "#d8d2c6"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#d8cfbe"
+     },
+     "sleeves": {
+      "color": "#d8cfbe",
+      "length": 0.72
+     },
+     "legs": {
+      "color": "#6a6058",
+      "shoes": "#3a3630"
+     }
+    }
+   },
+   "mariam": {
+    "skin": "#e2b48e",
+    "hair": {
+     "style": "ponytail",
+     "color": "#3a2418"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#c8564a"
+     },
+     "sleeves": {
+      "color": "#c8564a",
+      "length": 0.5,
+      "cuff": "#e6d8c2"
+     },
+     "legs": {
+      "color": "#7a3230",
+      "shoes": "#f2f0ee"
+     }
+    }
+   }
+  }
+ },
+ "captions": []
+}

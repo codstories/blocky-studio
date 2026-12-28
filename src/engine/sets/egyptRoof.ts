@@ -15,6 +15,10 @@ export type EgyptRoofParams = {
   night: boolean;
   /** "intact" for scenes 10 and 12's untouched stretch; "broken" is the railing that gave way in scene 11 */
   railing: "intact" | "broken";
+  /** the railing giving way inside a single shot: at frame `at` the bay in front of the boy tears out over `dur`
+   *  frames and the wreckage is left in place. Scene 11's break is one continuous action, so it is driven from the
+   *  shot's own timeline instead of being two static states either side of a cut. */
+  railingBreak: { at: number; dur: number } | null;
   /** the laundry line; a shot may drop it to clear the frame */
   laundry: boolean;
   /** deck size in studs: half width (x) and half depth (z) */
@@ -27,6 +31,7 @@ export const ROOF_DEFAULTS: EgyptRoofParams = {
   seed: 38,
   night: false,
   railing: "intact",
+  railingBreak: null,
   laundry: true,
   deck: { halfX: 13, halfZ: 9 },
   town: { z0: 12, z1: 44, sea: 52 },
@@ -261,7 +266,8 @@ export const buildEgyptRoof = (scene: THREE.Scene, p: EgyptRoofParams) => {
     }
     return g;
   };
-  const front = railingRun(2 * HX - 2, 10, p.railing === "broken" ? 5 : -1);
+  const breaking = !!p.railingBreak;
+  const front = railingRun(2 * HX - 2, 10, p.railing === "broken" || breaking ? 5 : -1);
   at(front, 0, PW + 0.15, -HZ + PT / 2);
   root.add(front);
   for (const sx of [-1, 1]) {
@@ -270,8 +276,39 @@ export const buildEgyptRoof = (scene: THREE.Scene, p: EgyptRoofParams) => {
     side.rotation.y = Math.PI / 2;
     root.add(side);
   }
-  if (p.railing === "broken") {
+  const RAIL_Z = -HZ + PT / 2, RAIL_Y = PW + 0.15;
+  // the bay that tears out in scene 11: the same geometry the run leaves out, built as its own group so a shot can
+  // tip it out of the gap and drop it while the camera watches, instead of cutting between two static states
+  let breakBay: THREE.Group | null = null;
+  if (breaking) {
+    const step = (2 * HX - 2) / 10, g = new THREE.Group();
+    for (let i = 4; i <= 6; i++) {
+      const post = mesh(new THREE.CylinderGeometry(0.075, 0.075, RAIL_H, 6), mIron);
+      post.position.set((i - 5) * step, RAIL_H / 2, 0);
+      g.add(post);
+    }
+    for (let i = 4; i < 6; i++) {
+      for (let b = 1; b < 4; b++) {
+        const v = mesh(bar, mIron);
+        v.position.set((i - 5) * step + (b / 4) * step, RAIL_H / 2, 0);
+        g.add(v);
+      }
+      for (const [y, r2] of [[RAIL_H, 0.085], [RAIL_H * 0.52, 0.055]] as [number, number][]) {
+        const seg = mesh(new THREE.CylinderGeometry(r2, r2, step + 0.1, 6), mIron);
+        seg.rotation.z = Math.PI / 2;
+        seg.position.set((i - 5) * step + step / 2, y, 0);
+        g.add(seg);
+      }
+    }
+    g.position.set(0, RAIL_Y, RAIL_Z);
+    root.add(g);
+    breakBay = g;
+  }
+  let debris: THREE.Group | null = null;
+  if (p.railing === "broken" || breaking) {
     // scene 11: one bay torn out. Two bars bent outward, a top rail hanging by one end, the torn bay on the deck.
+    debris = new THREE.Group();
+    root.add(debris);
     const bx = -2 * HX / 10 * 1.2 + 0.2, bz = -HZ + PT / 2;
     const g = new THREE.Group();
     for (const [dx, tilt, len] of [[-0.5, 0.55, 0.95], [0.15, -0.35, 1.25], [0.62, 0.9, 0.7]] as [number, number, number][]) {
@@ -286,23 +323,24 @@ export const buildEgyptRoof = (scene: THREE.Scene, p: EgyptRoofParams) => {
     const hang2 = railTop(1.3); hang2.rotation.z = Math.PI / 2 + 0.9; hang2.position.set(-1.1, RAIL_H * 0.5, 0.12);
     g.add(hang2);
     at(g, bx, PW + 0.15, bz);
-    root.add(g);
+    debris.add(g);
     // the torn bay lying on the deck, one end still hooked on the coping
     const fallen = railingRun(2.4, 2, -1);
     at(fallen, bx - 2.2, 0.1, bz + 1.7);
     fallen.rotation.set(-Math.PI / 2 + 0.08, 0.7, 0.12);
-    root.add(fallen);
+    debris.add(fallen);
     // scuff and chips where the coping broke
     const chipM = M(darken(C.plasterDark, 0.85), 0.95);
     for (let i = 0; i < 7; i++) {
       const c = mesh(new THREE.BoxGeometry(0.18 + r() * 0.3, 0.12 + r() * 0.16, 0.16 + r() * 0.3), chipM);
       at(c, bx + (r() - 0.5) * 3, 0.08, bz + 0.6 + r() * 1.9, r() * Math.PI * 2);
       c.rotation.z = (r() - 0.5) * 0.4;
-      root.add(c);
+      debris.add(c);
     }
     const scuff = mesh(new THREE.CircleGeometry(0.9, 10), M(darken(C.tileJoint, 0.9), 0.95), false, true);
     scuff.rotation.x = -Math.PI / 2; at(scuff, bx - 0.6, 0.012, bz + 2.4);
-    root.add(scuff);
+    debris.add(scuff);
+    if (breaking) debris.visible = false;   // hidden until the bay has gone
   }
 
   // ---- tier 1: the stair bulkhead with its door (the only way down from the roof)
@@ -655,5 +693,28 @@ export const buildEgyptRoof = (scene: THREE.Scene, p: EgyptRoofParams) => {
   ];
   const out = [] as unknown as Vfx[] & { spots: [number, number, number][] };
   out.spots = spots;
+  // the break, as a set effect: the shot's own frame timeline drives it, so one shot carries the whole action -
+  // his hand on the rail, the cement letting go, the bay tipping out, and the wreckage left behind it
+  if (breakBay) {
+    const bay = breakBay, wreck = debris, br = p.railingBreak!;
+    const at0 = br.at, dur = Math.max(1, br.dur);
+    out.push({
+      object: bay,
+      update: (f: number) => {
+        const u = (f - at0) / dur;
+        if (u < 0) {
+          bay.visible = true; bay.rotation.set(0, 0, 0); bay.position.set(0, RAIL_Y, RAIL_Z);
+          if (wreck) wreck.visible = false;
+        } else if (u < 1) {
+          bay.visible = true; if (wreck) wreck.visible = false;
+          const e = u * u;                     // the cement holds, then lets go all at once
+          bay.rotation.x = -1.35 * e;          // tips outward, over the parapet
+          bay.position.set(0, RAIL_Y - 1.7 * e, RAIL_Z - 1.2 * e);
+        } else {
+          bay.visible = false; if (wreck) wreck.visible = true;
+        }
+      },
+    });
+  }
   return out;
 };

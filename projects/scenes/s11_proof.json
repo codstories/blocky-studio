@@ -1,0 +1,360 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "shots": [
+   {
+    "id": "s11_a",
+    "frames": 2,
+    "set": "egyptRoof",
+    "setParams": {
+     "railing": "intact"
+    },
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "mariam",
+      "pos": [
+       -1.9,
+       -6.6
+      ],
+      "y": 0,
+      "yaw": 180,
+      "scale": 0.72,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       }
+      ]
+     },
+     {
+      "character": "pip",
+      "pos": [
+       -0.1,
+       -7.4
+      ],
+      "y": 0,
+      "yaw": 200,
+      "faces": [
+       {
+        "f": 0,
+        "v": "neutralTalk"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 45,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -2.8,
+        5.0,
+        -11.6
+       ],
+       "target": [
+        -0.6,
+        3.6,
+        -6.0
+       ]
+      },
+      {
+       "f": 1,
+       "pos": [
+        -2.2,
+        5.0,
+        -10.8
+       ],
+       "target": [
+        -0.6,
+        3.6,
+        -6.0
+       ]
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      -1,
+      1,
+      -6
+     ],
+     "extent": 34
+    },
+    "motionBlur": "auto"
+   },
+   {
+    "id": "s11_b",
+    "frames": 2,
+    "set": "egyptRoof",
+    "setParams": {
+     "railing": "intact",
+     "railingBreak": {
+      "at": 0,
+      "dur": 4
+     }
+    },
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       -0.1,
+       -7.4
+      ],
+      "y": 0,
+      "yaw": 200,
+      "clips": [
+       {
+        "clip": "reachForward",
+        "at": 0
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "neutralTalk"
+       }
+      ]
+     },
+     {
+      "character": "mariam",
+      "pos": [
+       -1.9,
+       -6.6
+      ],
+      "y": 0,
+      "yaw": 170,
+      "scale": 0.72,
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 44,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.6,
+        5.2,
+        -3.2
+       ],
+       "target": [
+        -0.6,
+        3.4,
+        -7.4
+       ]
+      },
+      {
+       "f": 1,
+       "pos": [
+        1.8,
+        4.9,
+        -4.0
+       ],
+       "target": [
+        -0.6,
+        3.2,
+        -7.4
+       ]
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      -1,
+      1,
+      -6
+     ],
+     "extent": 32
+    },
+    "motionBlur": "auto"
+   },
+   {
+    "id": "s11_c",
+    "frames": 2,
+    "set": "egyptRoof",
+    "setParams": {
+     "railing": "broken"
+    },
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       -0.9,
+       -6.9
+      ],
+      "y": 0,
+      "yaw": 195,
+      "clips": [
+       {
+        "clip": "armsUp",
+        "at": 0
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       }
+      ]
+     },
+     {
+      "character": "mariam",
+      "pos": [
+       -1.5,
+       -6.4
+      ],
+      "y": 0,
+      "yaw": 150,
+      "scale": 0.72,
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 40,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -0.9,
+        4.6,
+        -10.6
+       ],
+       "target": [
+        -1.0,
+        3.4,
+        -6.8
+       ]
+      },
+      {
+       "f": 1,
+       "pos": [
+        -1.2,
+        4.4,
+        -10.0
+       ],
+       "target": [
+        -1.0,
+        3.4,
+        -6.8
+       ]
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      -1,
+      1,
+      -6
+     ],
+     "extent": 30
+    },
+    "motionBlur": "auto"
+   }
+  ],
+  "cast": {
+   "pip": {
+    "skin": "#d9a27a",
+    "hair": {
+     "style": "sidePart",
+     "color": "#241a14"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#e6e1d4"
+     },
+     "sleeves": {
+      "color": "#e6e1d4",
+      "cuff": "#8a7a66"
+     },
+     "legs": {
+      "color": "#5a6472",
+      "shoes": "#2a2a30"
+     }
+    }
+   },
+   "nana": {
+    "skin": "#b98562",
+    "hair": {
+     "style": "headscarf",
+     "color": "#455c6b"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "stripes",
+      "color": "#8a5a52",
+      "color2": "#e6d8c2",
+      "bands": 6
+     },
+     "sleeves": {
+      "color": "#8a5a52"
+     },
+     "legs": {
+      "color": "#4a3a50",
+      "shoes": "#f2f0ee"
+     }
+    }
+   },
+   "am": {
+    "skin": "#a8785a",
+    "hair": {
+     "style": "tufts",
+     "color": "#d8d2c6"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#d8cfbe"
+     },
+     "sleeves": {
+      "color": "#d8cfbe",
+      "length": 0.72
+     },
+     "legs": {
+      "color": "#6a6058",
+      "shoes": "#3a3630"
+     }
+    }
+   },
+   "mariam": {
+    "skin": "#e2b48e",
+    "hair": {
+     "style": "ponytail",
+     "color": "#3a2418"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#c8564a"
+     },
+     "sleeves": {
+      "color": "#c8564a",
+      "length": 0.5,
+      "cuff": "#e6d8c2"
+     },
+     "legs": {
+      "color": "#7a3230",
+      "shoes": "#f2f0ee"
+     }
+    }
+   }
+  }
+ },
+ "captions": []
+}

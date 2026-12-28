@@ -7,7 +7,7 @@ const frames = (file: { shots: { frames: number }[] }) => file.shots.reduce((n, 
 // placeholder so the composition has something to show in the studio; real videos always pass --props
 const SAMPLE = {
   shots: { fps: 30, width: 720, height: 960, shots: [{ id: "sample", frames: 30, set: "fireStreet", look: "DAY_SUN", actors: [{ character: "pip", pos: [0, 0] }], camera: { keys: [{ f: 0, pos: [0, 4, 12], target: [0, 3.6, 0] }] } }] },
-  captions: [{ w: "sample", f: 0 }],
+  captions: [], // never a placeholder caption: it can leak into a real render through the default props
 } as unknown as FinalProps;
 // Audio-only pass for sharded renders: the video is cut into frame ranges rendered in parallel,
 // so the soundtrack is rendered once here (no canvas, seconds instead of minutes) and muxed at the end.

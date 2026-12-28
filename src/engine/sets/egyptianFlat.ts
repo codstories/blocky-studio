@@ -279,7 +279,7 @@ export const buildEgyptianFlat = (scene: THREE.Scene, p: EgyptianFlatParams, see
   // ---- the flat's front door: a real opening, a closed leaf with a lock, and a shallow landing with the stair beyond.
   // Scene 8 locks this door; without it every living-room shot reads as a sealed box.
   const doorWood = flatMaterial(PALETTE.wood, "wood"), doorDark = flatMaterial(shade(PALETTE.woodDark, 0.92), "wood");
-  const doorMetal = flatMaterial(PALETTE.metal, "metal");
+  const doorMetal = flatMaterial("#3a3a42", "metal"); // dark ironmongery: the palette's green metal is the balcony's
   // casing: two jambs and a head, standing proud of the wall
   box(0.7, ENTRY.top, 0.24, doorDark, L.x1 - 0.04, ENTRY.top / 2, ENTRY.z0 - 0.12);
   box(0.7, ENTRY.top, 0.24, doorDark, L.x1 - 0.04, ENTRY.top / 2, ENTRY.z1 + 0.12);
@@ -297,9 +297,7 @@ export const buildEgyptianFlat = (scene: THREE.Scene, p: EgyptianFlatParams, see
   // threshold, doormat, a shoe rack and a switch plate
   box(1.0, 0.09, eW + 0.3, flatMaterial(shade(PALETTE.plasterDark, 0.8), "matte"), L.x1 - 0.35, 0.045, eMid);
   box(1.9, 0.07, 1.1, fabricMaterial(shade(PALETTE.red, 0.8)), L.x1 - 1.6, 0.035, eMid, 0.06);
-  box(0.9, 0.12, 1.8, doorDark, L.x1 - 0.75, 0.06, ENTRY.z0 - 1.15);
-  for (let i = 0; i < 3; i++) box(0.75, 0.09, 1.6, flatMaterial(PALETTE.wood, "wood"), L.x1 - 0.75, 0.9 + i * 0.9, ENTRY.z0 - 1.15);
-  for (let i = 0; i < 2; i++) box(0.34, 0.28, 0.6, fabricMaterial(i ? PALETTE.blue : PALETTE.plasterWorn), L.x1 - 0.75, 1.1 + i * 0.9, ENTRY.z0 - 1.5 + i * 0.5, r() * 0.3);
+  for (let i = 0; i < 2; i++) box(0.34, 0.26, 0.6, fabricMaterial(i ? PALETTE.blue : PALETTE.plasterWorn), L.x1 - 0.55, 0.13, eMid + (i ? 0.42 : -0.4), 0.15 + r() * 0.2); // a pair of shoes by the mat
   box(0.1, 0.42, 0.3, flatMaterial(shade(PALETTE.plaster, 1.02), "matte"), L.x1 - 0.28, 3.7, ENTRY.z0 - 0.55);
   // the landing beyond the door: a darker floor, walls, a lower ceiling, the stair going down, one dim bulb
   const landingMat = flatMaterial(shade(PALETTE.plasterWorn, 0.82), "matte");

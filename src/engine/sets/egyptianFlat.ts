@@ -201,6 +201,7 @@ const CEIL = 8.6;
 const DOOR = { z0: -7.6, z1: -3.0, top: 7.4 };         // the opening between the two rooms
 const WIN = { x0: -10.9, x1: -6.2, y0: 4.9, y1: 8.2 };  // the kitchen window over the sink
 const BAL = { x0: 5.8, x1: 9.4, top: 7.2 };            // the balcony door in the living room
+const ENTRY = { z0: -2.6, z1: 0.0, top: 6.5 };         // the flat's front door, in the living-room right wall
 
 let TEX: { plaster?: THREE.MeshStandardMaterial; floor?: THREE.MeshStandardMaterial; rug?: THREE.MeshStandardMaterial; sky?: THREE.Texture; nightSky?: THREE.Texture } | null = null;
 const textures = () => (TEX ??= { plaster: plasterMaterial(), floor: floorMaterial(), rug: rugMaterial(), sky: toTexture(skyCanvas()), nightSky: toTexture(nightSkyCanvas()) });
@@ -252,14 +253,18 @@ export const buildEgyptianFlat = (scene: THREE.Scene, p: EgyptianFlatParams, see
   skirting(K.x1 - WIN.x1, 0.14, (WIN.x1 + K.x1) / 2, K.z0 + 0.3);
   skirting(0.14, K.z1 - K.z0, K.x0 + 0.3, (K.z0 + K.z1) / 2);
 
-  // living room: back wall with the balcony door, right wall
+  // living room: back wall with the balcony door, right wall with the flat's front door cut into it
   wall(BAL.x0 - L.x0 + 0.3, CEIL, 0.5, (L.x0 + BAL.x0) / 2 - 0.15, CEIL / 2, L.z0);
   wall(L.x1 - BAL.x1 + 0.3, CEIL, 0.5, (BAL.x1 + L.x1) / 2 + 0.15, CEIL / 2, L.z0);
   wall(BAL.x1 - BAL.x0, CEIL - BAL.top, 0.5, (BAL.x0 + BAL.x1) / 2, (CEIL + BAL.top) / 2, L.z0);
-  wall(0.5, CEIL, L.z1 - L.z0, L.x1, CEIL / 2, (L.z0 + L.z1) / 2);
+  const eMid = (ENTRY.z0 + ENTRY.z1) / 2, eW = ENTRY.z1 - ENTRY.z0;
+  wall(0.5, CEIL, ENTRY.z0 - L.z0, L.x1, CEIL / 2, (L.z0 + ENTRY.z0) / 2);
+  wall(0.5, CEIL, L.z1 - ENTRY.z1, L.x1, CEIL / 2, (ENTRY.z1 + L.z1) / 2);
+  wall(0.5, CEIL - ENTRY.top, eW, L.x1, (CEIL + ENTRY.top) / 2, eMid);
   skirting(BAL.x0 - L.x0, 0.14, (L.x0 + BAL.x0) / 2, L.z0 + 0.3);
   skirting(L.x1 - BAL.x1, 0.14, (BAL.x1 + L.x1) / 2, L.z0 + 0.3);
-  skirting(0.14, L.z1 - L.z0, L.x1 - 0.3, (L.z0 + L.z1) / 2);
+  skirting(0.14, ENTRY.z0 - L.z0, L.x1 - 0.3, (L.z0 + ENTRY.z0) / 2);
+  skirting(0.14, L.z1 - ENTRY.z1, L.x1 - 0.3, (ENTRY.z1 + L.z1) / 2);
 
   // the wall between the rooms, with its wide cased opening
   const dz = (DOOR.z0 + DOOR.z1) / 2;
@@ -270,6 +275,48 @@ export const buildEgyptianFlat = (scene: THREE.Scene, p: EgyptianFlatParams, see
   box(0.74, 0.18, DOOR.z1 - DOOR.z0 + 0.4, casing, 0, DOOR.top + 0.09, dz);
   box(0.74, DOOR.top, 0.18, casing, 0, DOOR.top / 2, DOOR.z1 + 0.09);
   box(0.74, DOOR.top, 0.18, casing, 0, DOOR.top / 2, DOOR.z0 - 0.09);
+
+  // ---- the flat's front door: a real opening, a closed leaf with a lock, and a shallow landing with the stair beyond.
+  // Scene 8 locks this door; without it every living-room shot reads as a sealed box.
+  const doorWood = flatMaterial(PALETTE.wood, "wood"), doorDark = flatMaterial(shade(PALETTE.woodDark, 0.92), "wood");
+  const doorMetal = flatMaterial(PALETTE.metal, "metal");
+  // casing: two jambs and a head, standing proud of the wall
+  box(0.7, ENTRY.top, 0.24, doorDark, L.x1 - 0.04, ENTRY.top / 2, ENTRY.z0 - 0.12);
+  box(0.7, ENTRY.top, 0.24, doorDark, L.x1 - 0.04, ENTRY.top / 2, ENTRY.z1 + 0.12);
+  box(0.7, 0.26, eW + 0.48, doorDark, L.x1 - 0.04, ENTRY.top + 0.13, eMid);
+  // the leaf, shut, with two recessed panels, a lock plate, a handle, a chain and a peephole
+  box(0.22, ENTRY.top - 0.12, eW - 0.14, doorWood, L.x1 + 0.04, (ENTRY.top - 0.12) / 2, eMid);
+  for (const py of [4.6, 2.0]) {
+    box(0.05, 1.95, eW - 0.62, doorDark, L.x1 - 0.08, py, eMid);
+    box(0.06, 1.75, eW - 0.82, doorWood, L.x1 - 0.1, py, eMid);
+  }
+  box(0.07, 0.6, 0.4, doorMetal, L.x1 - 0.13, 3.05, eMid + eW * 0.32);   // lock plate
+  box(0.12, 0.13, 0.46, doorMetal, L.x1 - 0.17, 3.05, eMid + eW * 0.32); // handle
+  box(0.05, 0.09, 0.42, doorMetal, L.x1 - 0.12, 4.35, eMid - eW * 0.3);  // chain
+  cyl(0.06, 0.06, 0.08, 8, doorMetal, L.x1 - 0.12, 5.0, eMid);           // peephole
+  // threshold, doormat, a shoe rack and a switch plate
+  box(1.0, 0.09, eW + 0.3, flatMaterial(shade(PALETTE.plasterDark, 0.8), "matte"), L.x1 - 0.35, 0.045, eMid);
+  box(1.9, 0.07, 1.1, fabricMaterial(shade(PALETTE.red, 0.8)), L.x1 - 1.6, 0.035, eMid, 0.06);
+  box(0.9, 0.12, 1.8, doorDark, L.x1 - 0.75, 0.06, ENTRY.z0 - 1.15);
+  for (let i = 0; i < 3; i++) box(0.75, 0.09, 1.6, flatMaterial(PALETTE.wood, "wood"), L.x1 - 0.75, 0.9 + i * 0.9, ENTRY.z0 - 1.15);
+  for (let i = 0; i < 2; i++) box(0.34, 0.28, 0.6, fabricMaterial(i ? PALETTE.blue : PALETTE.plasterWorn), L.x1 - 0.75, 1.1 + i * 0.9, ENTRY.z0 - 1.5 + i * 0.5, r() * 0.3);
+  box(0.1, 0.42, 0.3, flatMaterial(shade(PALETTE.plaster, 1.02), "matte"), L.x1 - 0.28, 3.7, ENTRY.z0 - 0.55);
+  // the landing beyond the door: a darker floor, walls, a lower ceiling, the stair going down, one dim bulb
+  const landingMat = flatMaterial(shade(PALETTE.plasterWorn, 0.82), "matte");
+  box(3.4, 0.1, 3.6, flatMaterial(shade(PALETTE.tileVar, 0.8), "matte"), L.x1 + 2.0, 0.05, eMid);
+  box(0.4, CEIL, 3.6, landingMat, L.x1 + 3.8, CEIL / 2, eMid);                 // landing back wall
+  box(3.4, CEIL, 0.4, landingMat, L.x1 + 2.0, CEIL / 2, eMid - 1.8);           // landing side walls
+  box(3.4, CEIL, 0.4, landingMat, L.x1 + 2.0, CEIL / 2, eMid + 1.8);
+  box(3.6, 0.3, 4.0, flatMaterial(shade(PALETTE.plasterWorn, 0.7), "matte"), L.x1 + 2.0, 7.9, eMid); // lower ceiling
+  for (let i = 0; i < 5; i++) { // the stair going down away from the door
+    const sx = L.x1 + 3.6 - i * 0.0, sy = -0.55 * (i + 1);
+    box(0.55, 0.22, 2.6, flatMaterial(shade(PALETTE.tileVar, 0.72 - i * 0.05), "matte"), L.x1 + 0.9 + i * 0.55, sy + 0.11, eMid + 0.2);
+  }
+  const landingBulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), new THREE.MeshStandardMaterial({ color: PALETTE.lampGlow, emissive: new THREE.Color(PALETTE.lampGlow), emissiveIntensity: 1.4, roughness: 0.6 }));
+  landingBulb.position.set(L.x1 + 2.4, 7.3, eMid); scene.add(landingBulb);
+  const landingLight = new THREE.PointLight(new THREE.Color(PALETTE.lampPool), 14, 11, 2);
+  landingLight.position.set(L.x1 + 2.2, 6.9, eMid); scene.add(landingLight);
+  spots.push([L.x1 - 2.2, 0, eMid], [L.x1 - 1.4, 0, eMid + 2.0]);
 
   // outside the kitchen window: sky, the block opposite, frame, grille, sill, a net curtain
   const skyTex = p.night ? T.nightSky! : T.sky!;

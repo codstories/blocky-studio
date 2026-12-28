@@ -52,9 +52,9 @@ export const wornPlasterCanvas = (o: WornPlasterOpts): { canvas: HTMLCanvasEleme
     ctx.globalAlpha = 1; ctx.restore();
   }
   // thin scuffs: few, long and faint, so they read as wear rather than scratches on glass
-  for (let i = 0; i < (o.scuffs ?? 40); i++) {
+  for (let i = 0; i < (o.scuffs ?? 22); i++) {
     const x = r() * S, y = r() * S, len = 10 + r() * 44, a = r() * Math.PI, w = 0.7 + r() * 1.1;
-    ctx.strokeStyle = r() < 0.6 ? `rgba(120,100,80,${0.04 + r() * 0.05})` : `rgba(255,252,244,${0.03 + r() * 0.04})`;
+    ctx.strokeStyle = r() < 0.6 ? `rgba(120,100,80,${0.025 + r() * 0.03})` : `rgba(255,252,244,${0.02 + r() * 0.025})`;
     ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y);
     ctx.quadraticCurveTo(x + Math.cos(a) * len * 0.5 + (r() - 0.5) * 6, y + Math.sin(a) * len * 0.5 + (r() - 0.5) * 6, x + Math.cos(a) * len, y + Math.sin(a) * len);
     ctx.stroke();

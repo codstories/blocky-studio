@@ -203,11 +203,11 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), new THREE.MeshStandardMaterial({ color: "#ffe6bd", emissive: new THREE.Color("#ffca8a"), emissiveIntensity: 1.6, roughness: 0.5 }));
   bulb.position.y = 1.3;
   lamp.add(lampBase, lampStem, shade, bulb);
-  lamp.position.set(night.position.x - 0.55, 2.2, night.position.z);
+  lamp.position.set(night.position.x + 0.55, 2.2, night.position.z + 0.15);
   lamp.traverse((o) => { o.castShadow = true; });
   scene.add(lamp);
-  const lampLight = new THREE.PointLight(new THREE.Color("#ffc48a"), 2.2, 6, 2);
-  lampLight.position.set(night.position.x - 0.55, 3.45, night.position.z);
+  const lampLight = new THREE.PointLight(new THREE.Color("#ffc48a"), 3.2, 7, 2);
+  lampLight.position.set(night.position.x + 0.55, 3.45, night.position.z + 0.15);
   scene.add(lampLight);
   const clockBody = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.62, 0.7), flat("#1a1a20", { roughness: 0.7 }));
   clockBody.position.set(night.position.x, 2.5, night.position.z);

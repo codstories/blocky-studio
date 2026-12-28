@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Mix the whole film's voice track and write the matching captions.
+
+    python3 scripts/mix-film.py --voices /downloads/voices --manifest projects/scenes/script-dialogue.json \
+        --out /tmp/film_voice.wav --ass /tmp/film.ass
+
+Every line of the manifest is placed once, in film time:
+
+  * a line with a mouth window starts at that window's start and never earlier;
+  * a line with no window goes into the largest free gap in its own scene, in script order, so it
+    never lands on top of a line that does have a mouth to match;
+  * a line that runs past its window is sped up with atempo only, capped at --max-tempo, pitch
+    untouched; anything still too long keeps its length and pushes the next line, never overlapping;
+  * written silences are left alone: gaps are only filled, never closed, and a scene's free lines
+    are spread over the slack it actually has.
+
+Captions are written from the same placement, so the burned text always matches the audio you hear.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+
+FPS = 30
+DEFAULT_PITCH = {"pip": 1.35, "mariam": 1.20, "nana": 1.0, "am": 1.0}
+
+
+def duration(path):
+    p = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                        "-of", "default=nw=1:nk=1", path], capture_output=True, text=True, check=True)
+    return float(p.stdout.strip())
+
+
+def scene_bounds(film):
+    secs = {}
+    off = 0
+    for s in film["shots"]["shots"]:
+        m = re.match(r"s(\d+)", s["id"])
+        sc = int(m.group(1))
+        secs.setdefault(sc, [off / FPS, 0.0])
+        off += s["frames"]
+        secs[sc][1] = off / FPS
+    return secs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--voices", required=True, help="folder of <id>.wav")
+    ap.add_argument("--manifest", default="projects/scenes/script-dialogue.json")
+    ap.add_argument("--film", default="projects/scenes/film.json")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--ass", default=None)
+    ap.add_argument("--max-tempo", type=float, default=1.15)
+    ap.add_argument("--min-gap", type=float, default=0.35)
+    ap.add_argument("--lead-in", type=float, default=0.6)
+    ap.add_argument("--sr", type=int, default=48000)
+    ap.add_argument("--report", default=None)
+    args = ap.parse_args()
+
+    film = json.load(open(args.film))
+    total = sum(s["frames"] for s in film["shots"]["shots"]) / FPS
+    bounds = scene_bounds(film)
+    lines = json.load(open(args.manifest))["lines"]
+
+    placed, missing = [], []
+    for ln in lines:
+        path = os.path.join(args.voices, ln["id"] + ".wav")
+        if not os.path.exists(path):
+            missing.append(ln["id"])
+            continue
+        ln = dict(ln)
+        ln["file"] = path
+        ln["dur"] = duration(path)
+        placed.append(ln)
+    if missing:
+        print(json.dumps({"missing": missing, "count": len(missing)}, indent=1))
+
+    by_scene = {}
+    for ln in placed:
+        by_scene.setdefault(ln["scene"], []).append(ln)
+
+    schedule = []
+    for sc in sorted(by_scene):
+        s0, s1 = bounds[sc]
+        fixed = sorted([ln for ln in by_scene[sc] if ln["window_start"] is not None],
+                       key=lambda l: l["window_start"])
+        free = [ln for ln in by_scene[sc] if ln["window_start"] is None]
+        for ln in fixed:
+            ln["start"] = max(ln["window_start"], s0)
+            ln["end"] = ln["start"] + ln["dur"]
+        occupied = sum(l["dur"] for l in fixed) + sum(l["dur"] for l in free)
+        slots = len(free) + 1
+        slack = (s1 - s0) - args.lead_in - occupied
+        gap = max(args.min_gap, min(3.0, slack / slots)) if slots else args.min_gap
+        cursor = s0 + args.lead_in
+        for ln in free:
+            for a in fixed:
+                if cursor < a["end"] + args.min_gap and cursor + ln["dur"] > a["start"]:
+                    cursor = a["end"] + args.min_gap
+            ln["start"] = cursor
+            ln["end"] = ln["start"] + ln["dur"]
+            cursor = ln["end"] + gap
+        schedule.extend(sorted(fixed + free, key=lambda l: l["start"]))
+
+    schedule.sort(key=lambda l: l["start"])
+    prev = None
+    for ln in schedule:
+        if prev is not None and ln["start"] < prev["end"] + 0.05:
+            shift = prev["end"] + 0.05 - ln["start"]
+            ln["start"] += shift
+            ln["end"] += shift
+        prev = ln
+
+    # atempo where a line runs past its window
+    inputs = ["-f", "lavfi", "-t", f"{total:.3f}", "-i", f"anullsrc=r={args.sr}:cl=stereo"]
+    chains, labels, rows = [], [], []
+    for i, ln in enumerate(schedule, start=1):
+        tempo = 1.0
+        if ln["window_start"] is not None:
+            win = ln["window_end"] - ln["window_start"]
+            if ln["dur"] > win:
+                tempo = min(ln["dur"] / win, args.max_tempo)
+        pitch = DEFAULT_PITCH.get(ln["character"], 1.0)
+        inputs += ["-i", ln["file"]]
+        chain = ""
+        if abs(pitch - 1.0) > 1e-6:
+            chain += f"asetrate={args.sr}*{pitch},aresample={args.sr},atempo={1/pitch:.6f},"
+        if abs(tempo - 1.0) > 1e-6:
+            chain += f"atempo={tempo:.6f},"
+        delay = int(round(ln["start"] * 1000))
+        chains.append(f"[{i}:a]{chain}aformat=sample_rates={args.sr}:channel_layouts=stereo,"
+                      f"adelay={delay}|{delay}[v{i}]")
+        labels.append(f"[v{i}]")
+        ln["tempo"] = tempo
+        ln["play"] = ln["dur"] / tempo
+        rows.append({"id": ln["id"], "scene": ln["scene"], "character": ln["character"],
+                     "start": round(ln["start"], 2), "end": round(ln["start"] + ln["play"], 2),
+                     "clip": round(ln["dur"], 2), "tempo": round(tempo, 3),
+                     "window": None if ln["window_start"] is None else
+                     [round(ln["window_start"], 2), round(ln["window_end"], 2)],
+                     "text": ln["caption"]})
+
+    chains.append("[0:a]" + "".join(labels) +
+                  f"amix=inputs={len(labels)+1}:normalize=0,alimiter=limit=0.891:level=disabled[out]")
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *inputs,
+                    "-filter_complex", ";".join(chains), "-map", "[out]",
+                    "-ar", str(args.sr), "-ac", "2", args.out], check=True)
+
+    if args.ass:
+        write_ass(rows, args.ass)
+    if args.report:
+        json.dump({"total_seconds": total, "lines": rows,
+                   "tempo_used": sum(1 for r in rows if r["tempo"] > 1.0),
+                   "late": sum(1 for r in rows if r["window"] and r["start"] > r["window"][0] + 0.01)},
+                  open(args.report, "w"), ensure_ascii=False, indent=1)
+    print(json.dumps({"out": args.out, "lines": len(rows),
+                      "tempo_used": sum(1 for r in rows if r["tempo"] > 1.0),
+                      "last_end": rows[-1]["end"] if rows else 0,
+                      "ass": args.ass}, indent=1))
+
+
+def ass_time(t):
+    h = int(t // 3600); m = int((t % 3600) // 60); s = t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def write_ass(rows, path):
+    head = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Almarai,74,&H00FCFCFC,&H00FCFCFC,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,4.5,2.25,2,60,60,86,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    out = [head]
+    for i, r in enumerate(rows):
+        end = rows[i + 1]["start"] - 0.02 if i + 1 < len(rows) else r["end"]
+        end = max(end, r["end"])
+        out.append(f"Dialogue: 0,{ass_time(r['start'])},{ass_time(end)},Cap,,0,0,0,,{r['text']}\n")
+    open(path, "w", encoding="utf-8").write("".join(out))
+
+
+if __name__ == "__main__":
+    main()

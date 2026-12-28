@@ -422,6 +422,47 @@ vfx.add("cloud", (p, seed) => {
   };
 });
 
+// ---------------------------------------------------------------- a loose page on the wind
+// A single sheet lifted off a notebook: it leaves a point, arcs up, then slides away and drops.
+// Stateless like every effect: where it is at frame f is a pure function of f, the path and the seed.
+vfx.add("paper", (p, seed) => {
+  const from: [number, number, number] = p.from ?? [0, 3.6, 0];
+  const to: [number, number, number] = p.to ?? [0, 0.4, -8];
+  const at = p.at ?? 0, dur = p.dur ?? 90, w = p.size?.[0] ?? 1.05, h = p.size?.[1] ?? 1.45;
+  const lift = p.lift ?? 2.6;                       // how high the gust carries it before it drops
+  const colour = p.color ?? "#f2ece0", ink = p.ink ?? "#4a4238";
+  const r = rng(seed + 71);
+  // the page: a thin box with a few ruled lines and a scribble, so it reads as written paper and not a card
+  const c = document.createElement("canvas"); c.width = 128; c.height = 176;
+  const g2 = c.getContext("2d")!;
+  g2.fillStyle = colour; g2.fillRect(0, 0, 128, 176);
+  g2.strokeStyle = ink; g2.globalAlpha = 0.5; g2.lineWidth = 2;
+  for (let i = 0; i < 9; i++) { const y = 26 + i * 16; g2.beginPath(); g2.moveTo(12, y); g2.lineTo(12 + (86 + r() * 26), y); g2.stroke(); }
+  g2.globalAlpha = 0.75; g2.lineWidth = 3;
+  g2.beginPath(); g2.moveTo(14, 24); g2.bezierCurveTo(44, 8, 78, 40, 112, 20); g2.stroke();
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, metalness: 0, side: THREE.DoubleSide });
+  const page = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.02), mat);
+  page.castShadow = true;
+  const g = new THREE.Group(); g.add(page);
+  const spin = [r() * 3 + 2, r() * 2 + 1.2, r() * 2];
+  return {
+    object: g,
+    update: (f) => {
+      const u = (f - at) / dur;
+      if (u <= 0 || u >= 1) { g.visible = false; return; }
+      g.visible = true;
+      // eased path: a fast lift, then a slower drift out, then a drop as the gust lets go
+      const e = 1 - Math.pow(1 - u, 2.1);
+      const x = from[0] + (to[0] - from[0]) * e + Math.sin(u * 7 + seed) * 0.22 * (1 - u);
+      const z = from[2] + (to[2] - from[2]) * e;
+      const y = from[1] + (to[1] - from[1]) * e + Math.sin(Math.PI * Math.min(1, u * 1.6)) * lift - u * u * 0.6;
+      g.position.set(x, y, z);
+      page.rotation.set(spin[0] * u + Math.sin(u * 11) * 0.35, spin[1] * u, spin[2] * u + Math.cos(u * 9) * 0.3);
+    },
+  };
+});
+
 // ---------------------------------------------------------------- props (simple matte primitives)
 // items: [{ shape: "box" | "cyl", pos: [x, y, z] (centre), size: [w, h, d] or [radius, height], color, rotY, rotZ, glow }]
 vfx.add("props", (p) => {

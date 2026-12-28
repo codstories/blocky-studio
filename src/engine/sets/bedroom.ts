@@ -201,9 +201,12 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 0.14, 10), flat(p.metal, { roughness: 0.55, metalness: 0.5 }));
   const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.25, 8), flat(p.metal, { roughness: 0.55, metalness: 0.5 }));
   lampStem.position.y = 0.7;
-  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.62, 0.62, 12, 1, true), flat("#e9d9b8", { roughness: 0.9 }));
-  shade.position.y = 1.5; shade.rotation.x = Math.PI;
-  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), new THREE.MeshStandardMaterial({ color: "#ffe6bd", emissive: new THREE.Color("#ffca8a"), emissiveIntensity: 1.6, roughness: 0.5 }));
+  // the shade opens downward and is lit from the inside: a single-sided cone shows nothing of its inside, so the
+  // lamp read as a funnel with a bulb hanging under it
+  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.62, 0.66, 14, 1, true),
+    new THREE.MeshStandardMaterial({ color: "#e9d9b8", roughness: 0.9, side: THREE.DoubleSide, emissive: new THREE.Color("#ffb877"), emissiveIntensity: 0.32 }));
+  shade.position.y = 1.52;
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 6), new THREE.MeshStandardMaterial({ color: "#ffe6bd", emissive: new THREE.Color("#ffca8a"), emissiveIntensity: 1.6, roughness: 0.5 }));
   bulb.position.y = 1.3;
   lamp.add(lampBase, lampStem, shade, bulb);
   lamp.position.set(night.position.x + 0.55, 2.2, night.position.z + 0.15);

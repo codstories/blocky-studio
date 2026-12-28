@@ -184,7 +184,7 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
     const leg = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.9, 0.14), flat(p.metal, { roughness: 0.6, metalness: 0.4 }));
     leg.position.set(dx, 0.95, dz); chair.add(leg);
   }
-  chair.position.set(2.0, 0, -D / 2 + 3.9); chair.rotation.y = 0.42;
+  chair.position.set(3.5, 0, -D / 2 + 2.9); chair.rotation.y = 0.75; // tucked at the desk's end, out of the bed's camera line
   chair.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
   scene.add(chair);
 

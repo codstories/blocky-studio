@@ -13,13 +13,6 @@
      "night": false
     },
     "look": "INTERIOR_HIGHKEY",
-    "lookOverrides": {
-     "lights": {
-      "hemi": {
-       "intensity": 1.15
-      }
-     }
-    },
     "actors": [
      {
       "character": "nana",

@@ -24,6 +24,13 @@ export type EgyptianFlatParams = {
   flood: number;
   /** night shot: warm practical point lights on, and the sky through the window and the balcony door at night */
   night: boolean;
+  /** where the front-door key sits: omitted = standing in the lock. A point puts it in the room, e.g. a hand in scene 8c.
+   *  The point is the grip end; the key runs from there toward -x, bow outermost. */
+  keyAt?: [number, number, number] | null;
+  /** heading of the key in degrees, when keyAt is set: 0 keeps it pointing toward -x, as in the lock */
+  keyYaw?: number;
+  /** tilt of the key about its own side axis in degrees: -90 stands it upright, bow down, as a hand holds it out */
+  keyTilt?: number;
 };
 export const EGYPTIAN_FLAT_DEFAULTS: EgyptianFlatParams = { seed: 41, flood: 0, night: false };
 
@@ -293,6 +300,19 @@ export const buildEgyptianFlat = (scene: THREE.Scene, p: EgyptianFlatParams, see
   box(0.07, 0.6, 0.4, doorMetal, L.x1 - 0.13, 3.05, eMid + eW * 0.32);   // lock plate
   box(0.12, 0.13, 0.46, doorMetal, L.x1 - 0.17, 3.05, eMid + eW * 0.32); // handle
   box(0.05, 0.09, 0.42, doorMetal, L.x1 - 0.12, 4.35, eMid - eW * 0.3);  // chain
+  // the key, standing in the lock: a shaft, a bit and a bow. Scene 8c is about this object.
+  const brass = flatMaterial(shade(PALETTE.lampGlow, 0.78), "metal");
+  const kz = eMid + eW * 0.32;
+  const kp = p.keyAt ?? [L.x1, 3.05, kz];
+  const keyG = new THREE.Group();
+  keyG.position.set(kp[0], kp[1], kp[2]);
+  keyG.rotation.y = THREE.MathUtils.degToRad(p.keyYaw ?? 0);
+  keyG.rotation.z = THREE.MathUtils.degToRad(p.keyTilt ?? 0);
+  scene.add(keyG);
+  const kShaft = cyl(0.055, 0.055, 0.46, 6, brass, -0.36, 0, 0); kShaft.rotation.z = Math.PI / 2; keyG.add(kShaft);
+  const kBow = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.038, 6, 12), brass);
+  kBow.position.set(-0.66, 0, 0); kBow.castShadow = true; keyG.add(kBow); // the bow: a ring, so the key reads as a key
+  const kBit = box(0.06, 0.17, 0.11, brass, -0.18, -0.10, 0); keyG.add(kBit);
   cyl(0.06, 0.06, 0.08, 8, doorMetal, L.x1 - 0.12, 5.0, eMid);           // peephole
   // threshold, doormat, a shoe rack and a switch plate
   box(1.0, 0.09, eW + 0.3, flatMaterial(shade(PALETTE.plasterDark, 0.8), "matte"), L.x1 - 0.35, 0.045, eMid);

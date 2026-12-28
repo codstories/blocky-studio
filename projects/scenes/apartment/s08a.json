@@ -5,8 +5,8 @@
   "height": 1080,
   "shots": [
    {
-    "id": "s02_tea",
-    "frames": 40,
+    "id": "s08a_front_door",
+    "frames": 660,
     "set": "egyptianFlat",
     "setParams": {
      "flood": 0,
@@ -15,69 +15,54 @@
     "look": "INTERIOR_HIGHKEY",
     "actors": [
      {
-      "character": "nana",
-      "pos": [
-       -9.0,
-       -7.4
-      ],
-      "yaw": 200,
-      "faces": [
-       {
-        "f": 0,
-        "v": "neutralTalk"
-       },
-       {
-        "f": 12,
-        "v": "angryTalk"
-       }
-      ]
-     },
-     {
       "character": "pip",
       "pos": [
-       -5.9,
-       -3.7
+       12.1,
+       -1.3
       ],
-      "yaw": 215,
+      "yaw": 86,
+      "scale": 0.86,
       "faces": [
        {
         "f": 0,
-        "v": "blank"
-       },
-       {
-        "f": 18,
         "v": "worried"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "presentPlate",
+        "at": -16
        }
       ]
      }
     ],
     "camera": {
-     "fov": 48,
+     "fov": 50,
      "keys": [
       {
        "f": 0,
        "pos": [
-        -10.6,
-        5.0,
-        3.4
+        6.0,
+        4.6,
+        4.0
        ],
        "target": [
-        -7.2,
-        3.3,
-        -6.0
+        13.6,
+        3.2,
+        -1.3
        ]
       },
       {
-       "f": 1,
+       "f": 659,
        "pos": [
-        -10.55,
-        5.0,
-        3.35
+        6.4,
+        4.6,
+        3.7
        ],
        "target": [
-        -7.2,
-        3.3,
-        -6.0
+        13.7,
+        3.2,
+        -1.3
        ],
        "ease": "linear"
       }
@@ -85,11 +70,11 @@
     },
     "shadow": {
      "focus": [
-      -6.5,
+      13.0,
       2.0,
-      -4.5
+      -1.3
      ],
-     "extent": 22
+     "extent": 18
     }
    }
   ],
@@ -97,21 +82,21 @@
    "pip": {
     "skin": "#d9a27a",
     "hair": {
-     "style": "bun",
-     "color": "#2a6f6a"
+     "style": "sidePart",
+     "color": "#241a14"
     },
     "outfit": {
      "torso": {
       "kind": "plain",
-      "color": "#e6e1d4"
+      "color": "#f2c230"
      },
      "sleeves": {
-      "color": "#e6e1d4",
-      "cuff": "#8a7a66"
+      "color": "#f2c230",
+      "cuff": "#2b3a67"
      },
      "legs": {
-      "color": "#5a6472",
-      "shoes": "#2a2a30"
+      "color": "#2b3a67",
+      "shoes": "#141826"
      }
     }
    },
@@ -119,17 +104,17 @@
     "skin": "#b98562",
     "hair": {
      "style": "headscarf",
-     "color": "#cdb79a"
+     "color": "#455c6b"
     },
     "outfit": {
      "torso": {
       "kind": "stripes",
-      "color": "#8a5a52",
-      "color2": "#e6d8c2",
+      "color": "#7a4a9a",
+      "color2": "#e8d8f0",
       "bands": 6
      },
      "sleeves": {
-      "color": "#8a5a52"
+      "color": "#7a4a9a"
      },
      "legs": {
       "color": "#4a3a50",
@@ -138,5 +123,7 @@
     }
    }
   }
- }
+ },
+ "captions": [],
+ "scale": 1
 }

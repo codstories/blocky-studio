@@ -1,0 +1,160 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "shots": [
+   {
+    "id": "s08c_front_door_key",
+    "frames": 420,
+    "set": "egyptianFlat",
+    "setParams": {
+     "flood": 0,
+     "night": false,
+     "keyAt": [
+      10.63,
+      2.52,
+      -0.96
+     ],
+     "keyYaw": -30,
+     "keyTilt": -60
+    },
+    "look": "INTERIOR_HIGHKEY",
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       13.4,
+       -1.05
+      ],
+      "yaw": 250,
+      "scale": 0.86,
+      "look": [
+       -0.03,
+       0.02
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "reachForward",
+        "at": -4
+       }
+      ]
+     },
+     {
+      "character": "nana",
+      "pos": [
+       11.2,
+       -3.25
+      ],
+      "yaw": 40,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "reachForward",
+        "at": -4
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 50,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        6.6,
+        3.7,
+        3.4
+       ],
+       "target": [
+        12.6,
+        2.7,
+        -2.15
+       ]
+      },
+      {
+       "f": 419,
+       "pos": [
+        6.8,
+        3.7,
+        3.2
+       ],
+       "target": [
+        12.6,
+        2.7,
+        -2.15
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      12.4,
+      2.4,
+      -2.2
+     ],
+     "extent": 22
+    }
+   }
+  ],
+  "cast": {
+   "pip": {
+    "skin": "#d9a27a",
+    "hair": {
+     "style": "sidePart",
+     "color": "#241a14"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#f2c230"
+     },
+     "sleeves": {
+      "color": "#f2c230",
+      "cuff": "#2b3a67"
+     },
+     "legs": {
+      "color": "#2b3a67",
+      "shoes": "#141826"
+     }
+    }
+   },
+   "nana": {
+    "skin": "#b98562",
+    "hair": {
+     "style": "headscarf",
+     "color": "#455c6b"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "stripes",
+      "color": "#7a4a9a",
+      "color2": "#e8d8f0",
+      "bands": 6
+     },
+     "sleeves": {
+      "color": "#7a4a9a"
+     },
+     "legs": {
+      "color": "#4a3a50",
+      "shoes": "#f2f0ee"
+     }
+    }
+   }
+  }
+ },
+ "captions": [],
+ "scale": 1
+}

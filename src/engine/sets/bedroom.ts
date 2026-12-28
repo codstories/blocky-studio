@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { rng } from "../core/rng";
 import { makeCanvas, noiseCanvas, toTexture } from "../tex/textures";
 import { fieldFromCanvas, reliefMaterial } from "../tex/relief";
+import { wornPlasterCanvas } from "../tex/plaster";
 
 export type BedroomParams = {
   width: number; depth: number; height: number;
@@ -31,31 +32,9 @@ export const BEDROOM_DEFAULTS: BedroomParams = {
   rug: { w: 6.4, d: 4.2, a: "#8a3a32", b: "#c9a45a", c: "#2b3a67" },
 };
 
-const plasterCanvas = (p: BedroomParams, seed: number) => {
-  const S = 512, { canvas, ctx } = makeCanvas(S), r = rng(seed);
-  ctx.fillStyle = p.plaster; ctx.fillRect(0, 0, S, S);
-  // mottling: a few soft patches a shade darker, then a grain overlay
-  const a = new THREE.Color(p.plasterDark), c = new THREE.Color();
-  for (let i = 0; i < 90; i++) {
-    c.copy(a).lerp(new THREE.Color(p.plaster), r() * 0.5);
-    ctx.globalAlpha = 0.04 + r() * 0.06;
-    ctx.fillStyle = "#" + c.getHexString();
-    const w = 14 + r() * 46, h = 10 + r() * 40;
-    ctx.beginPath(); ctx.ellipse(r() * S, r() * S, w / 2, h / 2, r() * 3, 0, Math.PI * 2); ctx.fill();
-  }
-  // stains: low alpha, near the floor line and around the window
-  for (let i = 0; i < 9; i++) {
-    ctx.globalAlpha = 0.05 + r() * 0.07;
-    ctx.fillStyle = p.plasterStain;
-    const x = r() * S, y = r() * S, w = 20 + r() * 80, h = 30 + r() * 140;
-    ctx.beginPath(); ctx.ellipse(x, y, w / 2, h / 2, 0, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  const n = noiseCanvas({ size: S, seed: seed + 2, dark: "#000000", light: "#ffffff", baseCells: 60, octaves: 4, contrast: 1.1, grain: 0.6 });
-  ctx.globalAlpha = 0.10; ctx.globalCompositeOperation = "overlay"; ctx.drawImage(n, 0, 0);
-  ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
-  return canvas;
-};
+const plasterCanvas = (p: BedroomParams, seed: number) =>
+  // the shared worn-plaster recipe: scuffs, a faded band at the base and hairline cracks, never big soft clouds
+  wornPlasterCanvas({ seed, paint: p.plaster, plaster: p.plaster, plasterDark: p.plasterDark, baseBand: 0.6, scuffs: 110, cracks: 8 }).canvas;
 
 const tileCanvas = (p: BedroomParams, seed: number) => {
   const S = 512, n = 8, h = S / n, { canvas, ctx } = makeCanvas(S), r = rng(seed);

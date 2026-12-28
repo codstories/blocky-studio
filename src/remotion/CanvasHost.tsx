@@ -4,8 +4,9 @@
 // Motion blur: the engine is drawn at N sub-frame times and the 2D canvas keeps their running average, which gives
 // the stepped multi-sample smear measured on the reference. Supersampling: the 2D copy downsamples the GL canvas.
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Engine } from "../engine/Engine";
+import { SIGN_FONT, SIGN_FONT_FILE } from "../engine/tex/signage";
 import "../engine/programs";
 
 export const CanvasHost: React.FC<{ program: string; props?: Record<string, unknown>; scale?: number }> = ({ program, props, scale = 2 }) => {
@@ -15,8 +16,19 @@ export const CanvasHost: React.FC<{ program: string; props?: Record<string, unkn
   const out = useRef<HTMLCanvasElement>(null);
   const engine = useRef<Engine | null>(null);
   const [info, setInfo] = useState("");
+  // every set may paint Arabic signs, so the sign font has to be in document.fonts before a set is built
+  const [fontsReady, setFontsReady] = useState(false);
+  useEffect(() => {
+    const h = delayRender("signage font");
+    const face = new FontFace(SIGN_FONT, `url(${staticFile(SIGN_FONT_FILE)})`);
+    face.load()
+      .then((f) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(f); })
+      .catch(() => { /* a missing font must not stop a render; the sign falls back to a system face */ })
+      .finally(() => { setFontsReady(true); continueRender(h); });
+  }, []);
 
   useEffect(() => {
+    if (!fontsReady) return;
     const c = document.createElement("canvas");
     glCanvas.current = c;
     const e = new Engine(c, width, height, program, props ?? {}, scale);
@@ -26,7 +38,7 @@ export const CanvasHost: React.FC<{ program: string; props?: Record<string, unkn
     if (/swiftshader|llvmpipe|software/i.test(e.info.renderer)) console.error("[engine] SOFTWARE RENDERER in use");
     setInfo(s);
     return () => { e.dispose(); engine.current = null; };
-  }, [width, height, program, scale]);
+  }, [width, height, program, scale, fontsReady]);
 
   useLayoutEffect(() => {
     const e = engine.current, g = out.current?.getContext("2d");

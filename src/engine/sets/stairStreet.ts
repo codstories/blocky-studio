@@ -10,6 +10,8 @@ import * as THREE from "three";
 import { rng } from "../core/rng";
 import { makeCanvas, noiseCanvas, scatterStrokes, toTexture } from "../tex/textures";
 import { coursedStones, fieldFromCanvas, reliefMaterial, type Courses, type Field } from "../tex/relief";
+import { wornPlasterCanvas } from "../tex/plaster";
+import { signCanvas as signFaceCanvas, hasArabic } from "../tex/signage";
 
 export type StairStreetParams = {
   seed: number;
@@ -22,7 +24,7 @@ export type StairStreetParams = {
   dado: "green" | "red";
 };
 
-export const STAIR_STREET_DEFAULTS: StairStreetParams = { seed: 61, lamps: true, shopSign: "BAKERY", kioskSign: "COLD DRINKS", dado: "green" };
+export const STAIR_STREET_DEFAULTS: StairStreetParams = { seed: 61, lamps: true, shopSign: "مخبز", kioskSign: "مياه باردة", dado: "green" };
 
 /** palette (docs/SET_STYLE_SPEC.md §3) — the only colours this file may use besides per-instance jitter */
 export const P = {
@@ -91,55 +93,10 @@ const blob = (ctx: CanvasRenderingContext2D, x: number, y: number, rad: number, 
 
 /** plaster under flaking paint: paint layer proud, chips showing the worn plaster, stains on top (§2 recipe) */
 const peelSurface = (seed: number, paint: string, o: { chips?: number; stains?: number; size?: number } = {}) => {
-  const S = o.size ?? 512, r = rng(seed);
-  const base = noiseCanvas({ size: S, seed, dark: P.plasterDark, light: P.plaster, baseCells: 5, octaves: 4, contrast: 0.85, grain: 0.3 });
-  const { ctx } = { ctx: base.getContext("2d")! };
-  // the paint itself is not flat: a low-contrast cloud of the same hue
-  const paintCloud = noiseCanvas({ size: S, seed: seed + 3, dark: DARK(paint, 0.86), light: LIGHT(paint, 1.05), baseCells: 3, octaves: 4, contrast: 0.7, grain: 0.22 });
-  ctx.globalAlpha = 1;
-  ctx.drawImage(paintCloud, 0, 0);
-  // chips: paint missing down to the plaster, with a lit broken edge and a dark shadow inside the chip
-  const h = new Float32Array(S * S).fill(1);
-  const stamp = (cx: number, cy: number, rad: number, v: number) => {
-    for (let y = Math.max(0, cy - rad * 1.6) | 0; y < Math.min(S, cy + rad * 1.6); y++)
-      for (let x = Math.max(0, cx - rad * 1.6) | 0; x < Math.min(S, cx + rad * 1.6); x++) {
-        const d = Math.hypot(x - cx, y - cy) / rad;
-        if (d < 1) h[y * S + x] = Math.min(h[y * S + x], v + (1 - v) * d * d);
-      }
-  };
-  const chips = o.chips ?? 14;
-  for (let i = 0; i < chips; i++) {
-    const x = r() * S, y = r() * S, rad = S * (0.055 + r() * 0.1);
-    ctx.save();
-    blob(ctx, x, y, rad, r);
-    ctx.fillStyle = "rgba(60,45,32,0.35)"; ctx.translate(1.5, 1.5); ctx.fill(); ctx.translate(-1.5, -1.5); // shadow lip
-    blob(ctx, x, y, rad, rng(seed + i * 31 + 7));
-    ctx.fillStyle = "#" + new THREE.Color(P.plasterWorn).lerp(new THREE.Color(P.plasterDark), 0.25 + r() * 0.65).getHexString();
-    ctx.fill();
-    ctx.strokeStyle = LIGHT(paint, 1.1); ctx.lineWidth = 3; ctx.globalAlpha = 0.5; ctx.stroke(); ctx.globalAlpha = 1; // the broken paint edge catches light
-    ctx.restore();
-    stamp(x, y, rad * 0.95, 0.35);
-  }
-  // rain has run down this wall for years: soft vertical streaks, dark at the top of the run
-  for (let i = 0; i < 12; i++) {
-    const x = r() * S, y0 = r() * S * 0.6, len = S * (0.2 + r() * 0.6), w = 3 + r() * 12;
-    const g = ctx.createLinearGradient(0, y0, 0, y0 + len);
-    g.addColorStop(0, `rgba(70,55,42,${0.05 + r() * 0.07})`); g.addColorStop(1, "rgba(70,55,42,0)");
-    ctx.fillStyle = g; ctx.fillRect(x, y0, w, len);
-  }
-  // hairline cracks and a little graffiti-grade scuff
-  scatterStrokes(base, rng(seed + 11), 26, "rgba(70,55,42,0.35)", [8, 34], [0.6, 1.6], [0.3, 0.7]);
-  // stains last, so they sit on both paint and chips (§2 step 2)
-  for (let i = 0; i < (o.stains ?? 10); i++) {
-    const x = r() * S, y = r() * S, rad = S * (0.05 + r() * 0.16);
-    ctx.save();
-    blob(ctx, x, y, rad, rng(seed + 200 + i * 13));
-    const g = ctx.createRadialGradient(x, y, 1, x, y, rad);
-    g.addColorStop(0, `rgba(90,70,50,${0.05 + r() * 0.07})`); g.addColorStop(1, "rgba(90,70,50,0)");
-    ctx.fillStyle = g; ctx.fill();
-    ctx.restore();
-  }
-  return { canvas: base, height: { data: h, size: S } as Field };
+  // the shared worn-plaster recipe: thin scuffs, a faded band at the base, hairline cracks. The old version drew
+  // large soft blobs for the chips, which read as mould; that is gone (docs/SET_STYLE_SPEC.md §2).
+  const worn = wornPlasterCanvas({ seed, paint, plaster: P.plaster, plasterDark: P.plasterDark, size: o.size ?? 512, baseBand: 0.55, scuffs: 120, cracks: 9 });
+  return { canvas: worn.canvas, height: worn.height };
 };
 
 let PLASTER: ReturnType<typeof peelSurface> | null = null;
@@ -179,6 +136,9 @@ const FONT: Record<string, string[]> = {
 
 /** hand-painted sign: a flat ground, a brush line frame, letters a little off-grid and chipped at the edges */
 const signCanvas = (text: string, o: { bg: string; ink: string; w?: number; h?: number; seed: number; frame?: string }) => {
+  // Arabic lettering goes through the shared signage helper: Almarai, RTL, the browser's own shaping, and the font is
+  // guaranteed loaded by the engine's font gate before any set is built.
+  if (hasArabic(text)) return signFaceCanvas({ text, w: o.w, h: o.h, bg: o.bg, ink: o.ink, frame: o.frame ?? null, seed: o.seed, wear: 1 });
   const W = o.w ?? 512, H = o.h ?? 192, { canvas, ctx } = makeCanvas(W, H), r = rng(o.seed);
   ctx.fillStyle = o.bg; ctx.fillRect(0, 0, W, H);
   // uneven paint: a cloud of the ground colour, a wash of dirt at the bottom

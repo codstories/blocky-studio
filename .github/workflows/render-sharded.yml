@@ -188,7 +188,7 @@ jobs:
             --props=${{ inputs.props }} \
             --frames=${{ matrix.start }}-${{ matrix.end }} \
             --muted --codec=h264 --crf=18 --pixel-format=yuv420p --x264-preset=medium \
-            --gl=swangle --concurrency=${{ inputs.concurrency }} --timeout=300000
+            --gl=swangle --concurrency=${{ inputs.concurrency }} --timeout=900000
       - uses: actions/upload-artifact@v4
         with:
           name: segment-${{ matrix.index }}

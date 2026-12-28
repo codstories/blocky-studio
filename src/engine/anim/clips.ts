@@ -12,6 +12,15 @@ export const clips = new Registry<Clip>("clip");
 const both = (name: string, keys: Key[]) => ({ ["L." + name]: keys, ["R." + name]: keys });
 
 clips.add("rest", { tracks: {} });
+// sitting up in bed: arms come forward and rest on the blanket, a small forward lean, the chin a touch up
+clips.add("sitUp", {
+  tracks: {
+    ...both("shoulderPitch", [{ f: 0, v: 34 }]),
+    ...both("shoulderRoll", [{ f: 0, v: -5 }]),
+    torsoPitch: [{ f: 0, v: 5 }],
+    headPitch: [{ f: 0, v: -3 }],
+  },
+});
 clips.add("shrugOut", { tracks: both("shoulderRoll", [{ f: 0, v: 0 }, { f: 2, v: 40, ease: "backOut" }, { f: 3, v: 42 }, { f: 15, v: 35, ease: "settle" }]) });
 clips.add("wave", {
   tracks: {

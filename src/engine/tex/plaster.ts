@@ -28,20 +28,53 @@ export const wornPlasterCanvas = (o: WornPlasterOpts): { canvas: HTMLCanvasEleme
   ctx.drawImage(ground, 0, 0);
   const paint = noiseCanvas({ size: S, seed: o.seed + 3, dark: shade(o.paint, 0.9), light: shade(o.paint, 1.04), baseCells: 4, octaves: 3, contrast: 0.55, grain: 0.25 });
   ctx.globalAlpha = 0.88; ctx.drawImage(paint, 0, 0); ctx.globalAlpha = 1;
-  for (let i = 0; i < (o.scuffs ?? 90); i++) {
-    const x = r() * S, y = r() * S, len = 4 + r() * 26, a = r() * Math.PI, w = 0.6 + r() * 1.4;
-    ctx.strokeStyle = r() < 0.6 ? `rgba(120,100,80,${0.10 + r() * 0.14})` : `rgba(255,252,244,${0.06 + r() * 0.10})`;
+  // low-amplitude tonal variation across the wall: patchy paint, no hard edges anywhere
+  for (let i = 0; i < 10; i++) {
+    const x = r() * S, y = r() * S, rad = S * (0.25 + r() * 0.45);
+    const g = ctx.createRadialGradient(x, y, rad * 0.15, x, y, rad);
+    const c3 = new THREE.Color(r() < 0.5 ? shade(o.paint, 0.965) : shade(o.paint, 1.03));
+    g.addColorStop(0, `rgba(${Math.round(c3.r * 255)},${Math.round(c3.g * 255)},${Math.round(c3.b * 255)},0.10)`);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  // one or two places where an older coat shows through, with a soft irregular edge
+  for (let i = 0; i < 2; i++) {
+    const cx = r() * S, cy = r() * S * 0.85, rad = S * (0.10 + r() * 0.08);
+    ctx.save();
+    ctx.beginPath();
+    for (let k = 0; k < 10; k++) {
+      const a = (k / 10) * Math.PI * 2, rr = rad * (0.7 + r() * 0.6);
+      const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr * 0.8;
+      if (k === 0) ctx.moveTo(px, py); else ctx.quadraticCurveTo(cx + Math.cos(a - 0.3) * rr * 1.1, cy + Math.sin(a - 0.3) * rr * 1.1, px, py);
+    }
+    ctx.closePath(); ctx.clip();
+    ctx.fillStyle = shade(o.paint, 0.92); ctx.globalAlpha = 0.35; ctx.fillRect(cx - rad * 2, cy - rad * 2, rad * 4, rad * 4);
+    ctx.globalAlpha = 1; ctx.restore();
+  }
+  // thin scuffs: few, long and faint, so they read as wear rather than scratches on glass
+  for (let i = 0; i < (o.scuffs ?? 40); i++) {
+    const x = r() * S, y = r() * S, len = 10 + r() * 44, a = r() * Math.PI, w = 0.7 + r() * 1.1;
+    ctx.strokeStyle = r() < 0.6 ? `rgba(120,100,80,${0.04 + r() * 0.05})` : `rgba(255,252,244,${0.03 + r() * 0.04})`;
     ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y);
-    ctx.quadraticCurveTo(x + Math.cos(a) * len * 0.5 + (r() - 0.5) * 4, y + Math.sin(a) * len * 0.5 + (r() - 0.5) * 4, x + Math.cos(a) * len, y + Math.sin(a) * len);
+    ctx.quadraticCurveTo(x + Math.cos(a) * len * 0.5 + (r() - 0.5) * 6, y + Math.sin(a) * len * 0.5 + (r() - 0.5) * 6, x + Math.cos(a) * len, y + Math.sin(a) * len);
     ctx.stroke();
   }
   const band = o.baseBand ?? 0.5;
   if (band > 0) {
-    const g = ctx.createLinearGradient(0, S, 0, S * 0.78);
-    g.addColorStop(0, `rgba(92,74,56,${0.30 * band})`);
-    g.addColorStop(0.5, `rgba(92,74,56,${0.12 * band})`);
+    const top = S * 0.80;
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(0, S);
+    for (let x = 0; x <= S; x += 4) {
+      const y = top + Math.sin((x / S) * Math.PI * 4 + o.seed) * S * 0.022 + Math.sin((x / S) * Math.PI * 11 + o.seed * 1.7) * S * 0.012;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(S, S); ctx.closePath(); ctx.clip();
+    const g = ctx.createLinearGradient(0, S, 0, top - S * 0.04);
+    g.addColorStop(0, `rgba(92,74,56,${0.26 * band})`);
+    g.addColorStop(0.55, `rgba(92,74,56,${0.10 * band})`);
     g.addColorStop(1, "rgba(92,74,56,0)");
-    ctx.fillStyle = g; ctx.fillRect(0, S * 0.78, S, S * 0.22);
+    ctx.fillStyle = g; ctx.fillRect(0, top - S * 0.05, S, S);
+    ctx.restore();
   }
   const heightData = new Float32Array(S * S).fill(1);
   for (let i = 0; i < (o.cracks ?? 7); i++) {

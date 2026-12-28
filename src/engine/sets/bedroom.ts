@@ -23,13 +23,15 @@ export type BedroomParams = {
 
 export const BEDROOM_DEFAULTS: BedroomParams = {
   width: 13, depth: 12, height: 9,
-  plaster: "#e8ddc8", plasterDark: "#c9b89c", plasterStain: "#a8957c",
-  skirting: "#b8a68c", ceiling: "#efe7d6",
-  tile: "#d9cbb2", tileDark: "#b8a68c", joint: "#8a7a66",
-  wood: "#6b4a30", woodDark: "#49321f", metal: "#3a3a42", red: "#8a3a32", blue: "#2b3a67",
-  bedding: "#3f6b4a", beddingAlt: "#c9d6c0",
+  // one warm palette, four tones: cream plaster, terracotta, warm oak, olive accent. The wardrobe and the bed are the
+  // same oak, so the room reads as chosen rather than assembled (spec §3).
+  plaster: "#eadfc6", plasterDark: "#cdbda0", plasterStain: "#a8957c",
+  skirting: "#b9a583", ceiling: "#f0e8d6",
+  tile: "#d8c9ae", tileDark: "#b9a688", joint: "#8f7f68",
+  wood: "#7a5638", woodDark: "#4e3520", metal: "#3a3a42", red: "#8a3a32", blue: "#6f7a4e",
+  bedding: "#b06a3c", beddingAlt: "#e3d3b8",
   clock: { color: "#ff3a2a", glow: 1 },
-  rug: { w: 6.4, d: 4.2, a: "#8a3a32", b: "#c9a45a", c: "#2b3a67" },
+  rug: { w: 6.4, d: 4.2, a: "#8a5a3a", b: "#c9a45a", c: "#6f7a4e" },
 };
 
 const plasterCanvas = (p: BedroomParams, seed: number) =>
@@ -76,7 +78,7 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   const wallMat = (len: number, hh: number) => {
     const c = document.createElement("canvas"); c.width = c.height = plaster.width;
     c.getContext("2d")!.drawImage(plaster, 0, 0);
-    return reliefMaterial(c, plasterH, { repeat: [Math.max(1, len / 6), Math.max(1, hh / 6)], strength: 1.1, cavity: 0.35, roughness: 0.9 });
+    return reliefMaterial(c, plasterH, { repeat: [Math.max(1, len / 6), 1], strength: 1.1, cavity: 0.35, roughness: 0.9 });
   };
   const tiles = tileCanvas(p, 11);
   const floorMat = reliefMaterial(tiles, fieldFromCanvas(tiles), { repeat: [W / 3.2, D / 3.2], strength: 1.3, cavity: 0.18, roughness: 0.62 });
@@ -191,12 +193,28 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   night.position.set(bedX0 + bedW + 1.2, 0, bedZ0 + 1.4);
   night.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
   scene.add(night);
+  // bedside lamp: a metal base, a stem and a conical shade over a bulb, so the light has a visible source
+  const lamp = new THREE.Group();
+  const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 0.14, 10), flat(p.metal, { roughness: 0.55, metalness: 0.5 }));
+  const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.25, 8), flat(p.metal, { roughness: 0.55, metalness: 0.5 }));
+  lampStem.position.y = 0.7;
+  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.62, 0.62, 12, 1, true), flat("#e9d9b8", { roughness: 0.9 }));
+  shade.position.y = 1.5; shade.rotation.x = Math.PI;
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), new THREE.MeshStandardMaterial({ color: "#ffe6bd", emissive: new THREE.Color("#ffca8a"), emissiveIntensity: 1.6, roughness: 0.5 }));
+  bulb.position.y = 1.3;
+  lamp.add(lampBase, lampStem, shade, bulb);
+  lamp.position.set(night.position.x - 0.55, 2.2, night.position.z);
+  lamp.traverse((o) => { o.castShadow = true; });
+  scene.add(lamp);
+  const lampLight = new THREE.PointLight(new THREE.Color("#ffc48a"), 2.2, 6, 2);
+  lampLight.position.set(night.position.x - 0.55, 3.45, night.position.z);
+  scene.add(lampLight);
   const clockBody = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.62, 0.7), flat("#1a1a20", { roughness: 0.7 }));
   clockBody.position.set(night.position.x, 2.5, night.position.z);
   clockBody.castShadow = true; scene.add(clockBody);
   const display = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.4), new THREE.MeshStandardMaterial({ color: "#2a0806", emissive: new THREE.Color(p.clock.color), emissiveIntensity: 2.6 * p.clock.glow, roughness: 0.5 }));
   display.position.set(night.position.x, 2.5, night.position.z + 0.36); scene.add(display);
-  const clockLight = new THREE.PointLight(new THREE.Color(p.clock.color), 1.6 * p.clock.glow, 3.6, 2);
+  const clockLight = new THREE.PointLight(new THREE.Color(p.clock.color), 0.6 * p.clock.glow, 2.2, 2);
   clockLight.position.set(night.position.x, 2.55, night.position.z + 0.55); scene.add(clockLight);
 
   // wardrobe on the right wall

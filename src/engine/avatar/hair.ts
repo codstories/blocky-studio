@@ -72,13 +72,16 @@ export const buildHair = (style: HairStyle, color: string) => {
       add(grp, cap(R + 0.04, 0.6, 20), mat, [0, 0.8, 0]);
       add(grp, new THREE.CylinderGeometry(R + 0.42, R + 0.5, 0.09, 24), mat, [0, 0.82, -0.06], [-0.12, 0, 0]);
       break;
-    case "headscarf": { // a tarha: covers the whole head, a band across the forehead, a drape down the back
+    case "headscarf": { // a tarha: one smooth covering over the whole skull, a band at the forehead, a drape behind.
+      // The dome is finely tessellated and stands 0.1 clear of the head: a coarse dome cuts inside the head's curve
+      // between its facets and the skin shows through as brown patches, which is exactly how this first came back.
       mat.flatShading = false;
-      add(grp, cap(R + 0.06, 0.6, 18), mat, [0, 0.72, 0]);                                    // crown
-      add(grp, new THREE.CylinderGeometry(R + 0.06, R + 0.08, 0.2, 18), mat, [0, 0.74, 0]);   // the band
-      add(grp, box, mat, [0, 0.32, -0.5], [0.08, 0, 0], [1.0, 0.9, 0.34]);                    // the drape at the back
-      add(grp, box, mat, [0, 0.06, -0.58], [0.06, 0, 0], [0.72, 0.6, 0.22]);                  // the tail
-      for (const sx of [-1, 1]) add(grp, box, mat, [sx * 0.62, 0.52, -0.06], [0, 0, sx * 0.05], [0.18, 0.78, 0.34]); // the sides, behind the face
+      const dome = new THREE.SphereGeometry(R + 0.1, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.66);
+      add(grp, dome, mat, [0, 0.46, 0], [0, 0, 0], [1, 1.22, 1]);
+      add(grp, new THREE.CylinderGeometry(R + 0.11, R + 0.13, 0.2, 28), mat, [0, 0.8, 0]);      // the band
+      add(grp, box, mat, [0, 0.3, -0.44], [0.1, 0, 0], [1.18, 1.15, 0.44]);                     // the drape at the back
+      add(grp, box, mat, [0, 0.0, -0.52], [0.06, 0, 0], [0.84, 0.72, 0.3]);                     // the tail
+      for (const sx of [-1, 1]) add(grp, box, mat, [sx * 0.57, 0.4, -0.03], [0, 0, sx * 0.05], [0.22, 1.05, 0.8]); // the sides, framing the face
       break;
     }
     case "beanie": // H11

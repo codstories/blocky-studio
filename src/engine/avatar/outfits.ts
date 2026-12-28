@@ -141,9 +141,9 @@ export const headTexture = (skin: string, expression: string, opts?: FaceOpts) =
     // with small eyes, and a face drawn to the full head height reads as a baby on a giant head
     const vTop = 0.22, vBot = 0.90, spread = 0.58;
     for (let x = 0; x < 1024; x++) {
-      const ang = (x / 1024 - 0.5) * Math.PI * 2;
-      if (Math.abs(ang) > 1.4) continue;
-      const sx = (0.5 + (Math.sin(ang) / 2) * spread) * F;
+      const ang = (x / 1024 - 0.5) * Math.PI * 2, sin = Math.sin(ang);
+      if (Math.abs(sin) > spread) continue; // the face covers the front of the head only
+      const sx = (0.5 + sin / (2 * spread)) * F;
       g.drawImage(face, sx, 0, 1, F, x, vTop * 512, 1, (vBot - vTop) * 512);
     }
   });

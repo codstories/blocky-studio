@@ -19,7 +19,7 @@ const BASE_W = 1.2, BASE_H = 1.2;
 const TORSO_W = 2.0, TORSO_H = 1.35, TORSO_D = 1.0;
 const LEG_W = 0.86, LEG_H = 1.45, LEG_D = 1.0, SHOE_H = 0.4, SHOE_D = 1.35;
 const LEG_GAP = 0.07; // the two legs stand apart, so they read as two legs
-const ARM_W = 0.62, ARM_H = 1.15, ARM_D = 0.8, HAND_H = 0.42;
+const ARM_W = 0.62, ARM_H = 1.22, ARM_D = 0.8, HAND_H = 0.46;
 const HIP_Y = SHOE_H + LEG_H; // 1.85
 const TORSO_Y = HIP_Y + TORSO_H / 2; // 2.525
 const SHOULDER_Y = HIP_Y + TORSO_H; // 3.2

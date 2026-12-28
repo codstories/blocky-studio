@@ -259,12 +259,12 @@ export const buildEgyptianFlat = (scene: THREE.Scene, p: EgyptianFlatParams, see
   wall(BAL.x1 - BAL.x0, CEIL - BAL.top, 0.5, (BAL.x0 + BAL.x1) / 2, (CEIL + BAL.top) / 2, L.z0);
   const eMid = (ENTRY.z0 + ENTRY.z1) / 2, eW = ENTRY.z1 - ENTRY.z0;
   wall(0.5, CEIL, ENTRY.z0 - L.z0, L.x1, CEIL / 2, (L.z0 + ENTRY.z0) / 2);
-  wall(0.5, CEIL, L.z1 - ENTRY.z1, L.x1, CEIL / 2, (ENTRY.z1 + L.z1) / 2);
+  wall(0.5, CEIL, L.z1 + 2.4 - ENTRY.z1, L.x1, CEIL / 2, (ENTRY.z1 + L.z1 + 2.4) / 2); // runs past the camera side, so no shot sees round the end of it
   wall(0.5, CEIL - ENTRY.top, eW, L.x1, (CEIL + ENTRY.top) / 2, eMid);
   skirting(BAL.x0 - L.x0, 0.14, (L.x0 + BAL.x0) / 2, L.z0 + 0.3);
   skirting(L.x1 - BAL.x1, 0.14, (BAL.x1 + L.x1) / 2, L.z0 + 0.3);
   skirting(0.14, ENTRY.z0 - L.z0, L.x1 - 0.3, (L.z0 + ENTRY.z0) / 2);
-  skirting(0.14, L.z1 - ENTRY.z1, L.x1 - 0.3, (ENTRY.z1 + L.z1) / 2);
+  skirting(0.14, L.z1 + 2.4 - ENTRY.z1, L.x1 - 0.3, (ENTRY.z1 + L.z1 + 2.4) / 2);
 
   // the wall between the rooms, with its wide cased opening
   const dz = (DOOR.z0 + DOOR.z1) / 2;

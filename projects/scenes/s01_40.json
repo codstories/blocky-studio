@@ -1,0 +1,182 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "shots": [
+   {
+    "id": "s01_wake",
+    "frames": 40,
+    "set": "bedroom",
+    "setParams": {},
+    "look": "INTERIOR_NIGHT",
+    "lookOverrides": {
+     "lights": {
+      "hemi": {
+       "sky": "#6e93c4",
+       "ground": "#4a4034",
+       "intensity": 1.25
+      },
+      "key": {
+       "color": "#a8c4ee",
+       "intensity": 0.5,
+       "from": [
+        -0.4,
+        0.9,
+        0.5
+       ],
+       "shadow": true
+      }
+     }
+    },
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       -4.0,
+       -1.9
+      ],
+      "y": -1.35,
+      "yaw": 40,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 1,
+        "v": "worried"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 46,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.9,
+        4.7,
+        4.6
+       ],
+       "target": [
+        -3.3,
+        3.2,
+        -2.2
+       ]
+      },
+      {
+       "f": 1,
+       "pos": [
+        2.85,
+        4.7,
+        4.45
+       ],
+       "target": [
+        -3.3,
+        3.2,
+        -2.2
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      -3,
+      1,
+      -1
+     ],
+     "extent": 24
+    }
+   }
+  ],
+  "cast": {
+   "pip": {
+    "skin": "#d9a27a",
+    "hair": {
+     "style": "bun",
+     "color": "#2a6f6a"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#e6e1d4"
+     },
+     "sleeves": {
+      "color": "#e6e1d4",
+      "cuff": "#8a7a66"
+     },
+     "legs": {
+      "color": "#5a6472",
+      "shoes": "#2a2a30"
+     }
+    }
+   },
+   "nana": {
+    "skin": "#b98562",
+    "hair": {
+     "style": "tufts",
+     "color": "#e6e2da"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "stripes",
+      "color": "#7a4a9a",
+      "color2": "#e8d8f0",
+      "bands": 6
+     },
+     "sleeves": {
+      "color": "#7a4a9a"
+     },
+     "legs": {
+      "color": "#4a3a50",
+      "shoes": "#f2f0ee"
+     }
+    }
+   },
+   "baker": {
+    "skin": "#f0d0b0",
+    "hair": {
+     "style": "beanie",
+     "color": "#f4f2ee"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#f4f2ee"
+     },
+     "sleeves": {
+      "color": "#f4f2ee",
+      "length": 0.4
+     },
+     "legs": {
+      "color": "#6a5a4a"
+     }
+    }
+   },
+   "guard": {
+    "skin": "#8a5a3a",
+    "hair": {
+     "style": "spikyTop",
+     "color": "#1c1a1a"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plaid",
+      "color": "#2a6f6a",
+      "color2": "#143a38"
+     },
+     "sleeves": {
+      "color": "#2a6f6a"
+     },
+     "legs": {
+      "color": "#2b2726"
+     }
+    }
+   }
+  }
+ },
+ "captions": []
+}

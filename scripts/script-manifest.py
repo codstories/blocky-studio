@@ -114,32 +114,34 @@ def main():
                 [((offset + a) / fps, (offset + b) / fps) for a, b in cl])
         offset += s["frames"]
 
-    entries, unmapped = [], 0
+    entries = []
     for sc in sorted(scenes):
-        per_char, raw = {}, {}
-        for ch, text in scenes[sc]:
-            per_char.setdefault(ch, []).append(clean(text))
-            raw.setdefault(ch, []).append(text)
-        for ch, texts in per_char.items():
-            wins = windows.get(sc, {}).get(ch, [])
-            one_to_one = len(wins) == len(texts)
-            for i, caption in enumerate(texts, start=1):
-                w = None
-                if one_to_one:
-                    a, b = wins[i - 1]
-                    w = {"start": round(a, 3), "end": round(b, 3)}
-                else:
-                    unmapped += 1
-                entries.append({"id": f"s{sc:02d}_{i:02d}", "scene": sc, "character": ch,
-                                "script": raw[ch][i - 1], "caption": caption,
-                                "spoken": spoken_of(caption),
-                                "window_start": None if w is None else w["start"],
-                                "window_end": None if w is None else w["end"]})
+        seq = scenes[sc]                       # script order, characters interleaved
+        per_char_total, per_char_seen = {}, {}
+        for ch, _ in seq:
+            per_char_total[ch] = per_char_total.get(ch, 0) + 1
+        wins_by_char = windows.get(sc, {})
+        for i, (ch, raw) in enumerate(seq, start=1):
+            per_char_seen[ch] = per_char_seen.get(ch, 0) + 1
+            caption = clean(raw)
+            wins = wins_by_char.get(ch, [])
+            w = None
+            if len(wins) == per_char_total[ch]:
+                a, b = wins[per_char_seen[ch] - 1]
+                w = (a, b)
+            entries.append({
+                "id": f"s{sc:02d}_{i:02d}",
+                "legacy_id": f"s{sc:02d}_{per_char_seen[ch]:02d}",
+                "scene": sc, "character": ch,
+                "script": raw, "caption": caption, "spoken": spoken_of(caption),
+                "window_start": None if w is None else round(w[0], 3),
+                "window_end": None if w is None else round(w[1], 3),
+            })
 
     json.dump({"source": "script dialogue, part 2", "fps": fps, "lines": entries},
               open(args.out, "w"), ensure_ascii=False, indent=1)
     csv_path = args.out.replace(".json", ".csv")
-    cols = ["id", "scene", "character", "spoken", "caption", "script", "window_start", "window_end"]
+    cols = ["id", "legacy_id", "scene", "character", "spoken", "caption", "script", "window_start", "window_end"]
     with open(csv_path, "w", encoding="utf-8") as f:
         f.write(",".join(cols) + "\n")
         for e in entries:

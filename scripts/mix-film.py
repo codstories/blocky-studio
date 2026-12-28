@@ -56,6 +56,8 @@ def main():
     ap.add_argument("--lead-in", type=float, default=0.6)
     ap.add_argument("--sr", type=int, default=48000)
     ap.add_argument("--report", default=None)
+    ap.add_argument("--ending-id", default=None, help="line that must be the last sound in the film")
+    ap.add_argument("--levels", default=None, help="levels.json from scripts/voice-levels.py")
     args = ap.parse_args()
 
     film = json.load(open(args.film))
@@ -63,6 +65,7 @@ def main():
     bounds = scene_bounds(film)
     lines = json.load(open(args.manifest))["lines"]
 
+    levels = json.load(open(args.levels)) if args.levels else {}
     placed, missing = [], []
     for ln in lines:
         path = os.path.join(args.voices, ln["id"] + ".wav")
@@ -81,28 +84,49 @@ def main():
         by_scene.setdefault(ln["scene"], []).append(ln)
 
     schedule = []
+    fit = []
     for sc in sorted(by_scene):
         s0, s1 = bounds[sc]
+        span = s1 - s0
         fixed = sorted([ln for ln in by_scene[sc] if ln["window_start"] is not None],
                        key=lambda l: l["window_start"])
         free = [ln for ln in by_scene[sc] if ln["window_start"] is None]
         for ln in fixed:
+            win = ln["window_end"] - ln["window_start"]
+            ln["tempo"] = min(ln["dur"] / win, args.max_tempo) if ln["dur"] > win else 1.0
+            ln["play"] = ln["dur"] / ln["tempo"]
             ln["start"] = max(ln["window_start"], s0)
-            ln["end"] = ln["start"] + ln["dur"]
-        occupied = sum(l["dur"] for l in fixed) + sum(l["dur"] for l in free)
-        slots = len(free) + 1
-        slack = (s1 - s0) - args.lead_in - occupied
-        gap = max(args.min_gap, min(3.0, slack / slots)) if slots else args.min_gap
+            ln["end"] = ln["start"] + ln["play"]
+        fixed_play = sum(l["play"] for l in fixed)
+        free_clip = sum(l["dur"] for l in free)
+        available = span - args.lead_in - fixed_play
+        need = (free_clip + args.min_gap * max(0, len(free) - 1) + 0.2) / available if available > 0 else 99
+        scene_tempo = min(max(1.0, need), args.max_tempo)
+        for ln in free:
+            ln["tempo"] = scene_tempo
+            ln["play"] = ln["dur"] / scene_tempo
+        slack = span - args.lead_in - fixed_play - sum(l["play"] for l in free)
+        gap = max(0.12, min(2.5, slack / (len(free) + 1))) if free else 0
         cursor = s0 + args.lead_in
         for ln in free:
             for a in fixed:
-                if cursor < a["end"] + args.min_gap and cursor + ln["dur"] > a["start"]:
-                    cursor = a["end"] + args.min_gap
+                if cursor < a["end"] + 0.12 and cursor + ln["play"] > a["start"]:
+                    cursor = a["end"] + 0.12
             ln["start"] = cursor
-            ln["end"] = ln["start"] + ln["dur"]
+            ln["end"] = ln["start"] + ln["play"]
             cursor = ln["end"] + gap
+        last = max([l["end"] for l in fixed + free], default=s0)
+        fit.append({"scene": sc, "span": round(span, 1), "speech": round(fixed_play + free_clip, 1),
+                    "scene_tempo": round(scene_tempo, 3), "need": round(need, 3),
+                    "last_end": round(last, 2), "overflow": round(max(0.0, last - s1), 2),
+                    "lines": len(fixed) + len(free)})
         schedule.extend(sorted(fixed + free, key=lambda l: l["start"]))
 
+    if args.ending_id:
+        for ln in schedule:
+            if ln["id"] == args.ending_id:
+                ln["start"] = max(0.0, total - ln["dur"] - 0.3)
+                ln["end"] = ln["start"] + ln["dur"]
     schedule.sort(key=lambda l: l["start"])
     prev = None
     for ln in schedule:
@@ -116,14 +140,16 @@ def main():
     inputs = ["-f", "lavfi", "-t", f"{total:.3f}", "-i", f"anullsrc=r={args.sr}:cl=stereo"]
     chains, labels, rows = [], [], []
     for i, ln in enumerate(schedule, start=1):
-        tempo = 1.0
-        if ln["window_start"] is not None:
-            win = ln["window_end"] - ln["window_start"]
-            if ln["dur"] > win:
-                tempo = min(ln["dur"] / win, args.max_tempo)
+        tempo = ln.get("tempo", 1.0)
         pitch = DEFAULT_PITCH.get(ln["character"], 1.0)
         inputs += ["-i", ln["file"]]
         chain = ""
+        gain = 0.0
+        if args.levels:
+            gain = float(levels.get(ln["id"], {}).get("gain", 0.0))
+            gain = max(-12.0, min(12.0, gain))
+        if abs(gain) > 1e-6:
+            chain += f"volume={gain}dB,"
         if abs(pitch - 1.0) > 1e-6:
             chain += f"asetrate={args.sr}*{pitch},aresample={args.sr},atempo={1/pitch:.6f},"
         if abs(tempo - 1.0) > 1e-6:
@@ -132,11 +158,11 @@ def main():
         chains.append(f"[{i}:a]{chain}aformat=sample_rates={args.sr}:channel_layouts=stereo,"
                       f"adelay={delay}|{delay}[v{i}]")
         labels.append(f"[v{i}]")
-        ln["tempo"] = tempo
         ln["play"] = ln["dur"] / tempo
         rows.append({"id": ln["id"], "scene": ln["scene"], "character": ln["character"],
                      "start": round(ln["start"], 2), "end": round(ln["start"] + ln["play"], 2),
                      "clip": round(ln["dur"], 2), "tempo": round(tempo, 3),
+                     "gain": round(gain, 1),
                      "window": None if ln["window_start"] is None else
                      [round(ln["window_start"], 2), round(ln["window_end"], 2)],
                      "text": ln["caption"]})
@@ -150,11 +176,11 @@ def main():
     if args.ass:
         write_ass(rows, args.ass)
     if args.report:
-        json.dump({"total_seconds": total, "lines": rows,
+        json.dump({"total_seconds": total, "fit": fit, "lines": rows,
                    "tempo_used": sum(1 for r in rows if r["tempo"] > 1.0),
                    "late": sum(1 for r in rows if r["window"] and r["start"] > r["window"][0] + 0.01)},
                   open(args.report, "w"), ensure_ascii=False, indent=1)
-    print(json.dumps({"out": args.out, "lines": len(rows),
+    print(json.dumps({"fit": fit, "out": args.out, "lines": len(rows),
                       "tempo_used": sum(1 for r in rows if r["tempo"] > 1.0),
                       "last_end": rows[-1]["end"] if rows else 0,
                       "ass": args.ass}, indent=1))
@@ -184,6 +210,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for i, r in enumerate(rows):
         end = rows[i + 1]["start"] - 0.02 if i + 1 < len(rows) else r["end"]
         end = max(end, r["end"])
+        if not (r["text"] or "").strip():
+            continue
         out.append(f"Dialogue: 0,{ass_time(r['start'])},{ass_time(end)},Cap,,0,0,0,,{r['text']}\n")
     open(path, "w", encoding="utf-8").write("".join(out))
 

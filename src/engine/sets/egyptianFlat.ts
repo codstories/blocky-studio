@@ -259,12 +259,12 @@ export const buildEgyptianFlat = (scene: THREE.Scene, p: EgyptianFlatParams, see
   wall(BAL.x1 - BAL.x0, CEIL - BAL.top, 0.5, (BAL.x0 + BAL.x1) / 2, (CEIL + BAL.top) / 2, L.z0);
   const eMid = (ENTRY.z0 + ENTRY.z1) / 2, eW = ENTRY.z1 - ENTRY.z0;
   wall(0.5, CEIL, ENTRY.z0 - L.z0, L.x1, CEIL / 2, (L.z0 + ENTRY.z0) / 2);
-  wall(0.5, CEIL, L.z1 + 2.4 - ENTRY.z1, L.x1, CEIL / 2, (ENTRY.z1 + L.z1 + 2.4) / 2); // runs past the camera side, so no shot sees round the end of it
+  wall(0.5, CEIL, L.z1 + 6.0 - ENTRY.z1, L.x1, CEIL / 2, (ENTRY.z1 + L.z1 + 6.0) / 2); // runs well past any camera, so no shot sees round the end of it
   wall(0.5, CEIL - ENTRY.top, eW, L.x1, (CEIL + ENTRY.top) / 2, eMid);
   skirting(BAL.x0 - L.x0, 0.14, (L.x0 + BAL.x0) / 2, L.z0 + 0.3);
   skirting(L.x1 - BAL.x1, 0.14, (BAL.x1 + L.x1) / 2, L.z0 + 0.3);
   skirting(0.14, ENTRY.z0 - L.z0, L.x1 - 0.3, (L.z0 + ENTRY.z0) / 2);
-  skirting(0.14, L.z1 + 2.4 - ENTRY.z1, L.x1 - 0.3, (ENTRY.z1 + L.z1 + 2.4) / 2);
+  skirting(0.14, L.z1 + 6.0 - ENTRY.z1, L.x1 - 0.3, (ENTRY.z1 + L.z1 + 6.0) / 2);
 
   // the wall between the rooms, with its wide cased opening
   const dz = (DOOR.z0 + DOOR.z1) / 2;
@@ -534,7 +534,7 @@ export const buildEgyptianFlat = (scene: THREE.Scene, p: EgyptianFlatParams, see
   rug.rotation.x = -Math.PI / 2; rug.rotation.z = 0.07; rug.position.set(7.0, 0.02, -6.2); rug.receiveShadow = true;
   scene.add(rug);
   // sofa: cheap, low, three cushions, one arm sagging; a throw over the back
-  const sofaFabric = fabricMaterial(PALETTE.blue);
+  const sofaFabric = fabricMaterial("#3f4e58"); // muted slate, not the palette's saturated blue: the sofa was the loudest thing in the room
   const SX = 12.8, SZ = -6.2;
   box(2.2, 0.9, 6.0, sofaFabric, SX, 0.55, SZ);
   for (let i = 0; i < 3; i++) {
@@ -612,17 +612,7 @@ export const buildEgyptianFlat = (scene: THREE.Scene, p: EgyptianFlatParams, see
   box(0.14, 0.1, 0.6, darkMat, 7.9, TT.h + 0.2, -6.5, 0.9);
   cyl(0.34, 0.4, 0.22, 10, chrome, 8.8, TT.h + 0.27, -6.9);
   cyl(0.16, 0.16, 0.9, 8, flatMaterial(shade(PALETTE.plaster, 0.9), "matte"), 9.5, TT.h + 0.6, -6.6);
-  // a standing fan in the corner the camera looks past, and slippers by the sofa
-  { const g = new THREE.Group(), fm = jittered(PALETTE.plaster, "matte", 2);
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.0, 0.16, 10), fm); base.position.y = 0.08; g.add(base);
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 3.4, 6), chrome); pole.position.y = 1.8; g.add(pole);
-    const cageMat = flatMaterial(shade(PALETTE.woodDark, 0.85), "metal");
-    for (const cr of [0.95, 0.62]) { const ring = new THREE.Mesh(new THREE.CylinderGeometry(cr, cr, 0.1, 12, 1, true), cageMat); ring.rotation.x = Math.PI / 2; ring.position.set(0, 3.7, 0.18); g.add(ring); }
-    for (let i = 0; i < 8; i++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.34), cageMat); const a = i * 0.785; sp.position.set(Math.cos(a) * 0.78, 3.7 + Math.sin(a) * 0.78, 0.34); sp.rotation.z = a; g.add(sp); }
-    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.34, 8), flatMaterial(shade(PALETTE.plaster, 0.95), "matte")); hub.rotation.x = Math.PI / 2; hub.position.set(0, 3.7, 0.3); g.add(hub);
-    for (let i = 0; i < 3; i++) { const blade = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.52, 0.05), flatMaterial(shade(PALETTE.plaster, 0.9), "matte")); const a = i * 2.1; blade.position.set(Math.cos(a) * 0.42, 3.7 + Math.sin(a) * 0.42, 0.22); blade.rotation.z = a; g.add(blade); }
-    g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
-    g.position.set(11.0, 0, -1.3); g.rotation.y = -0.5; scene.add(g); }
+  // slippers by the sofa (the standing fan that used to sit here read as white blades and a cage on a stem)
   box(0.55, 0.16, 1.0, jittered(PALETTE.wood, "wood", 2), 11.1, 0.08, -3.3, 0.4);
   box(0.5, 0.16, 0.9, jittered(PALETTE.wood, "wood", 3), 11.5, 0.08, -2.6, 0.9);
   // the TV cable: three segments sagging from the set down to the socket

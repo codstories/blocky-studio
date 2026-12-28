@@ -1,0 +1,149 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "shots": [
+   {
+    "id": "s02_tea",
+    "frames": 40,
+    "set": "egyptianFlat",
+    "setParams": {
+     "flood": 0,
+     "night": false
+    },
+    "look": "INTERIOR_HIGHKEY",
+    "lookOverrides": {
+     "lights": {
+      "hemi": {
+       "intensity": 1.15
+      }
+     }
+    },
+    "actors": [
+     {
+      "character": "nana",
+      "pos": [
+       -6.55,
+       -3.05
+      ],
+      "yaw": 200,
+      "faces": [
+       {
+        "f": 0,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 12,
+        "v": "angryTalk"
+       }
+      ]
+     },
+     {
+      "character": "pip",
+      "pos": [
+       -5.2,
+       -5.2
+      ],
+      "yaw": 20,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 18,
+        "v": "worried"
+       }
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        -9.6,
+        4.6,
+        3.0
+       ],
+       "target": [
+        -6.4,
+        3.4,
+        -5.0
+       ]
+      },
+      {
+       "f": 39,
+       "pos": [
+        -9.1,
+        4.5,
+        2.6
+       ],
+       "target": [
+        -6.2,
+        3.4,
+        -5.2
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      -6.5,
+      2.0,
+      -4.5
+     ],
+     "extent": 22
+    }
+   }
+  ],
+  "cast": {
+   "pip": {
+    "skin": "#d9a27a",
+    "hair": {
+     "style": "bun",
+     "color": "#2a6f6a"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#e6e1d4"
+     },
+     "sleeves": {
+      "color": "#e6e1d4",
+      "cuff": "#8a7a66"
+     },
+     "legs": {
+      "color": "#5a6472",
+      "shoes": "#2a2a30"
+     }
+    }
+   },
+   "nana": {
+    "skin": "#b98562",
+    "hair": {
+     "style": "tufts",
+     "color": "#e6e2da"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "stripes",
+      "color": "#7a4a9a",
+      "color2": "#e8d8f0",
+      "bands": 6
+     },
+     "sleeves": {
+      "color": "#7a4a9a"
+     },
+     "legs": {
+      "color": "#4a3a50",
+      "shoes": "#f2f0ee"
+     }
+    }
+   }
+  }
+ }
+}

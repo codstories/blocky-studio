@@ -613,8 +613,12 @@ export const buildEgyptianFlat = (scene: THREE.Scene, p: EgyptianFlatParams, see
   cyl(0.34, 0.4, 0.22, 10, chrome, 8.8, TT.h + 0.27, -6.9);
   cyl(0.16, 0.16, 0.9, 8, flatMaterial(shade(PALETTE.plaster, 0.9), "matte"), 9.5, TT.h + 0.6, -6.6);
   // slippers by the sofa (the standing fan that used to sit here read as white blades and a cage on a stem)
-  box(0.55, 0.16, 1.0, jittered(PALETTE.wood, "wood", 2), 11.1, 0.08, -3.3, 0.4);
-  box(0.5, 0.16, 0.9, jittered(PALETTE.wood, "wood", 3), 11.5, 0.08, -2.6, 0.9);
+  // a pair of slippers: a sole with a strap across it, side by side - as two bare boxes they read as loose boards
+  for (let i = 0; i < 2; i++) {
+    const sx = 11.05 + i * 0.72, sz = -3.35 + i * 0.1;
+    box(0.5, 0.09, 0.98, flatMaterial(shade(PALETTE.woodDark, 1.15), "matte"), sx, 0.045, sz, 0.35);
+    box(0.52, 0.1, 0.3, fabricMaterial(shade(PALETTE.blue, 0.9)), sx, 0.13, sz - 0.24, 0.35);
+  }
   // the TV cable: three segments sagging from the set down to the socket
   { const a = new THREE.Vector3(13.1, 1.9, -11.2), b = new THREE.Vector3(14.05, 0.6, -9.2), mid = a.clone().lerp(b, 0.5); mid.y -= 0.55;
     const seg = (p0: THREE.Vector3, p1: THREE.Vector3) => {

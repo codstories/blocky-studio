@@ -98,6 +98,7 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   // walls: back (-Z), left (-X), right (+X)
   // the back wall is built in four pieces so the window is a real opening onto the night, not a frame on plaster
   const WIN = { x: 2.6, y0: 4.2, y1: 7.4, w: 3.6 };
+  const DR = { z0: 3.4, z1: 5.8, top: 6.6 }; // the bedroom door, in the right wall
   const wallPiece = (w: number, hh: number, x: number, y: number) => {
     if (w <= 0.01 || hh <= 0.01) return;
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, hh, 0.5), wallMat(w, hh));
@@ -108,15 +109,48 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   wallPiece(W / 2 - wx1, H, (wx1 + W / 2) / 2, H / 2);
   wallPiece(WIN.w, WIN.y0, WIN.x, WIN.y0 / 2);
   wallPiece(WIN.w, H - WIN.y1, WIN.x, (WIN.y1 + H) / 2);
-  for (const s of [-1, 1]) {
-    const wl = new THREE.Mesh(new THREE.BoxGeometry(0.5, H, D), wallMat(D, H));
-    wl.position.set(s * W / 2, H / 2, 0); wl.receiveShadow = true; scene.add(wl);
-  }
+  const wl = new THREE.Mesh(new THREE.BoxGeometry(0.5, H, D), wallMat(D, H));
+  wl.position.set(-W / 2, H / 2, 0); wl.receiveShadow = true; scene.add(wl);
+  // the right wall carries the bedroom door, so scenes 4 and 8b have a real doorway and a corridor beyond it
+  const rightPiece = (d: number, hh: number, z: number, y: number) => {
+    if (d <= 0.01 || hh <= 0.01) return;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.5, hh, d), wallMat(d, hh));
+    m.position.set(W / 2, y, z); m.receiveShadow = true; m.castShadow = true; scene.add(m);
+  };
+  rightPiece(DR.z0 + D / 2, H, (-D / 2 + DR.z0) / 2, H / 2);
+  rightPiece(D / 2 - DR.z1, H, (DR.z1 + D / 2) / 2, H / 2);
+  rightPiece(DR.z1 - DR.z0, H - DR.top, (DR.z0 + DR.z1) / 2, (H + DR.top) / 2);
   // skirting: a darker skirt so nothing meets the floor in a clean line
   const skirtMat = flat(p.skirting, { roughness: 0.95 });
   for (const [x, z, w, d] of [[0, -D / 2 + 0.3, W, 0.2], [-W / 2 + 0.3, 0, 0.2, D], [W / 2 - 0.3, 0, 0.2, D]] as [number, number, number, number][]) {
     const sk = new THREE.Mesh(new THREE.BoxGeometry(w, 0.42, d), skirtMat);
     sk.position.set(x, 0.21, z); sk.receiveShadow = true; scene.add(sk);
+  }
+
+  // ---- the bedroom door: casing, a leaf standing ajar, a lock, and the lit corridor beyond it ----------------
+  {
+    const doorWood = flat(p.wood, { roughness: 0.9 }), doorDark = flat(p.woodDark, { roughness: 0.95 }), iron = flat(p.metal, { roughness: 0.5, metalness: 0.5 });
+    const dMid = (DR.z0 + DR.z1) / 2, dW = DR.z1 - DR.z0;
+    const jamb = (z: number) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.72, DR.top, 0.24), doorDark); m.position.set(W / 2 - 0.05, DR.top / 2, z); m.castShadow = true; scene.add(m); };
+    jamb(DR.z0 - 0.12); jamb(DR.z1 + 0.12);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.26, dW + 0.5), doorDark); head.position.set(W / 2 - 0.05, DR.top + 0.13, dMid); scene.add(head);
+    const leafPivot = new THREE.Group(); leafPivot.position.set(W / 2 - 0.1, 0, DR.z0 + 0.08); leafPivot.rotation.y = -0.62; scene.add(leafPivot);
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.16, DR.top - 0.14, dW - 0.16), doorWood);
+    leaf.position.set(0, (DR.top - 0.14) / 2, (dW - 0.16) / 2); leaf.castShadow = true; leaf.receiveShadow = true; leafPivot.add(leaf);
+    for (const py of [4.7, 2.1]) {
+      const reb = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.95, dW - 0.66), doorDark); reb.position.set(-0.1, py, (dW - 0.16) / 2); leafPivot.add(reb);
+      const pan = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.75, dW - 0.86), doorWood); pan.position.set(-0.12, py, (dW - 0.16) / 2); leafPivot.add(pan);
+    }
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), iron); knob.position.set(-0.16, 3.1, dW - 0.3); leafPivot.add(knob);
+    const lockPlate = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.3), iron); lockPlate.position.set(-0.13, 3.1, dW - 0.3); leafPivot.add(lockPlate);
+    const corrMat = flat(p.plasterDark, { roughness: 0.95 });
+    const cf = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.1, 3.2), flat(p.skirting, { roughness: 0.95 })); cf.position.set(W / 2 + 1.6, 0.05, dMid); cf.receiveShadow = true; scene.add(cf);
+    const cb = new THREE.Mesh(new THREE.BoxGeometry(0.4, H, 3.2), corrMat); cb.position.set(W / 2 + 3.2, H / 2, dMid); scene.add(cb);
+    for (const sz of [-1, 1]) { const cw = new THREE.Mesh(new THREE.BoxGeometry(3.0, H, 0.4), corrMat); cw.position.set(W / 2 + 1.6, H / 2, dMid + sz * 1.7); scene.add(cw); }
+    const cc = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.3, 3.4), corrMat); cc.position.set(W / 2 + 1.6, H - 0.2, dMid); scene.add(cc);
+    const bulbMat = new THREE.MeshStandardMaterial({ color: "#ffd9a0", emissive: new THREE.Color("#ffd9a0"), emissiveIntensity: 1.5, roughness: 0.6 });
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), bulbMat); bulb.position.set(W / 2 + 1.5, 6.4, dMid); scene.add(bulb);
+    const corrLight = new THREE.PointLight(new THREE.Color("#ffb066"), 16, 12, 2); corrLight.position.set(W / 2 + 1.4, 6.2, dMid); scene.add(corrLight);
   }
 
   // window in the back wall, right of centre, with a shutter panel ajar and the night outside

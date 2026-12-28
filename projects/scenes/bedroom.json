@@ -1,0 +1,827 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "shots": [
+   {
+    "id": "s01_wake",
+    "frames": 1200,
+    "set": "bedroom",
+    "setParams": {},
+    "look": "INTERIOR_NIGHT",
+    "lookOverrides": {
+     "lights": {
+      "hemi": {
+       "sky": "#6e93c4",
+       "ground": "#4a4034",
+       "intensity": 1.25
+      },
+      "key": {
+       "color": "#a8c4ee",
+       "intensity": 0.5,
+       "from": [
+        -0.4,
+        0.9,
+        0.5
+       ],
+       "shadow": true
+      }
+     }
+    },
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       -4.0,
+       -1.9
+      ],
+      "y": -1.35,
+      "yaw": 40,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 40,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 350,
+        "v": "blank"
+       },
+       {
+        "f": 900,
+        "v": "worried"
+       },
+       {
+        "f": 1100,
+        "v": "neutralTalk"
+       }
+      ],
+      "talk": [
+       [
+        40,
+        110
+       ],
+       [
+        140,
+        210
+       ],
+       [
+        250,
+        340
+       ],
+       [
+        420,
+        520
+       ],
+       [
+        540,
+        640
+       ],
+       [
+        680,
+        760
+       ],
+       [
+        790,
+        840
+       ],
+       [
+        900,
+        970
+       ],
+       [
+        1010,
+        1080
+       ],
+       [
+        1100,
+        1180
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 46,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.9,
+        4.7,
+        4.6
+       ],
+       "target": [
+        -3.3,
+        3.2,
+        -2.2
+       ]
+      },
+      {
+       "f": 1199,
+       "pos": [
+        2.85,
+        4.7,
+        4.45
+       ],
+       "target": [
+        -3.3,
+        3.2,
+        -2.2
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      -3,
+      1,
+      -1
+     ],
+     "extent": 24
+    }
+   },
+   {
+    "id": "s03_tape2",
+    "frames": 900,
+    "set": "bedroom",
+    "setParams": {},
+    "look": "INTERIOR_NIGHT",
+    "lookOverrides": {
+     "lights": {
+      "hemi": {
+       "sky": "#6e93c4",
+       "ground": "#4a4034",
+       "intensity": 1.25
+      },
+      "key": {
+       "color": "#a8c4ee",
+       "intensity": 0.5,
+       "from": [
+        -0.4,
+        0.9,
+        0.5
+       ],
+       "shadow": true
+      }
+     }
+    },
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       3.4,
+       -3.0
+      ],
+      "yaw": 180,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 250,
+        "v": "worried"
+       },
+       {
+        "f": 600,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 820,
+        "v": "deadpan"
+       }
+      ],
+      "talk": [
+       [
+        30,
+        100
+       ],
+       [
+        130,
+        200
+       ],
+       [
+        280,
+        360
+       ],
+       [
+        390,
+        470
+       ],
+       [
+        500,
+        560
+       ],
+       [
+        620,
+        720
+       ],
+       [
+        750,
+        860
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 50,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.4,
+        4.8,
+        2.6
+       ],
+       "target": [
+        3.4,
+        3.0,
+        -3.8
+       ]
+      },
+      {
+       "f": 899,
+       "pos": [
+        0.45,
+        4.8,
+        2.55
+       ],
+       "target": [
+        3.4,
+        3.0,
+        -3.8
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      3.2,
+      2.0,
+      -3.4
+     ],
+     "extent": 18
+    }
+   },
+   {
+    "id": "s04_mother",
+    "frames": 1350,
+    "set": "bedroom",
+    "setParams": {},
+    "look": "INTERIOR_NIGHT",
+    "lookOverrides": {
+     "lights": {
+      "hemi": {
+       "sky": "#6e93c4",
+       "ground": "#4a4034",
+       "intensity": 1.25
+      },
+      "key": {
+       "color": "#a8c4ee",
+       "intensity": 0.5,
+       "from": [
+        -0.4,
+        0.9,
+        0.5
+       ],
+       "shadow": true
+      }
+     }
+    },
+    "actors": [
+     {
+      "character": "nana",
+      "pos": [
+       6.05,
+       3.9
+      ],
+      "yaw": 295,
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       },
+       {
+        "f": 200,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 860,
+        "v": "worried"
+       },
+       {
+        "f": 1150,
+        "v": "worried"
+       }
+      ],
+      "talk": [
+       [
+        40,
+        110
+       ],
+       [
+        210,
+        330
+       ],
+       [
+        460,
+        600
+       ],
+       [
+        720,
+        780
+       ],
+       [
+        880,
+        1030
+       ],
+       [
+        1130,
+        1230
+       ],
+       [
+        1300,
+        1330
+       ]
+      ]
+     },
+     {
+      "character": "pip",
+      "pos": [
+       -3.7,
+       -1.1
+      ],
+      "y": -0.5,
+      "yaw": 60,
+      "clips": [
+       {
+        "clip": "sitUp",
+        "at": 0
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 340,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 800,
+        "v": "worried"
+       },
+       {
+        "f": 1040,
+        "v": "worried"
+       },
+       {
+        "f": 1330,
+        "v": "worried"
+       }
+      ],
+      "talk": [
+       [
+        130,
+        180
+       ],
+       [
+        350,
+        430
+       ],
+       [
+        620,
+        690
+       ],
+       [
+        800,
+        850
+       ],
+       [
+        1050,
+        1110
+       ],
+       [
+        1245,
+        1290
+       ],
+       [
+        1335,
+        1349
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 44,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.2,
+        4.7,
+        7.8
+       ],
+       "target": [
+        6.2,
+        3.3,
+        4.2
+       ]
+      },
+      {
+       "f": 1349,
+       "pos": [
+        0.25,
+        4.7,
+        7.75
+       ],
+       "target": [
+        6.2,
+        3.3,
+        4.2
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      1.0,
+      2.0,
+      2.0
+     ],
+     "extent": 22
+    }
+   },
+   {
+    "id": "s07_tape3",
+    "frames": 1650,
+    "set": "bedroom",
+    "setParams": {},
+    "look": "INTERIOR_NIGHT",
+    "lookOverrides": {
+     "lights": {
+      "hemi": {
+       "sky": "#6e93c4",
+       "ground": "#4a4034",
+       "intensity": 1.25
+      },
+      "key": {
+       "color": "#a8c4ee",
+       "intensity": 0.5,
+       "from": [
+        -0.4,
+        0.9,
+        0.5
+       ],
+       "shadow": true
+      }
+     }
+    },
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       -3.7,
+       -1.1
+      ],
+      "y": -0.5,
+      "yaw": 45,
+      "clips": [
+       {
+        "clip": "sitUp",
+        "at": 0
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       },
+       {
+        "f": 300,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 1100,
+        "v": "worried"
+       },
+       {
+        "f": 1400,
+        "v": "hollowShock"
+       },
+       {
+        "f": 1600,
+        "v": "hollowShock"
+       }
+      ],
+      "talk": [
+       [
+        40,
+        120
+       ],
+       [
+        200,
+        300
+       ],
+       [
+        340,
+        520
+       ],
+       [
+        560,
+        720
+       ],
+       [
+        760,
+        900
+       ],
+       [
+        940,
+        1020
+       ],
+       [
+        1100,
+        1160
+       ],
+       [
+        1180,
+        1300
+       ],
+       [
+        1320,
+        1390
+       ],
+       [
+        1440,
+        1500
+       ],
+       [
+        1530,
+        1610
+       ],
+       [
+        1620,
+        1649
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 44,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.9,
+        4.2,
+        3.4
+       ],
+       "target": [
+        -3.4,
+        2.7,
+        -1.2
+       ]
+      },
+      {
+       "f": 1649,
+       "pos": [
+        0.88,
+        4.2,
+        3.35
+       ],
+       "target": [
+        -3.4,
+        2.7,
+        -1.2
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      -3.0,
+      1.6,
+      -1.0
+     ],
+     "extent": 16
+    }
+   },
+   {
+    "id": "s08b_lock",
+    "frames": 720,
+    "set": "bedroom",
+    "setParams": {},
+    "look": "INTERIOR_NIGHT",
+    "lookOverrides": {
+     "lights": {
+      "hemi": {
+       "sky": "#6e93c4",
+       "ground": "#4a4034",
+       "intensity": 1.25
+      },
+      "key": {
+       "color": "#a8c4ee",
+       "intensity": 0.5,
+       "from": [
+        -0.4,
+        0.9,
+        0.5
+       ],
+       "shadow": true
+      }
+     }
+    },
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       5.15,
+       4.15
+      ],
+      "yaw": 90,
+      "clips": [
+       {
+        "clip": "reachForward",
+        "at": 0
+       }
+      ],
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       },
+       {
+        "f": 300,
+        "v": "nervous"
+       },
+       {
+        "f": 600,
+        "v": "nervous"
+       }
+      ],
+      "talk": [
+       [
+        60,
+        120
+       ],
+       [
+        200,
+        300
+       ],
+       [
+        340,
+        420
+       ],
+       [
+        480,
+        600
+       ],
+       [
+        630,
+        700
+       ]
+      ]
+     }
+    ],
+    "camera": {
+     "fov": 44,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.6,
+        4.5,
+        7.6
+       ],
+       "target": [
+        6.0,
+        3.0,
+        4.2
+       ]
+      },
+      {
+       "f": 719,
+       "pos": [
+        0.65,
+        4.5,
+        7.55
+       ],
+       "target": [
+        6.0,
+        3.0,
+        4.2
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      5.0,
+      2.0,
+      4.4
+     ],
+     "extent": 18
+    }
+   }
+  ],
+  "cast": {
+   "pip": {
+    "skin": "#d9a27a",
+    "hair": {
+     "style": "sidePart",
+     "color": "#241a14"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#e6e1d4"
+     },
+     "sleeves": {
+      "color": "#e6e1d4",
+      "cuff": "#8a7a66"
+     },
+     "legs": {
+      "color": "#5a6472",
+      "shoes": "#2a2a30"
+     }
+    }
+   },
+   "nana": {
+    "skin": "#b98562",
+    "hair": {
+     "style": "headscarf",
+     "color": "#455c6b"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "stripes",
+      "color": "#8a5a52",
+      "color2": "#e6d8c2",
+      "bands": 6
+     },
+     "sleeves": {
+      "color": "#8a5a52"
+     },
+     "legs": {
+      "color": "#4a3a50",
+      "shoes": "#f2f0ee"
+     }
+    }
+   },
+   "am": {
+    "skin": "#a8785a",
+    "hair": {
+     "style": "tufts",
+     "color": "#d8d2c6"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#d8cfbe"
+     },
+     "sleeves": {
+      "color": "#d8cfbe",
+      "length": 0.72
+     },
+     "legs": {
+      "color": "#6a6058",
+      "shoes": "#3a3630"
+     }
+    }
+   },
+   "mariam": {
+    "skin": "#e2b48e",
+    "hair": {
+     "style": "ponytail",
+     "color": "#3a2418"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#c8564a"
+     },
+     "sleeves": {
+      "color": "#c8564a",
+      "length": 0.5,
+      "cuff": "#e6d8c2"
+     },
+     "legs": {
+      "color": "#7a3230",
+      "shoes": "#f2f0ee"
+     }
+    }
+   }
+  }
+ },
+ "captions": []
+}

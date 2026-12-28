@@ -15,6 +15,19 @@ seconds of being created, so the restriction is on the account's repository acce
 repo. The clone at /workspace/blocky/studio holds the full history; the last five commits were
 never pushed anywhere.
 
+## Recovery in one command
+
+If the repository starts answering again, everything from push to a launched render is one script:
+
+```bash
+cd /workspace/blocky/studio && scripts/recover-and-render.sh
+```
+
+It checks the repo answers 200 (and exits quietly if it does not, so it is safe to run on a
+schedule), rebuilds `film.json` and refuses to continue unless it is exactly 18,000 frames, pushes
+`main`, dispatches the sharded render with the payload from section 1, waits 25 seconds and prints
+the run id, its status and its URL. The only manual step afterwards is the four checks in section 4.
+
 ## 0. Preconditions
 
 ```bash

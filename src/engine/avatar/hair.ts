@@ -74,11 +74,11 @@ export const buildHair = (style: HairStyle, color: string) => {
       break;
     case "headscarf": { // a tarha: covers the whole head, a band across the forehead, a drape down the back
       mat.flatShading = false;
-      add(grp, cap(R + 0.07, 0.72, 18), mat, [0, 0.7, 0]);                                   // crown
-      add(grp, new THREE.CylinderGeometry(R + 0.07, R + 0.1, 0.28, 18), mat, [0, 0.72, 0]);   // the band
-      add(grp, box, mat, [0, 0.4, -0.52], [0.1, 0, 0], [1.5, 1.6, 0.52]);                     // the drape at the back
-      add(grp, box, mat, [0, 0.02, -0.66], [0.08, 0, 0], [1.16, 1.1, 0.3]);                   // the tail
-      for (const sx of [-1, 1]) add(grp, box, mat, [sx * 0.6, 0.5, 0.06], [0, 0, sx * 0.06], [0.24, 1.2, 0.94]); // the sides framing the face
+      add(grp, cap(R + 0.06, 0.6, 18), mat, [0, 0.72, 0]);                                    // crown
+      add(grp, new THREE.CylinderGeometry(R + 0.06, R + 0.08, 0.2, 18), mat, [0, 0.74, 0]);   // the band
+      add(grp, box, mat, [0, 0.32, -0.5], [0.08, 0, 0], [1.0, 0.9, 0.34]);                    // the drape at the back
+      add(grp, box, mat, [0, 0.06, -0.58], [0.06, 0, 0], [0.72, 0.6, 0.22]);                  // the tail
+      for (const sx of [-1, 1]) add(grp, box, mat, [sx * 0.62, 0.52, 0.04], [0, 0, sx * 0.05], [0.18, 0.78, 0.86]); // the sides framing the face
       break;
     }
     case "beanie": // H11

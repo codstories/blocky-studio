@@ -4,6 +4,17 @@ The film is one composition (`Final`) rendered from one props file. Everything b
 sequence for the 1080p render of the whole film, and it is the same sequence on any host that can
 run Node, Chrome headless and ffmpeg.
 
+## Where this lives
+
+The film was built in **https://github.com/codestories/blocky-studio** (public). At 04:21 on
+2026-12-28 every repository endpoint for that repo began returning 404 - git push, git/refs,
+contents read and write, actions/runs - while the account itself stayed healthy (GET /user 200,
+status page green, no restriction email). A second repository created the same night,
+https://github.com/codestories/blocky-studio-render (public), is unreachable the same way within
+seconds of being created, so the restriction is on the account's repository access, not on one
+repo. The clone at /workspace/blocky/studio holds the full history; the last five commits were
+never pushed anywhere.
+
 ## 0. Preconditions
 
 ```bash

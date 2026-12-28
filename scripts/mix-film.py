@@ -173,22 +173,61 @@ def main():
                     "-filter_complex", ";".join(chains), "-map", "[out]",
                     "-ar", str(args.sr), "-ac", "2", args.out], check=True)
 
+    stats = None
     if args.ass:
-        write_ass(rows, args.ass)
+        stats = write_ass(rows, args.ass)
     if args.report:
-        json.dump({"total_seconds": total, "fit": fit, "lines": rows,
+        json.dump({"total_seconds": total, "fit": fit, "captions": stats, "lines": rows,
                    "tempo_used": sum(1 for r in rows if r["tempo"] > 1.0),
                    "late": sum(1 for r in rows if r["window"] and r["start"] > r["window"][0] + 0.01)},
                   open(args.report, "w"), ensure_ascii=False, indent=1)
     print(json.dumps({"fit": fit, "out": args.out, "lines": len(rows),
                       "tempo_used": sum(1 for r in rows if r["tempo"] > 1.0),
                       "last_end": rows[-1]["end"] if rows else 0,
-                      "ass": args.ass}, indent=1))
+                      "ass": args.ass, "captions": stats}, indent=1))
 
 
 def ass_time(t):
     h = int(t // 3600); m = int((t % 3600) // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def _font(size):
+    try:
+        from PIL import ImageFont
+        return ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                                               "public", "fonts", "Almarai-Bold.ttf"), int(size))
+    except Exception:
+        return None
+
+
+def caption_width(text, size):
+    f = _font(size)
+    if f is None:
+        return len(text) * size * 0.5
+    return f.getlength(text)
+
+
+def fit_caption(text, max_w=1800.0, size=74.0, floor=52.0):
+    """Return [(text, share, size)] so a long line is shrunk to fit, or split at word boundaries."""
+    w = caption_width(text, size)
+    if w <= max_w:
+        return [(text, 1.0, size)]
+    shrunk = size * max_w / w
+    if shrunk >= floor:
+        return [(text, 1.0, shrunk)]
+    words, chunks, cur = text.split(" "), [], ""
+    for word in words:
+        trial = (cur + " " + word).strip()
+        if cur and caption_width(trial, size) > max_w:
+            chunks.append(cur)
+            cur = word
+        else:
+            cur = trial
+    if cur:
+        chunks.append(cur)
+    total = sum(len(c) for c in chunks) or 1
+    return [(c, len(c) / total, size) for c in chunks]
 
 
 def write_ass(rows, path):
@@ -206,14 +245,29 @@ Style: Cap,Almarai,74,&H00FCFCFC,&H00FCFCFC,&H00000000,&H00000000,-1,0,0,0,100,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    out = [head]
+    out, events, shrunk, split = [head], 0, 0, 0
     for i, r in enumerate(rows):
+        text = (r["text"] or "").strip()
+        if not text:
+            continue
         end = rows[i + 1]["start"] - 0.02 if i + 1 < len(rows) else r["end"]
         end = max(end, r["end"])
-        if not (r["text"] or "").strip():
-            continue
-        out.append(f"Dialogue: 0,{ass_time(r['start'])},{ass_time(end)},Cap,,0,0,0,,{r['text']}\n")
+        pieces = fit_caption(text)
+        if len(pieces) > 1:
+            split += 1
+        elif pieces[0][2] < 73:
+            shrunk += 1
+        t = r["start"]
+        for piece, share, size in pieces:
+            d = max(0.4, (end - t) * share) if len(pieces) > 1 else end - t
+            fs = "" if abs(size - 74) < 0.5 else "{\\fs%d}" % int(size)
+            out.append(f"Dialogue: 0,{ass_time(t)},{ass_time(t + d)},Cap,,0,0,0,,{fs}{piece}\n")
+            events += 1
+            t += d
     open(path, "w", encoding="utf-8").write("".join(out))
+    return {"events": events, "split": split, "shrunk": shrunk}
+
+
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2256 @@
+{
+ "source": "script dialogue, part 2",
+ "fps": 30,
+ "lines": [
+  {
+   "id": "s01_01",
+   "scene": 1,
+   "character": "pip",
+   "script": "تلاتة وثلاثة.",
+   "caption": "تلاتة وثلاثة.",
+   "spoken": "تلاتة وثلاثة.",
+   "window_start": 1.333,
+   "window_end": 3.667
+  },
+  {
+   "id": "s01_02",
+   "scene": 1,
+   "character": "pip",
+   "script": "تلاتة... وثلاثة.",
+   "caption": "تلاتة... وثلاثة.",
+   "spoken": "تلاتة... وثلاثة.",
+   "window_start": 4.667,
+   "window_end": 7.0
+  },
+  {
+   "id": "s01_03",
+   "scene": 1,
+   "character": "pip",
+   "script": "مفيش حد. مفيش حد هنا.",
+   "caption": "مفيش حد. مفيش حد هنا.",
+   "spoken": "مفيش حد. مفيش حد هنا.",
+   "window_start": 8.333,
+   "window_end": 11.333
+  },
+  {
+   "id": "s01_04",
+   "scene": 1,
+   "character": "pip",
+   "script": "الكوباية على طرف الطربيزة. الكوباية اللي فيها لمون.",
+   "caption": "الكوباية على طرف الطربيزة. الكوباية اللي فيها لمون.",
+   "spoken": "الكوباية على طرف الطربيزة. الكوباية اللي فيها لمون.",
+   "window_start": 14.0,
+   "window_end": 17.333
+  },
+  {
+   "id": "s01_05",
+   "scene": 1,
+   "character": "pip",
+   "script": "إيد ماما هتخبطها.",
+   "caption": "إيد ماما هتخبطها.",
+   "spoken": "إيد ماما هتخبطها.",
+   "window_start": 18.0,
+   "window_end": 21.333
+  },
+  {
+   "id": "s01_06",
+   "scene": 1,
+   "character": "pip",
+   "script": "وبتقع.",
+   "caption": "وبتقع.",
+   "spoken": "وبتقع.",
+   "window_start": 22.667,
+   "window_end": 25.333
+  },
+  {
+   "id": "s01_07",
+   "scene": 1,
+   "character": "pip",
+   "script": "أنا مش بحلم.",
+   "caption": "أنا مش بحلم.",
+   "spoken": "أنا مش بحلم.",
+   "window_start": 26.333,
+   "window_end": 28.0
+  },
+  {
+   "id": "s01_08",
+   "scene": 1,
+   "character": "pip",
+   "script": "الصبح... متأخر.",
+   "caption": "الصبح... متأخر.",
+   "spoken": "الصبح... متأخر.",
+   "window_start": 30.0,
+   "window_end": 32.333
+  },
+  {
+   "id": "s01_09",
+   "scene": 1,
+   "character": "pip",
+   "script": "الشمس... على الحيطة. نفس المكان.",
+   "caption": "الشمس... على الحيطة. نفس المكان.",
+   "spoken": "الشمس... على الحيطة. نفس المكان.",
+   "window_start": 33.667,
+   "window_end": 36.0
+  },
+  {
+   "id": "s01_10",
+   "scene": 1,
+   "character": "pip",
+   "script": "الكوباية... ٨:١٠.",
+   "caption": "الكوباية... ٨:١٠.",
+   "spoken": "الكوباية... تمانية وعشرة.",
+   "window_start": 36.667,
+   "window_end": 39.333
+  },
+  {
+   "id": "s02_01",
+   "scene": 2,
+   "character": "nana",
+   "script": "(من المطبخ) يا واد! إنت لسه نايم؟!",
+   "caption": "يا واد! إنت لسه نايم؟!",
+   "spoken": "يا واد! إنت لسه نايم؟!",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_02",
+   "scene": 2,
+   "character": "nana",
+   "script": "صاحي إيه، الشمس طلعت. اقعد افطر.",
+   "caption": "صاحي إيه، الشمس طلعت. اقعد افطر.",
+   "spoken": "صاحي إيه، الشمس طلعت. اقعد افطر.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_03",
+   "scene": 2,
+   "character": "nana",
+   "script": "نعم.",
+   "caption": "نعم.",
+   "spoken": "نعم.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_04",
+   "scene": 2,
+   "character": "nana",
+   "script": "(بتلف) إيه؟",
+   "caption": "إيه؟",
+   "spoken": "إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_05",
+   "scene": 2,
+   "character": "nana",
+   "script": "إنت مالك؟ مالك في إيدك؟",
+   "caption": "إنت مالك؟ مالك في إيدك؟",
+   "spoken": "إنت مالك؟ مالك في إيدك؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_06",
+   "scene": 2,
+   "character": "nana",
+   "script": "اقعد يا واد، أنا هشيلها وأروح.",
+   "caption": "اقعد يا واد، أنا هشيلها وأروح.",
+   "spoken": "اقعد يا واد، أنا هشيلها وأروح.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_07",
+   "scene": 2,
+   "character": "nana",
+   "script": "(بتبص له) إنت نمت امتى؟",
+   "caption": "إنت نمت امتى؟",
+   "spoken": "إنت نمت امتى؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_08",
+   "scene": 2,
+   "character": "nana",
+   "script": "ومش شارب حاجة. خد، اشرب.",
+   "caption": "ومش شارب حاجة. خد، اشرب.",
+   "spoken": "ومش شارب حاجة. خد، اشرب.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_09",
+   "scene": 2,
+   "character": "nana",
+   "script": "(بتزعق) بلاش إيه يا واد؟! أنا بشيل كوباية!",
+   "caption": "بلاش إيه يا واد؟! أنا بشيل كوباية!",
+   "spoken": "بلاش إيه يا واد؟! أنا بشيل كوباية!",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_10",
+   "scene": 2,
+   "character": "nana",
+   "script": "(بتشد إيدها) إنت اتجننت؟",
+   "caption": "إنت اتجننت؟",
+   "spoken": "إنت اتجننت؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_11",
+   "scene": 2,
+   "character": "nana",
+   "script": "شوفت؟ قلت لك ابعد.",
+   "caption": "شوفت؟ قلت لك ابعد.",
+   "spoken": "شوفت؟ قلت لك ابعد.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_12",
+   "scene": 2,
+   "character": "nana",
+   "script": "عارف إيه؟",
+   "caption": "عارف إيه؟",
+   "spoken": "عارف إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_13",
+   "scene": 2,
+   "character": "nana",
+   "script": "(بتلم الكسر) بتقول إيه؟",
+   "caption": "بتقول إيه؟",
+   "spoken": "بتقول إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_14",
+   "scene": 2,
+   "character": "nana",
+   "script": "(بتقف) أنا مش فاضية لكلامك ده. روح البس.",
+   "caption": "أنا مش فاضية لكلامك ده. روح البس.",
+   "spoken": "أنا مش فاضية لكلامك ده. روح البس.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_15",
+   "scene": 2,
+   "character": "nana",
+   "script": "روح يا واد! (بصوت أهدى) عندي مشاوير.",
+   "caption": "روح يا واد! عندي مشاوير.",
+   "spoken": "روح يا واد! عندي مشاوير.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_01",
+   "scene": 2,
+   "character": "pip",
+   "script": "(داخل) صاحي.",
+   "caption": "صاحي.",
+   "spoken": "صاحي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_02",
+   "scene": 2,
+   "character": "pip",
+   "script": "ماما.",
+   "caption": "ماما.",
+   "spoken": "ماما.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_03",
+   "scene": 2,
+   "character": "pip",
+   "script": "ما تشيليش الكوباية دي.",
+   "caption": "ما تشيليش الكوباية دي.",
+   "spoken": "ما تشيليش الكوباية دي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_04",
+   "scene": 2,
+   "character": "pip",
+   "script": "سيبها مكانها. أنا هشيلها.",
+   "caption": "سيبها مكانها. أنا هشيلها.",
+   "spoken": "سيبها مكانها. أنا هشيلها.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_05",
+   "scene": 2,
+   "character": "pip",
+   "script": "(بيقوم) أنا هشيلها.",
+   "caption": "أنا هشيلها.",
+   "spoken": "أنا هشيلها.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_06",
+   "scene": 2,
+   "character": "pip",
+   "script": "خلاص. كده أحسن.",
+   "caption": "خلاص. كده أحسن.",
+   "spoken": "خلاص. كده أحسن.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_07",
+   "scene": 2,
+   "character": "pip",
+   "script": "متأخر.",
+   "caption": "متأخر.",
+   "spoken": "متأخر.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_08",
+   "scene": 2,
+   "character": "pip",
+   "script": "ماما، بلاش.",
+   "caption": "ماما، بلاش.",
+   "spoken": "ماما، بلاش.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_09",
+   "scene": 2,
+   "character": "pip",
+   "script": "(بيشد إيدها) بلاش تلمسيها.",
+   "caption": "بلاش تلمسيها.",
+   "spoken": "بلاش تلمسيها.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_10",
+   "scene": 2,
+   "character": "pip",
+   "script": "(هادي) أنا عارف.",
+   "caption": "أنا عارف.",
+   "spoken": "أنا عارف.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_11",
+   "scene": 2,
+   "character": "pip",
+   "script": "عارف إنها هتقع.",
+   "caption": "عارف إنها هتقع.",
+   "spoken": "عارف إنها هتقع.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_12",
+   "scene": 2,
+   "character": "pip",
+   "script": "الساعة ٨:١٠. وأنا صحيت الساعة ٣:٠٣.",
+   "caption": "الساعة ٨:١٠. وأنا صحيت الساعة ٣:٠٣.",
+   "spoken": "الساعة تمانية وعشرة. وأنا صحيت الساعة تلاتة وتلاتة.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s02_13",
+   "scene": 2,
+   "character": "pip",
+   "script": "ماما...",
+   "caption": "ماما...",
+   "spoken": "ماما...",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s03_01",
+   "scene": 3,
+   "character": "pip",
+   "script": "تلاتة وثلاثة.",
+   "caption": "تلاتة وثلاثة.",
+   "spoken": "تلاتة وثلاثة.",
+   "window_start": 111.0,
+   "window_end": 113.333
+  },
+  {
+   "id": "s03_02",
+   "scene": 3,
+   "character": "pip",
+   "script": "تلاتة وثلاثة.",
+   "caption": "تلاتة وثلاثة.",
+   "spoken": "تلاتة وثلاثة.",
+   "window_start": 114.333,
+   "window_end": 116.667
+  },
+  {
+   "id": "s03_03",
+   "scene": 3,
+   "character": "pip",
+   "script": "الضهر. ماما قاعدة على الكرسي.",
+   "caption": "الضهر. ماما قاعدة على الكرسي.",
+   "spoken": "الضهر. ماما قاعدة على الكرسي.",
+   "window_start": 119.333,
+   "window_end": 122.0
+  },
+  {
+   "id": "s03_04",
+   "scene": 3,
+   "character": "pip",
+   "script": "(واطي) في إيدها ورقة.",
+   "caption": "في إيدها ورقة.",
+   "spoken": "في إيدها ورقة.",
+   "window_start": 123.0,
+   "window_end": 125.667
+  },
+  {
+   "id": "s03_05",
+   "scene": 3,
+   "character": "pip",
+   "script": "وبتعيّط.",
+   "caption": "وبتعيّط.",
+   "spoken": "وبتعيّط.",
+   "window_start": 126.667,
+   "window_end": 128.667
+  },
+  {
+   "id": "s03_06",
+   "scene": 3,
+   "character": "pip",
+   "script": "أنا مش عارف الورقة فيها إيه.",
+   "caption": "أنا مش عارف الورقة فيها إيه.",
+   "spoken": "أنا مش عارف الورقة فيها إيه.",
+   "window_start": 130.667,
+   "window_end": 134.0
+  },
+  {
+   "id": "s03_07",
+   "scene": 3,
+   "character": "pip",
+   "script": "أنا عارف إن وشها هيتغير.",
+   "caption": "أنا عارف إن وشها هيتغير.",
+   "spoken": "أنا عارف إن وشها هيتغير.",
+   "window_start": 135.0,
+   "window_end": 138.667
+  },
+  {
+   "id": "s04_01",
+   "scene": 4,
+   "character": "nana",
+   "script": "(واطي) إنت صاحي؟",
+   "caption": "إنت صاحي؟",
+   "spoken": "إنت صاحي؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_02",
+   "scene": 4,
+   "character": "nana",
+   "script": "الساعة أربعة. إنت بتعمل إيه؟",
+   "caption": "الساعة أربعة. إنت بتعمل إيه؟",
+   "spoken": "الساعة أربعة. إنت بتعمل إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_03",
+   "scene": 4,
+   "character": "nana",
+   "script": "(بتقعد على طرف السرير) بتكتب إيه في نص الليل؟",
+   "caption": "بتكتب إيه في نص الليل؟",
+   "spoken": "بتكتب إيه في نص الليل؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_04",
+   "scene": 4,
+   "character": "nana",
+   "script": "(بتاخد الكشكول) وريني.",
+   "caption": "وريني.",
+   "spoken": "وريني.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_05",
+   "scene": 4,
+   "character": "nana",
+   "script": "(بتبص له) إنت بقالك تلات ليالي بتتكلم وانت نايم.",
+   "caption": "إنت بقالك تلات ليالي بتتكلم وانت نايم.",
+   "spoken": "إنت بقالك تلات ليالي بتتكلم وانت نايم.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_06",
+   "scene": 4,
+   "character": "nana",
+   "script": "(بتعدل الغطا) إنت تعبان. أنا عارفة إنك تعبان.",
+   "caption": "إنت تعبان. أنا عارفة إنك تعبان.",
+   "spoken": "إنت تعبان. أنا عارفة إنك تعبان.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_07",
+   "scene": 4,
+   "character": "nana",
+   "script": "نعم.",
+   "caption": "نعم.",
+   "spoken": "نعم.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_08",
+   "scene": 4,
+   "character": "nana",
+   "script": "(بتوقف إيدها) إيه؟",
+   "caption": "إيه؟",
+   "spoken": "إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_09",
+   "scene": 4,
+   "character": "nana",
+   "script": "(بتقوم) نام. وأنا هجيب لك حاجة تجيب النوم.",
+   "caption": "نام. وأنا هجيب لك حاجة تجيب النوم.",
+   "spoken": "نام. وأنا هجيب لك حاجة تجيب النوم.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_10",
+   "scene": 4,
+   "character": "nana",
+   "script": "(من عند الباب) نعم؟",
+   "caption": "نعم؟",
+   "spoken": "نعم؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_11",
+   "scene": 4,
+   "character": "nana",
+   "script": "(بعد سكوت) نام يا حبيبي.",
+   "caption": "نام يا حبيبي.",
+   "spoken": "نام يا حبيبي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_01",
+   "scene": 4,
+   "character": "pip",
+   "script": "صاحي.",
+   "caption": "صاحي.",
+   "spoken": "صاحي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_02",
+   "scene": 4,
+   "character": "pip",
+   "script": "مفيش. بكتب.",
+   "caption": "مفيش. بكتب.",
+   "spoken": "مفيش. بكتب.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_03",
+   "scene": 4,
+   "character": "pip",
+   "script": "(بيقفل الكشكول) حاجات.",
+   "caption": "حاجات.",
+   "spoken": "حاجات.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_04",
+   "scene": 4,
+   "character": "pip",
+   "script": "(بيشدّه) لأ.",
+   "caption": "لأ.",
+   "spoken": "لأ.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_05",
+   "scene": 4,
+   "character": "pip",
+   "script": "أنا... بحلم.",
+   "caption": "أنا... بحلم.",
+   "spoken": "أنا... بحلم.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_06",
+   "scene": 4,
+   "character": "pip",
+   "script": "ماما.",
+   "caption": "ماما.",
+   "spoken": "ماما.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_07",
+   "scene": 4,
+   "character": "pip",
+   "script": "أنا عارف إنك هتعيطي بكرة.",
+   "caption": "أنا عارف إنك هتعيطي بكرة.",
+   "spoken": "أنا عارف إنك هتعيطي بكرة.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_08",
+   "scene": 4,
+   "character": "pip",
+   "script": "(بيسكت) مفيش.",
+   "caption": "مفيش.",
+   "spoken": "مفيش.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_09",
+   "scene": 4,
+   "character": "pip",
+   "script": "ماما.",
+   "caption": "ماما.",
+   "spoken": "ماما.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s04_10",
+   "scene": 4,
+   "character": "pip",
+   "script": "إنت كويسة؟",
+   "caption": "إنت كويسة؟",
+   "spoken": "إنت كويسة؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_01",
+   "scene": 5,
+   "character": "pip",
+   "script": "ماما.",
+   "caption": "ماما.",
+   "spoken": "ماما.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_02",
+   "scene": 5,
+   "character": "pip",
+   "script": "الورقة دي.",
+   "caption": "الورقة دي.",
+   "spoken": "الورقة دي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_03",
+   "scene": 5,
+   "character": "pip",
+   "script": "ما تقريش.",
+   "caption": "ما تقريش.",
+   "spoken": "ما تقريش.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_04",
+   "scene": 5,
+   "character": "pip",
+   "script": "أنا عارف إنك هتعيطي.",
+   "caption": "أنا عارف إنك هتعيطي.",
+   "spoken": "أنا عارف إنك هتعيطي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_05",
+   "scene": 5,
+   "character": "pip",
+   "script": "أنا شفتك. إمبارح بالليل. شفتك قدامي.",
+   "caption": "أنا شفتك. إمبارح بالليل. شفتك قدامي.",
+   "spoken": "أنا شفتك. إمبارح بالليل. شفتك قدامي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_06",
+   "scene": 5,
+   "character": "pip",
+   "script": "لأ. أنا... بحلم.",
+   "caption": "لأ. أنا... بحلم.",
+   "spoken": "لأ. أنا... بحلم.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_07",
+   "scene": 5,
+   "character": "pip",
+   "script": "(هادي) أنا قلت لك.",
+   "caption": "أنا قلت لك.",
+   "spoken": "أنا قلت لك.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_08",
+   "scene": 5,
+   "character": "pip",
+   "script": "ماما، أنا...",
+   "caption": "ماما، أنا...",
+   "spoken": "ماما، أنا...",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_01",
+   "scene": 5,
+   "character": "nana",
+   "script": "(بتفك الجواب) نعم.",
+   "caption": "نعم.",
+   "spoken": "نعم.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_02",
+   "scene": 5,
+   "character": "nana",
+   "script": "إيه فيها؟",
+   "caption": "إيه فيها؟",
+   "spoken": "إيه فيها؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_03",
+   "scene": 5,
+   "character": "nana",
+   "script": "(بتضحك بغير نفس) يا ابني، دي ورقة شغل.",
+   "caption": "يا ابني، دي ورقة شغل.",
+   "spoken": "يا ابني، دي ورقة شغل.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_04",
+   "scene": 5,
+   "character": "nana",
+   "script": "(بتوقف) إيه؟",
+   "caption": "إيه؟",
+   "spoken": "إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_05",
+   "scene": 5,
+   "character": "nana",
+   "script": "(بتبص له من فوق) إنت بتتفرج عليّا؟",
+   "caption": "إنت بتتفرج عليّا؟",
+   "spoken": "إنت بتتفرج عليّا؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_06",
+   "scene": 5,
+   "character": "nana",
+   "script": "(بتفتح الورقة) طيب روح نام.",
+   "caption": "طيب روح نام.",
+   "spoken": "طيب روح نام.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_07",
+   "scene": 5,
+   "character": "nana",
+   "script": "(من ورا إيدها) سيبني لوحدي.",
+   "caption": "سيبني لوحدي.",
+   "spoken": "سيبني لوحدي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s05_08",
+   "scene": 5,
+   "character": "nana",
+   "script": "(بتزعق) سيبني! (بصوت واطي) يا رب.",
+   "caption": "سيبني! يا رب.",
+   "spoken": "سيبني! يا رب.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_01",
+   "scene": 6,
+   "character": "pip",
+   "script": "يا عم.",
+   "caption": "يا عم.",
+   "spoken": "يا عم.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_02",
+   "scene": 6,
+   "character": "pip",
+   "script": "لو إنت عارف إن حاجة وحشة هتحصل بكرة... هتعمل إيه؟",
+   "caption": "لو إنت عارف إن حاجة وحشة هتحصل بكرة... هتعمل إيه؟",
+   "spoken": "لو إنت عارف إن حاجة وحشة هتحصل بكرة... هتعمل إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_03",
+   "scene": 6,
+   "character": "pip",
+   "script": "بس إنت ممكن تمنعها.",
+   "caption": "بس إنت ممكن تمنعها.",
+   "spoken": "بس إنت ممكن تمنعها.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_04",
+   "scene": 6,
+   "character": "pip",
+   "script": "يا عم، أنا بعرف.",
+   "caption": "يا عم، أنا بعرف.",
+   "spoken": "يا عم، أنا بعرف.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_05",
+   "scene": 6,
+   "character": "pip",
+   "script": "بعرف اللي هيحصل. كل ليلة. بالترتيب.",
+   "caption": "بعرف اللي هيحصل. كل ليلة. بالترتيب.",
+   "spoken": "بعرف اللي هيحصل. كل ليلة. بالترتيب.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_06",
+   "scene": 6,
+   "character": "pip",
+   "script": "بحاول.",
+   "caption": "بحاول.",
+   "spoken": "بحاول.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_07",
+   "scene": 6,
+   "character": "pip",
+   "script": "(بعد سكوت) آه.",
+   "caption": "آه.",
+   "spoken": "آه.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_08",
+   "scene": 6,
+   "character": "pip",
+   "script": "طيب إيه؟ ده مش طبيعي.",
+   "caption": "طيب إيه؟ ده مش طبيعي.",
+   "spoken": "طيب إيه؟ ده مش طبيعي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_09",
+   "scene": 6,
+   "character": "pip",
+   "script": "بياخد إيه؟",
+   "caption": "بياخد إيه؟",
+   "spoken": "بياخد إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_10",
+   "scene": 6,
+   "character": "pip",
+   "script": "وإنت عرفت منين إنه جاي؟",
+   "caption": "وإنت عرفت منين إنه جاي؟",
+   "spoken": "وإنت عرفت منين إنه جاي؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_11",
+   "scene": 6,
+   "character": "pip",
+   "script": "(بيوقف) وإنت ليه قاعد؟",
+   "caption": "وإنت ليه قاعد؟",
+   "spoken": "وإنت ليه قاعد؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_01",
+   "scene": 6,
+   "character": "am",
+   "script": "(من غير ما يبص) نعم.",
+   "caption": "نعم.",
+   "spoken": "نعم.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_02",
+   "scene": 6,
+   "character": "am",
+   "script": "(بيكمّل في الراديو) أستنى.",
+   "caption": "أستنى.",
+   "spoken": "أستنى.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_03",
+   "scene": 6,
+   "character": "am",
+   "script": "إمتى؟",
+   "caption": "إمتى؟",
+   "spoken": "إمتى؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_04",
+   "scene": 6,
+   "character": "am",
+   "script": "(بيبص له أول مرة) تعرف إيه؟",
+   "caption": "تعرف إيه؟",
+   "spoken": "تعرف إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_05",
+   "scene": 6,
+   "character": "am",
+   "script": "(بيرجع للراديو) وبتعمل إيه؟",
+   "caption": "وبتعمل إيه؟",
+   "spoken": "وبتعمل إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_06",
+   "scene": 6,
+   "character": "am",
+   "script": "وبتحصل؟",
+   "caption": "وبتحصل؟",
+   "spoken": "وبتحصل؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_07",
+   "scene": 6,
+   "character": "am",
+   "script": "(بيحط المفك) طيب.",
+   "caption": "طيب.",
+   "spoken": "طيب.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_08",
+   "scene": 6,
+   "character": "am",
+   "script": "ولا حاجة في البلد دي طبيعية يا واد.",
+   "caption": "ولا حاجة في البلد دي طبيعية يا واد.",
+   "spoken": "ولا حاجة في البلد دي طبيعية يا واد.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_09",
+   "scene": 6,
+   "character": "am",
+   "script": "البحر ده بيدخل الشارع كل تلاتين سنة. بياخد حاجة، ويرجع.",
+   "caption": "البحر ده بيدخل الشارع كل تلاتين سنة. بياخد حاجة، ويرجع.",
+   "spoken": "البحر ده بيدخل الشارع كل تلاتين سنة. بياخد حاجة، ويرجع.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_10",
+   "scene": 6,
+   "character": "am",
+   "script": "اللي بيقف في طريقه.",
+   "caption": "اللي بيقف في طريقه.",
+   "spoken": "اللي بيقف في طريقه.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_11",
+   "scene": 6,
+   "character": "am",
+   "script": "(بيبتسم) عشان بيبعت خبره قبلها بأيام. الريح بتتغير. والسمك بيقرّب من الشط. والقطط بتطلع على الأسطح.",
+   "caption": "عشان بيبعت خبره قبلها بأيام. الريح بتتغير. والسمك بيقرّب من الشط. والقطط بتطلع على الأسطح.",
+   "spoken": "عشان بيبعت خبره قبلها بأيام. الريح بتتغير. والسمك بيقرّب من الشط. والقطط بتطلع على الأسطح.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s06_12",
+   "scene": 6,
+   "character": "am",
+   "script": "(بيضحك ضحكة ناشفة) عشان أنا قاعد. البحر ما بيسألش.",
+   "caption": "عشان أنا قاعد. البحر ما بيسألش.",
+   "spoken": "عشان أنا قاعد. البحر ما بيسألش.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s07_01",
+   "scene": 7,
+   "character": "pip",
+   "script": "تلاتة وثلاثة.",
+   "caption": "تلاتة وثلاثة.",
+   "spoken": "تلاتة وثلاثة.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s07_02",
+   "scene": 7,
+   "character": "pip",
+   "script": "(وهو بيكتب) السما رمادية.",
+   "caption": "السما رمادية.",
+   "spoken": "السما رمادية.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s07_03",
+   "scene": 7,
+   "character": "pip",
+   "script": "الشارع... الميّة داخلة من ناحية البحر. ميّة طينية.",
+   "caption": "الشارع... الميّة داخلة من ناحية البحر. ميّة طينية.",
+   "spoken": "الشارع... الميّة داخلة من ناحية البحر. ميّة طينية.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s07_04",
+   "scene": 7,
+   "character": "pip",
+   "script": "ساعة المحل. ٤:٠٠. الميّة على ركب الراجل.",
+   "caption": "ساعة المحل. ٤:٠٠. الميّة على ركب الراجل.",
+   "spoken": "ساعة المحل. أربعة. الميّة على ركب الراجل.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s07_05",
+   "scene": 7,
+   "character": "pip",
+   "script": "(بيكتب أسرع) ٤:٢٠. أول درجة من سلم البيت.",
+   "caption": "٤:٢٠. أول درجة من سلم البيت.",
+   "spoken": "أربعة وعشرين. أول درجة من سلم البيت.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s07_06",
+   "scene": 7,
+   "character": "pip",
+   "script": "وبعدين السطح.",
+   "caption": "وبعدين السطح.",
+   "spoken": "وبعدين السطح.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s07_07",
+   "scene": 7,
+   "character": "pip",
+   "script": "مريم.",
+   "caption": "مريم.",
+   "spoken": "مريم.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s07_08",
+   "scene": 7,
+   "character": "pip",
+   "script": "مريم واقفة جنب السور. شعرها طاير.",
+   "caption": "مريم واقفة جنب السور. شعرها طاير.",
+   "spoken": "مريم واقفة جنب السور. شعرها طاير.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s07_09",
+   "scene": 7,
+   "character": "pip",
+   "script": "(بيبلع) وبتضحك.",
+   "caption": "وبتضحك.",
+   "spoken": "وبتضحك.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s07_10",
+   "scene": 7,
+   "character": "pip",
+   "script": "ليه بتضحك؟",
+   "caption": "ليه بتضحك؟",
+   "spoken": "ليه بتضحك؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s07_11",
+   "scene": 7,
+   "character": "pip",
+   "script": "(واطي) وبعدين إيد. إيد بتسيب حديدة.",
+   "caption": "وبعدين إيد. إيد بتسيب حديدة.",
+   "spoken": "وبعدين إيد. إيد بتسيب حديدة.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s07_12",
+   "scene": 7,
+   "character": "pip",
+   "script": "حديدة السور.",
+   "caption": "حديدة السور.",
+   "spoken": "حديدة السور.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s07_13",
+   "scene": 7,
+   "character": "pip",
+   "script": "(بيحط إيده على بقّه) أنا مش عارف دي إيد مين.",
+   "caption": "أنا مش عارف دي إيد مين.",
+   "spoken": "أنا مش عارف دي إيد مين.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_01",
+   "scene": 8,
+   "character": "mariam",
+   "script": "إنت بتعمل إيه؟",
+   "caption": "إنت بتعمل إيه؟",
+   "spoken": "إنت بتعمل إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_02",
+   "scene": 8,
+   "character": "mariam",
+   "script": "إنت قافل الباب.",
+   "caption": "إنت قافل الباب.",
+   "spoken": "إنت قافل الباب.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_03",
+   "scene": 8,
+   "character": "mariam",
+   "script": "ليه؟",
+   "caption": "ليه؟",
+   "spoken": "ليه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_04",
+   "scene": 8,
+   "character": "mariam",
+   "script": "(بتضحك) البحر؟",
+   "caption": "البحر؟",
+   "spoken": "البحر؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_05",
+   "scene": 8,
+   "character": "mariam",
+   "script": "إحنا بننزل البحر كل جمعة.",
+   "caption": "إحنا بننزل البحر كل جمعة.",
+   "spoken": "إحنا بننزل البحر كل جمعة.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_06",
+   "scene": 8,
+   "character": "mariam",
+   "script": "(بتحاول تعدي) عايزة أفطر.",
+   "caption": "عايزة أفطر.",
+   "spoken": "عايزة أفطر.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_07",
+   "scene": 8,
+   "character": "mariam",
+   "script": "(بتبص له) إنت خايف؟",
+   "caption": "إنت خايف؟",
+   "spoken": "إنت خايف؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_08",
+   "scene": 8,
+   "character": "mariam",
+   "script": "إنت وشك أحمر.",
+   "caption": "إنت وشك أحمر.",
+   "spoken": "إنت وشك أحمر.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_09",
+   "scene": 8,
+   "character": "mariam",
+   "script": "أنا مش هقعد لوحدي.",
+   "caption": "أنا مش هقعد لوحدي.",
+   "spoken": "أنا مش هقعد لوحدي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_10",
+   "scene": 8,
+   "character": "mariam",
+   "script": "إحنا قاعدين هنا من الصبح.",
+   "caption": "إحنا قاعدين هنا من الصبح.",
+   "spoken": "إحنا قاعدين هنا من الصبح.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_11",
+   "scene": 8,
+   "character": "mariam",
+   "script": "وأنا جعانة.",
+   "caption": "وأنا جعانة.",
+   "spoken": "وأنا جعانة.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_12",
+   "scene": 8,
+   "character": "mariam",
+   "script": "(وهي بتتسحب) هو قال لي إن البحر جاي.",
+   "caption": "هو قال لي إن البحر جاي.",
+   "spoken": "هو قال لي إن البحر جاي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_13",
+   "scene": 8,
+   "character": "mariam",
+   "script": "قال لي البحر جاي النهارده.",
+   "caption": "قال لي البحر جاي النهارده.",
+   "spoken": "قال لي البحر جاي النهارده.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_01",
+   "scene": 8,
+   "character": "pip",
+   "script": "مفيش.",
+   "caption": "مفيش.",
+   "spoken": "مفيش.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_02",
+   "scene": 8,
+   "character": "pip",
+   "script": "عشان محدش ينزل.",
+   "caption": "عشان محدش ينزل.",
+   "spoken": "عشان محدش ينزل.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_03",
+   "scene": 8,
+   "character": "pip",
+   "script": "عشان البحر.",
+   "caption": "عشان البحر.",
+   "spoken": "عشان البحر.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_04",
+   "scene": 8,
+   "character": "pip",
+   "script": "مريم، أنا مش بهزر.",
+   "caption": "مريم، أنا مش بهزر.",
+   "spoken": "مريم، أنا مش بهزر.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_05",
+   "scene": 8,
+   "character": "pip",
+   "script": "النهارده لأ.",
+   "caption": "النهارده لأ.",
+   "spoken": "النهارده لأ.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_06",
+   "scene": 8,
+   "character": "pip",
+   "script": "(بيوقف قدامها) مريم. اقعدي في الأوضة. أنا هجيب لك الفطار.",
+   "caption": "مريم. اقعدي في الأوضة. أنا هجيب لك الفطار.",
+   "spoken": "مريم. اقعدي في الأوضة. أنا هجيب لك الفطار.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_07",
+   "scene": 8,
+   "character": "pip",
+   "script": "لأ.",
+   "caption": "لأ.",
+   "spoken": "لأ.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_08",
+   "scene": 8,
+   "character": "pip",
+   "script": "خلاص، اقعدي وأنا معاك.",
+   "caption": "خلاص، اقعدي وأنا معاك.",
+   "spoken": "خلاص، اقعدي وأنا معاك.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_09",
+   "scene": 8,
+   "character": "pip",
+   "script": "عارف.",
+   "caption": "عارف.",
+   "spoken": "عارف.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_10",
+   "scene": 8,
+   "character": "pip",
+   "script": "عارف.",
+   "caption": "عارف.",
+   "spoken": "عارف.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_11",
+   "scene": 8,
+   "character": "pip",
+   "script": "ماما، ما تنزلوش النهارده.",
+   "caption": "ماما، ما تنزلوش النهارده.",
+   "spoken": "ماما، ما تنزلوش النهارده.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_12",
+   "scene": 8,
+   "character": "pip",
+   "script": "خليكوا في البيت. كلكم.",
+   "caption": "خليكوا في البيت. كلكم.",
+   "spoken": "خليكوا في البيت. كلكم.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_13",
+   "scene": 8,
+   "character": "pip",
+   "script": "ماما، أرجوك، اسمعيني مرة واحدة.",
+   "caption": "ماما، أرجوك، اسمعيني مرة واحدة.",
+   "spoken": "ماما، أرجوك، اسمعيني مرة واحدة.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_01",
+   "scene": 8,
+   "character": "nana",
+   "script": "(من بره) يا واد، إنت قافل الباب؟",
+   "caption": "يا واد، إنت قافل الباب؟",
+   "spoken": "يا واد، إنت قافل الباب؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_02",
+   "scene": 8,
+   "character": "nana",
+   "script": "إنت بتقول إيه؟",
+   "caption": "إنت بتقول إيه؟",
+   "spoken": "إنت بتقول إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_03",
+   "scene": 8,
+   "character": "nana",
+   "script": "(بتزق الباب) افتح يا واد.",
+   "caption": "افتح يا واد.",
+   "spoken": "افتح يا واد.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_04",
+   "scene": 8,
+   "character": "nana",
+   "script": "(من بره) أنا جاية بمفتاح. أنا مش فاضية.",
+   "caption": "أنا جاية بمفتاح. أنا مش فاضية.",
+   "spoken": "أنا جاية بمفتاح. أنا مش فاضية.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_05",
+   "scene": 8,
+   "character": "nana",
+   "script": "إنت مالك؟ إنت اتجننت؟",
+   "caption": "إنت مالك؟ إنت اتجننت؟",
+   "spoken": "إنت مالك؟ إنت اتجننت؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_06",
+   "scene": 8,
+   "character": "nana",
+   "script": "(بتشد مريم من إيدها) تعالي إنتي.",
+   "caption": "تعالي إنتي.",
+   "spoken": "تعالي إنتي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_07",
+   "scene": 8,
+   "character": "nana",
+   "script": "(بتوقف) إيه؟",
+   "caption": "إيه؟",
+   "spoken": "إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s08_08",
+   "scene": 8,
+   "character": "nana",
+   "script": "(بتهز راسها) روح اغسل وشك.",
+   "caption": "روح اغسل وشك.",
+   "spoken": "روح اغسل وشك.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_01",
+   "scene": 9,
+   "character": "nana",
+   "script": "(من جوه) يا واد!",
+   "caption": "يا واد!",
+   "spoken": "يا واد!",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_02",
+   "scene": 9,
+   "character": "nana",
+   "script": "الميّة في الشارع. الميّة في الشارع يا واد.",
+   "caption": "الميّة في الشارع. الميّة في الشارع يا واد.",
+   "spoken": "الميّة في الشارع. الميّة في الشارع يا واد.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_03",
+   "scene": 9,
+   "character": "nana",
+   "script": "إيه؟",
+   "caption": "إيه؟",
+   "spoken": "إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_04",
+   "scene": 9,
+   "character": "nana",
+   "script": "(بتبص على الميّة) يا رب. مريم!",
+   "caption": "يا رب. مريم!",
+   "spoken": "يا رب. مريم!",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_05",
+   "scene": 9,
+   "character": "nana",
+   "script": "اطلع يا واد! سيب الباب!",
+   "caption": "اطلع يا واد! سيب الباب!",
+   "spoken": "اطلع يا واد! سيب الباب!",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_01",
+   "scene": 9,
+   "character": "pip",
+   "script": "(بيجري) أنا هنا.",
+   "caption": "أنا هنا.",
+   "spoken": "أنا هنا.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_02",
+   "scene": 9,
+   "character": "pip",
+   "script": "(بيهديها) ماما، اسمعي. السطح.",
+   "caption": "ماما، اسمعي. السطح.",
+   "spoken": "ماما، اسمعي. السطح.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_03",
+   "scene": 9,
+   "character": "pip",
+   "script": "اطلعوا السطح. دلوقتي.",
+   "caption": "اطلعوا السطح. دلوقتي.",
+   "spoken": "اطلعوا السطح. دلوقتي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_04",
+   "scene": 9,
+   "character": "pip",
+   "script": "معايا. مريم، اطلعي قدامي.",
+   "caption": "معايا. مريم، اطلعي قدامي.",
+   "spoken": "معايا. مريم، اطلعي قدامي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_05",
+   "scene": 9,
+   "character": "pip",
+   "script": "ما تبصيش تحت. اطلعي.",
+   "caption": "ما تبصيش تحت. اطلعي.",
+   "spoken": "ما تبصيش تحت. اطلعي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_06",
+   "scene": 9,
+   "character": "pip",
+   "script": "(بيخبط) يا عم! يا عم اطلع!",
+   "caption": "يا عم! يا عم اطلع!",
+   "spoken": "يا عم! يا عم اطلع!",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_07",
+   "scene": 9,
+   "character": "pip",
+   "script": "الميّة جاية.",
+   "caption": "الميّة جاية.",
+   "spoken": "الميّة جاية.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_08",
+   "scene": 9,
+   "character": "pip",
+   "script": "اطلع معانا.",
+   "caption": "اطلع معانا.",
+   "spoken": "اطلع معانا.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_01",
+   "scene": 9,
+   "character": "mariam",
+   "script": "(وهي بتطلع) الميّة بتطلع معانا!",
+   "caption": "الميّة بتطلع معانا!",
+   "spoken": "الميّة بتطلع معانا!",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_01",
+   "scene": 9,
+   "character": "am",
+   "script": "(من ورا الباب) أنا قاعد يا واد.",
+   "caption": "أنا قاعد يا واد.",
+   "spoken": "أنا قاعد يا واد.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_02",
+   "scene": 9,
+   "character": "am",
+   "script": "(بعد سكوت) عارف.",
+   "caption": "عارف.",
+   "spoken": "عارف.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s09_03",
+   "scene": 9,
+   "character": "am",
+   "script": "اطلعوا إنتوا. أنا قاعد.",
+   "caption": "اطلعوا إنتوا. أنا قاعد.",
+   "spoken": "اطلعوا إنتوا. أنا قاعد.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s10_01",
+   "scene": 10,
+   "character": "mariam",
+   "script": "(بتبص تحت) بيتنا.",
+   "caption": "بيتنا.",
+   "spoken": "بيتنا.",
+   "window_start": 472.333,
+   "window_end": 473.667
+  },
+  {
+   "id": "s10_02",
+   "scene": 10,
+   "character": "mariam",
+   "script": "الشباك بتاعي.",
+   "caption": "الشباك بتاعي.",
+   "spoken": "الشباك بتاعي.",
+   "window_start": 475.833,
+   "window_end": 477.167
+  },
+  {
+   "id": "s10_03",
+   "scene": 10,
+   "character": "mariam",
+   "script": "إيه ده؟",
+   "caption": "إيه ده؟",
+   "spoken": "إيه ده؟",
+   "window_start": 479.333,
+   "window_end": 480.667
+  },
+  {
+   "id": "s10_04",
+   "scene": 10,
+   "character": "mariam",
+   "script": "مكتوب فيه إيه؟",
+   "caption": "مكتوب فيه إيه؟",
+   "spoken": "مكتوب فيه إيه؟",
+   "window_start": 482.667,
+   "window_end": 484.167
+  },
+  {
+   "id": "s10_05",
+   "scene": 10,
+   "character": "mariam",
+   "script": "أيام إيه؟",
+   "caption": "أيام إيه؟",
+   "spoken": "أيام إيه؟",
+   "window_start": 486.167,
+   "window_end": 487.333
+  },
+  {
+   "id": "s10_06",
+   "scene": 10,
+   "character": "mariam",
+   "script": "(بتفتحه) ليه بتكتب أيام لسه ما جاتش؟",
+   "caption": "ليه بتكتب أيام لسه ما جاتش؟",
+   "spoken": "ليه بتكتب أيام لسه ما جاتش؟",
+   "window_start": 489.5,
+   "window_end": 491.667
+  },
+  {
+   "id": "s10_07",
+   "scene": 10,
+   "character": "mariam",
+   "script": "تعرف إيه؟",
+   "caption": "تعرف إيه؟",
+   "spoken": "تعرف إيه؟",
+   "window_start": 494.0,
+   "window_end": 495.333
+  },
+  {
+   "id": "s10_08",
+   "scene": 10,
+   "character": "mariam",
+   "script": "(بتضحك) شوف! طارت!",
+   "caption": "شوف! طارت!",
+   "spoken": "شوف! طارت!",
+   "window_start": 501.0,
+   "window_end": 502.333
+  },
+  {
+   "id": "s10_09",
+   "scene": 10,
+   "character": "mariam",
+   "script": "طارت في الميّة!",
+   "caption": "طارت في الميّة!",
+   "spoken": "طارت في الميّة!",
+   "window_start": 504.667,
+   "window_end": 506.167
+  },
+  {
+   "id": "s10_10",
+   "scene": 10,
+   "character": "mariam",
+   "script": "ماما بتزعق.",
+   "caption": "ماما بتزعق.",
+   "spoken": "ماما بتزعق.",
+   "window_start": 510.667,
+   "window_end": 512.333
+  },
+  {
+   "id": "s10_11",
+   "scene": 10,
+   "character": "mariam",
+   "script": "إنت خايف؟",
+   "caption": "إنت خايف؟",
+   "spoken": "إنت خايف؟",
+   "window_start": 515.333,
+   "window_end": 516.667
+  },
+  {
+   "id": "s10_12",
+   "scene": 10,
+   "character": "mariam",
+   "script": "(بتبص على إيده) إنت بترتعش.",
+   "caption": "إنت بترتعش.",
+   "spoken": "إنت بترتعش.",
+   "window_start": 518.333,
+   "window_end": 520.0
+  },
+  {
+   "id": "s10_13",
+   "scene": 10,
+   "character": "mariam",
+   "script": "نعم؟",
+   "caption": "نعم؟",
+   "spoken": "نعم؟",
+   "window_start": 524.167,
+   "window_end": 525.167
+  },
+  {
+   "id": "s10_14",
+   "scene": 10,
+   "character": "mariam",
+   "script": "حاجة إيه؟",
+   "caption": "حاجة إيه؟",
+   "spoken": "حاجة إيه؟",
+   "window_start": 528.0,
+   "window_end": 528.833
+  },
+  {
+   "id": "s10_01",
+   "scene": 10,
+   "character": "pip",
+   "script": "ما تبصيش تحت.",
+   "caption": "ما تبصيش تحت.",
+   "spoken": "ما تبصيش تحت.",
+   "window_start": 474.0,
+   "window_end": 475.333
+  },
+  {
+   "id": "s10_02",
+   "scene": 10,
+   "character": "pip",
+   "script": "مريم. بصي عليّا.",
+   "caption": "مريم. بصي عليّا.",
+   "spoken": "مريم. بصي عليّا.",
+   "window_start": 477.5,
+   "window_end": 478.833
+  },
+  {
+   "id": "s10_03",
+   "scene": 10,
+   "character": "pip",
+   "script": "كشكول.",
+   "caption": "كشكول.",
+   "spoken": "كشكول.",
+   "window_start": 481.0,
+   "window_end": 482.167
+  },
+  {
+   "id": "s10_04",
+   "scene": 10,
+   "character": "pip",
+   "script": "أيام.",
+   "caption": "أيام.",
+   "spoken": "أيام.",
+   "window_start": 484.5,
+   "window_end": 485.667
+  },
+  {
+   "id": "s10_05",
+   "scene": 10,
+   "character": "pip",
+   "script": "أيام لسه ما جاتش.",
+   "caption": "أيام لسه ما جاتش.",
+   "spoken": "أيام لسه ما جاتش.",
+   "window_start": 487.6,
+   "window_end": 488.833
+  },
+  {
+   "id": "s10_06",
+   "scene": 10,
+   "character": "pip",
+   "script": "عشان أعرف.",
+   "caption": "عشان أعرف.",
+   "spoken": "عشان أعرف.",
+   "window_start": 492.167,
+   "window_end": 493.5
+  },
+  {
+   "id": "s10_07",
+   "scene": 10,
+   "character": "pip",
+   "script": "(بعد سكوت) أعرف إني مش هعرف أغيرها.",
+   "caption": "أعرف إني مش هعرف أغيرها.",
+   "spoken": "أعرف إني مش هعرف أغيرها.",
+   "window_start": 496.167,
+   "window_end": 498.5
+  },
+  {
+   "id": "s10_08",
+   "scene": 10,
+   "character": "pip",
+   "script": "(بيبتسم لأول مرة) آه. طارت.",
+   "caption": "آه. طارت.",
+   "spoken": "آه. طارت.",
+   "window_start": 502.833,
+   "window_end": 504.0
+  },
+  {
+   "id": "s10_09",
+   "scene": 10,
+   "character": "pip",
+   "script": "عادي.",
+   "caption": "عادي.",
+   "spoken": "عادي.",
+   "window_start": 512.833,
+   "window_end": 514.167
+  },
+  {
+   "id": "s10_10",
+   "scene": 10,
+   "character": "pip",
+   "script": "لأ.",
+   "caption": "لأ.",
+   "spoken": "لأ.",
+   "window_start": 517.0,
+   "window_end": 517.833
+  },
+  {
+   "id": "s10_11",
+   "scene": 10,
+   "character": "pip",
+   "script": "(هادي) مريم.",
+   "caption": "مريم.",
+   "spoken": "مريم.",
+   "window_start": 522.667,
+   "window_end": 523.833
+  },
+  {
+   "id": "s10_12",
+   "scene": 10,
+   "character": "pip",
+   "script": "لو حصل حاجة، ما تسيبينيش.",
+   "caption": "لو حصل حاجة، ما تسيبينيش.",
+   "spoken": "لو حصل حاجة، ما تسيبينيش.",
+   "window_start": 525.667,
+   "window_end": 527.667
+  },
+  {
+   "id": "s10_13",
+   "scene": 10,
+   "character": "pip",
+   "script": "(بيبتسم) ما تسيبينيش. خلاص.",
+   "caption": "ما تسيبينيش. خلاص.",
+   "spoken": "ما تسيبينيش. خلاص.",
+   "window_start": 529.167,
+   "window_end": 529.933
+  },
+  {
+   "id": "s10_01",
+   "scene": 10,
+   "character": "nana",
+   "script": "(من ورا) ابعدوا عن السور!",
+   "caption": "ابعدوا عن السور!",
+   "spoken": "ابعدوا عن السور!",
+   "window_start": 508.333,
+   "window_end": 510.0
+  },
+  {
+   "id": "s11_01",
+   "scene": 11,
+   "character": "mariam",
+   "script": "إيه ده؟!",
+   "caption": "إيه ده؟!",
+   "spoken": "إيه ده؟!",
+   "window_start": 531.333,
+   "window_end": 533.0
+  },
+  {
+   "id": "s11_02",
+   "scene": 11,
+   "character": "mariam",
+   "script": "السور بيتحرك!",
+   "caption": "السور بيتحرك!",
+   "spoken": "السور بيتحرك!",
+   "window_start": 536.667,
+   "window_end": 538.667
+  },
+  {
+   "id": "s11_03",
+   "scene": 11,
+   "character": "mariam",
+   "script": "إيه؟!",
+   "caption": "إيه؟!",
+   "spoken": "إيه؟!",
+   "window_start": 543.667,
+   "window_end": 545.0
+  },
+  {
+   "id": "s11_04",
+   "scene": 11,
+   "character": "mariam",
+   "script": "(بتعيّط) أنا خايفة!",
+   "caption": "أنا خايفة!",
+   "spoken": "أنا خايفة!",
+   "window_start": 558.667,
+   "window_end": 560.333
+  },
+  {
+   "id": "s11_05",
+   "scene": 11,
+   "character": "mariam",
+   "script": "(من تحت إيده، بعيد) مش سامعك!",
+   "caption": "مش سامعك!",
+   "spoken": "مش سامعك!",
+   "window_start": 562.833,
+   "window_end": 564.167
+  },
+  {
+   "id": "s11_01",
+   "scene": 11,
+   "character": "pip",
+   "script": "(بيحضنها) مريم، تعالى.",
+   "caption": "مريم، تعالى.",
+   "spoken": "مريم، تعالى.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s11_02",
+   "scene": 11,
+   "character": "pip",
+   "script": "(بيفهم) آه.",
+   "caption": "آه.",
+   "spoken": "آه.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s11_03",
+   "scene": 11,
+   "character": "pip",
+   "script": "(بصوت واطي) الإيد... كانت إيدي.",
+   "caption": "الإيد... كانت إيدي.",
+   "spoken": "الإيد... كانت إيدي.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s11_04",
+   "scene": 11,
+   "character": "pip",
+   "script": "(بيغطي ودانها) اقفلي عينيك. اقفلي عينيك يا مريم.",
+   "caption": "اقفلي عينيك. اقفلي عينيك يا مريم.",
+   "spoken": "اقفلي عينيك. اقفلي عينيك يا مريم.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s11_05",
+   "scene": 11,
+   "character": "pip",
+   "script": "أنا معاك.",
+   "caption": "أنا معاك.",
+   "spoken": "أنا معاك.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s11_06",
+   "scene": 11,
+   "character": "pip",
+   "script": "(بيصرخ) أنا معاك!",
+   "caption": "أنا معاك!",
+   "spoken": "أنا معاك!",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_01",
+   "scene": 12,
+   "character": "mariam",
+   "script": "ماما.",
+   "caption": "ماما.",
+   "spoken": "ماما.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_02",
+   "scene": 12,
+   "character": "mariam",
+   "script": "الكشكول.",
+   "caption": "الكشكول.",
+   "spoken": "الكشكول.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_03",
+   "scene": 12,
+   "character": "mariam",
+   "script": "(بتفتح آخر صفحة) فيه سطر مكتوب.",
+   "caption": "فيه سطر مكتوب.",
+   "spoken": "فيه سطر مكتوب.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_04",
+   "scene": 12,
+   "character": "mariam",
+   "script": "«٤:٣٨: مريم بتضحك».",
+   "caption": "«٤:٣٨: مريم بتضحك».",
+   "spoken": "«أربعة وتلاتة وتلاتين: مريم بتضحك».",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_05",
+   "scene": 12,
+   "character": "mariam",
+   "script": "هو.",
+   "caption": "هو.",
+   "spoken": "هو.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_06",
+   "scene": 12,
+   "character": "mariam",
+   "script": "«٤:٣٨: مريم بتضحك».",
+   "caption": "«٤:٣٨: مريم بتضحك».",
+   "spoken": "«أربعة وتلاتة وتلاتين: مريم بتضحك».",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_07",
+   "scene": 12,
+   "character": "mariam",
+   "script": "مفيش.",
+   "caption": "مفيش.",
+   "spoken": "مفيش.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_08",
+   "scene": 12,
+   "character": "mariam",
+   "script": "(بتقلب الصفحات) مفيش. الصفحة فاضية. كلها فاضية.",
+   "caption": "مفيش. الصفحة فاضية. كلها فاضية.",
+   "spoken": "مفيش. الصفحة فاضية. كلها فاضية.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_09",
+   "scene": 12,
+   "character": "mariam",
+   "script": "(بتضحك)",
+   "caption": "",
+   "spoken": "",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_01",
+   "scene": 12,
+   "character": "nana",
+   "script": "(بتعب) نعم.",
+   "caption": "نعم.",
+   "spoken": "نعم.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_02",
+   "scene": 12,
+   "character": "nana",
+   "script": "سيبه. ده مبلول.",
+   "caption": "سيبه. ده مبلول.",
+   "spoken": "سيبه. ده مبلول.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_03",
+   "scene": 12,
+   "character": "nana",
+   "script": "إيه؟",
+   "caption": "إيه؟",
+   "spoken": "إيه؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_04",
+   "scene": 12,
+   "character": "nana",
+   "script": "(بتاخد الكشكول) مين كتب ده؟",
+   "caption": "مين كتب ده؟",
+   "spoken": "مين كتب ده؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_05",
+   "scene": 12,
+   "character": "nana",
+   "script": "(بصوت واطي) اقراه تاني.",
+   "caption": "اقراه تاني.",
+   "spoken": "اقراه تاني.",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_06",
+   "scene": 12,
+   "character": "nana",
+   "script": "وبعد كده؟",
+   "caption": "وبعد كده؟",
+   "spoken": "وبعد كده؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_07",
+   "scene": 12,
+   "character": "nana",
+   "script": "إيه مفيش؟",
+   "caption": "إيه مفيش؟",
+   "spoken": "إيه مفيش؟",
+   "window_start": null,
+   "window_end": null
+  },
+  {
+   "id": "s12_08",
+   "scene": 12,
+   "character": "nana",
+   "script": "(بترفع عينها على السطح) يا واد...",
+   "caption": "يا واد...",
+   "spoken": "يا واد...",
+   "window_start": null,
+   "window_end": null
+  }
+ ]
+}

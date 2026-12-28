@@ -48,7 +48,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     for (const c of a.clips ?? []) clips.get(c.clip); // fail early on unknown clips
     for (const f of a.faces ?? []) if (!EXPRESSIONS[f.v]) throw new Error(`shot ${spec.id}: unknown expression "${f.v}"`);
     const av = new Avatar(def, a.faces?.[0]?.v ?? "neutralTalk");
-    av.root.position.set(a.pos[0], 0, a.pos[1]);
+    av.root.position.set(a.pos[0], a.y ?? 0, a.pos[1]);
     av.root.rotation.y = THREE.MathUtils.degToRad(a.yaw ?? 0);
     scene.add(av.root);
     if (a.prop === "spear") {

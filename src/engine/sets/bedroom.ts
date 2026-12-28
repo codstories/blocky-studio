@@ -7,6 +7,7 @@ import { rng } from "../core/rng";
 import { makeCanvas, noiseCanvas, toTexture } from "../tex/textures";
 import { fieldFromCanvas, reliefMaterial } from "../tex/relief";
 import { wornPlasterCanvas } from "../tex/plaster";
+import { signCanvas } from "../tex/signage";
 
 export type BedroomParams = {
   width: number; depth: number; height: number;
@@ -16,7 +17,9 @@ export type BedroomParams = {
   wood: string; woodDark: string; metal: string; red: string; blue: string;
   bedding: string; beddingAlt: string;
   /** clock display colour and the strength of the red glow it throws */
-  clock: { color: string; glow: number };
+  clock: { color: string; glow: number; text?: string };
+  /** an open notebook on the blanket (default on) */
+  notebook?: boolean;
   /** rug size and colours */
   rug: { w: number; d: number; a: string; b: string; c: string };
 };
@@ -30,7 +33,7 @@ export const BEDROOM_DEFAULTS: BedroomParams = {
   tile: "#d8c9ae", tileDark: "#b9a688", joint: "#8f7f68",
   wood: "#7a5638", woodDark: "#4e3520", metal: "#3a3a42", red: "#8a3a32", blue: "#6f7a4e",
   bedding: "#b06a3c", beddingAlt: "#e3d3b8",
-  clock: { color: "#ff3a2a", glow: 1 },
+  clock: { color: "#ff3a2a", glow: 1, text: "3:03" },
   rug: { w: 6.4, d: 4.2, a: "#8a5a3a", b: "#c9a45a", c: "#6f7a4e" },
 };
 
@@ -212,7 +215,9 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   const clockBody = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.62, 0.7), flat("#1a1a20", { roughness: 0.7 }));
   clockBody.position.set(night.position.x, 2.5, night.position.z);
   clockBody.castShadow = true; scene.add(clockBody);
-  const display = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.4), new THREE.MeshStandardMaterial({ color: "#2a0806", emissive: new THREE.Color(p.clock.color), emissiveIntensity: 2.6 * p.clock.glow, roughness: 0.5 }));
+  // the time itself, drawn on the display with the shared signage helper so it stays crisp at 1080p
+  const clockTex = toTexture(signCanvas({ text: p.clock.text ?? "3:03", w: 256, h: 128, size: 78, bg: "#1a0503", ink: "#ff5a3a", frame: null, wear: 0 }), [1, 1]);
+  const display = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.4), new THREE.MeshStandardMaterial({ map: clockTex, emissive: new THREE.Color("#ffffff"), emissiveMap: clockTex, emissiveIntensity: 2.2 * p.clock.glow, roughness: 0.5 }));
   display.position.set(night.position.x, 2.5, night.position.z + 0.36); scene.add(display);
   const clockLight = new THREE.PointLight(new THREE.Color(p.clock.color), 0.6 * p.clock.glow, 2.2, 2);
   clockLight.position.set(night.position.x, 2.55, night.position.z + 0.55); scene.add(clockLight);
@@ -272,6 +277,21 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
     seg.rotation.z = -0.35 + i * 0.18; seg.rotation.x = 0.1;
     scene.add(seg);
     cy -= len * 0.92;
+  }
+
+  // an open notebook, for the scenes where it matters
+  if (p.notebook !== false) {
+    const nb = new THREE.Group();
+    const page = flat("#efe9dc", { roughness: 0.95 });
+    for (const sx of [-1, 1]) {
+      const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.05, 0.95), page);
+      leaf.position.set(sx * 0.37, 0, 0); leaf.rotation.z = sx * 0.06; nb.add(leaf);
+    }
+    const spine = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.07, 0.95), flat(p.blue, { roughness: 0.9 }));
+    nb.add(spine);
+    nb.position.set(bed.position.x + 0.6, 1.78, bed.position.z + 0.9); nb.rotation.y = 0.35;
+    nb.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
+    scene.add(nb);
   }
 
   /** places a scene builder may stand an actor or hang a light */

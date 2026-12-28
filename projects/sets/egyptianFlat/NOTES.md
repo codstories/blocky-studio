@@ -15,6 +15,13 @@ Everything in the set file. A scene builder never edits it (spec §8).
 - **Openings**: kitchen window over the sink (`x -10.9..-6.2`, `y 4.9..8.2`) with frame, iron grille, sill and a
   net curtain; living-room balcony door (`x 5.8..9.4`, `0..7.2`) with a green metal frame, one leaf standing ajar,
   a balcony slab, railing and washing line, and the block of flats opposite.
+- **The flat's front door** (added after the script agent asked for a corridor): a real opening cut into the
+  living-room right wall at `x 14.2`, `z -2.6..0.0`, `6.5` studs high. Wooden casing standing proud of the wall, a
+  shut leaf with two recessed panels, a lock plate, a handle, a chain and a peephole, a threshold, a doormat, a shoe
+  rack with two pairs of shoes beside it and a switch plate. Behind the leaf is a shallow landing
+  (`3.4 x 3.6`, its own lower ceiling at `7.9`, one dim bulb at intensity 14) and the stair going down away from the
+  door. **There is no corridor in this set**: scenes 8a and 8c shoot from inside the living room with this door in
+  frame, and the door is the flat's entrance in every living-room shot.
 - **Kitchen**: counter with a real sink hole, basin, tap, dish rack, two-burner stove on the counter, gas cylinder
   on the floor with a sagging hose, fridge with door line, handle and magnets, formica table with an aluminium rim
   and three different chairs (plastic garden chair, wooden chair, metal stool), plank shelf with pots, bucket,
@@ -44,7 +51,7 @@ Everything in the set file. A scene builder never edits it (spec §8).
 - **Actors**: place on the returned `spots` only. Standing eye line `y = 4.6`, seated `y = 3.4`.
   Kitchen spots: `[-6.55,0,-3.05]`, `[-11.9,0,-4.2]`, `[-5.2,0,-5.2]`, `[-10.4,0,-8.2]`, `[-2.6,0,-6.6]`,
   doorway `[0,0,-5.3]`. Living room: `[10.4,0,-6.2]`, `[10.4,0,-8.4]`, `[5.6,0,-3.6]`, `[3.2,0,-9.6]`,
-  `[7.4,0,-1.6]`, balcony `[6.2,0,-11.2]`.
+  `[7.4,0,-1.6]`, balcony `[6.2,0,-11.2]`, at the front door `[12.0,0,-1.3]` and `[12.8,0,0.7]`.
 - **`lookOverrides`** for exposure and light intensity within ±15%.
 - **Two `setParams` flags**, both default `false`:
   - `night: true` — turns on the warm practical point lights (`#ffb066`, intensity 78 / 72 / 58, distance 26-28,
@@ -86,7 +93,9 @@ than the set.
    Without them a night shot would show a day sky through the openings, and scene 9 could not show water.
 4. **Rug and photograph textures** are not in the spec's surface table. They are procedural canvases built the
    same way (`noiseCanvas` + drawn motifs, 512 and 96x72), roughness 1.0 and 0.85, cached once.
-5. **Window/balcony sky** is a `MeshBasicMaterial` plane (like the existing `kitchen.ts` reference) rather than
+5. **The front door, landing and stair** are an addition to the two-room shell. The set had no entrance at all, so
+   every living-room shot read as a sealed box and scene 8 had nothing to lock.
+6. **Window/balcony sky** is a `MeshBasicMaterial` plane (like the existing `kitchen.ts` reference) rather than
    lit geometry, so it stays a flat, readable sky. Its night variant is the locked night-sky palette.
 
 ## Hero frames

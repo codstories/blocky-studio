@@ -379,11 +379,15 @@ export const buildEgyptianFlat = (scene: THREE.Scene, p: EgyptianFlatParams, see
     const o = new THREE.Mesh(new THREE.LatheGeometry(pts, 10), m);
     o.position.set(x, y, z); o.rotation.y = ry; o.castShadow = true; o.receiveShadow = true; scene.add(o); return o;
   };
-  /** a cup with its saucer: three objects, the pair every Egyptian kitchen table carries */
+  /** a tea glass on its saucer: the glass, the amber tea inside it, the rim and a spoon - at phone size the amber
+   * is what says "tea", a plain cylinder says nothing */
+  const teaMat = flatMaterial("#a85c16", "matte"), rimMat = flatMaterial("#efe7d8", "matte");
   const cup = (x: number, z: number, y: number, m: THREE.Material) => {
-    cyl(0.34, 0.3, 0.06, 8, white, x, y + 0.03, z);
-    cyl(0.2, 0.17, 0.36, 8, m, x, y + 0.24, z);
-    cyl(0.21, 0.21, 0.04, 8, darkMat, x, y + 0.42, z); // the tea inside
+    cyl(0.34, 0.3, 0.06, 8, white, x, y + 0.03, z);                                   // saucer
+    cyl(0.2, 0.16, 0.36, 10, m, x, y + 0.24, z);                                      // the glass
+    cyl(0.178, 0.15, 0.3, 10, teaMat, x, y + 0.23, z);                                // the tea
+    cyl(0.205, 0.205, 0.03, 10, rimMat, x, y + 0.42, z);                              // the rim
+    box(0.045, 0.02, 0.44, chrome, x + 0.24, y + 0.07, z, 0.35);                      // the spoon
   };
 
   // ---- kitchen furniture: counter with the sink, stove, fridge, formica table, three chairs ------------------
@@ -481,7 +485,16 @@ export const buildEgyptianFlat = (scene: THREE.Scene, p: EgyptianFlatParams, see
   const spout = cyl(0.1, 0.13, 0.7, 6, greenMetal, -6.6, TB.h + 0.95, -6.35); spout.rotation.z = -0.9;
   box(0.5, 0.1, 0.12, darkMat, -7.75, TB.h + 1.02, -6.2);
   cyl(0.72, 0.72, 0.06, 12, jittered(PALETTE.plaster, "matte", 3), -9.6, TB.h + 0.19, -4.5, 0.3);
-  for (let i = 0; i < 3; i++) { const b = cyl(0.36, 0.36, 0.14, 8, flatMaterial(shade(PALETTE.plasterWorn, 1.05), "matte"), -9.85 + i * 0.5, TB.h + 0.28, -4.6 + (i % 2) * 0.28, 0); b.rotation.z = 0.1; }
+  // three baladi loaves: a domed crust with a darker top, not flat white discs
+  for (let i = 0; i < 3; i++) {
+    const bx = -9.85 + i * 0.52, bz = -4.6 + (i % 2) * 0.3, ry = r() * 1.2;
+    const g = new THREE.SphereGeometry(0.46, 10, 6); g.scale(1, 0.36, 0.94);
+    const loaf = new THREE.Mesh(g, flatMaterial(shade("#c9924e", 0.95 + r() * 0.12), "matte"));
+    loaf.position.set(bx, TB.h + 0.3, bz); loaf.rotation.y = ry; loaf.castShadow = true; loaf.receiveShadow = true; scene.add(loaf);
+    const topG = new THREE.SphereGeometry(0.38, 10, 5, 0, Math.PI * 2, 0, Math.PI * 0.5); topG.scale(1, 0.24, 0.94);
+    const top = new THREE.Mesh(topG, flatMaterial(shade("#9c5f28", 1), "matte"));
+    top.position.set(bx, TB.h + 0.34, bz); top.rotation.y = ry; top.castShadow = true; scene.add(top);
+  }
   box(0.5, 0.1, 0.3, redMat, -7.9, TB.h + 0.2, -4.6, 0.7);
   box(0.95, 0.05, 0.7, flatMaterial(shade(PALETTE.plaster, 0.8), "matte"), -10.3, TB.h + 0.19, -4.3, -0.5);
   // three chairs, none alike: a white plastic garden chair, a wooden chair, a metal stool

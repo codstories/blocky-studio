@@ -1,7 +1,7 @@
 // Hair and hats: separate faceted low-poly meshes sitting on the head (head: radius 0.6, height 1.2, origin at the chin).
 import * as THREE from "three";
 
-export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat";
+export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "headscarf";
 
 const cap = (r: number, h: number, seg = 9) => {
   // faceted dome covering the top of the head
@@ -72,6 +72,15 @@ export const buildHair = (style: HairStyle, color: string) => {
       add(grp, cap(R + 0.04, 0.6, 20), mat, [0, 0.8, 0]);
       add(grp, new THREE.CylinderGeometry(R + 0.42, R + 0.5, 0.09, 24), mat, [0, 0.82, -0.06], [-0.12, 0, 0]);
       break;
+    case "headscarf": { // a tarha: covers the whole head, a band across the forehead, a drape down the back
+      mat.flatShading = false;
+      add(grp, cap(R + 0.07, 0.72, 18), mat, [0, 0.7, 0]);                                   // crown
+      add(grp, new THREE.CylinderGeometry(R + 0.07, R + 0.1, 0.28, 18), mat, [0, 0.72, 0]);   // the band
+      add(grp, box, mat, [0, 0.4, -0.52], [0.1, 0, 0], [1.5, 1.6, 0.52]);                     // the drape at the back
+      add(grp, box, mat, [0, 0.02, -0.66], [0.08, 0, 0], [1.16, 1.1, 0.3]);                   // the tail
+      for (const sx of [-1, 1]) add(grp, box, mat, [sx * 0.6, 0.5, 0.06], [0, 0, sx * 0.06], [0.24, 1.2, 0.94]); // the sides framing the face
+      break;
+    }
     case "beanie": // H11
       mat.flatShading = false;
       add(grp, cap(R + 0.03, 0.62, 20), mat, [0, 0.78, 0]);

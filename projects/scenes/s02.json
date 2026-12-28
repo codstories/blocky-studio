@@ -118,18 +118,18 @@
    "nana": {
     "skin": "#b98562",
     "hair": {
-     "style": "tufts",
-     "color": "#e6e2da"
+     "style": "headscarf",
+     "color": "#cdb79a"
     },
     "outfit": {
      "torso": {
       "kind": "stripes",
-      "color": "#7a4a9a",
-      "color2": "#e8d8f0",
+      "color": "#8a5a52",
+      "color2": "#e6d8c2",
       "bands": 6
      },
      "sleeves": {
-      "color": "#7a4a9a"
+      "color": "#8a5a52"
      },
      "legs": {
       "color": "#4a3a50",

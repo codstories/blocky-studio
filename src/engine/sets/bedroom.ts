@@ -146,9 +146,9 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
     const lockPlate = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.3), iron); lockPlate.position.set(-0.13, 3.1, dW - 0.3); leafPivot.add(lockPlate);
     const corrMat = flat(p.plasterDark, { roughness: 0.95 });
     const cf = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.1, 3.2), flat(p.skirting, { roughness: 0.95 })); cf.position.set(W / 2 + 1.6, 0.05, dMid); cf.receiveShadow = true; scene.add(cf);
-    const cb = new THREE.Mesh(new THREE.BoxGeometry(0.4, H, 3.2), corrMat); cb.position.set(W / 2 + 3.2, H / 2, dMid); scene.add(cb);
-    for (const sz of [-1, 1]) { const cw = new THREE.Mesh(new THREE.BoxGeometry(3.0, H, 0.4), corrMat); cw.position.set(W / 2 + 1.6, H / 2, dMid + sz * 1.7); scene.add(cw); }
-    const cc = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.3, 3.4), corrMat); cc.position.set(W / 2 + 1.6, H - 0.2, dMid); scene.add(cc);
+    const cb = new THREE.Mesh(new THREE.BoxGeometry(0.4, H, 5.4), corrMat); cb.position.set(W / 2 + 3.2, H / 2, dMid); scene.add(cb);
+    for (const sz of [-1, 1]) { const cw = new THREE.Mesh(new THREE.BoxGeometry(3.4, H, 0.4), corrMat); cw.position.set(W / 2 + 1.8, H / 2, dMid + sz * 1.9); scene.add(cw); }
+    const cc = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.3, 4.4), corrMat); cc.position.set(W / 2 + 1.8, H - 0.2, dMid); scene.add(cc);
     const bulbMat = new THREE.MeshStandardMaterial({ color: "#ffd9a0", emissive: new THREE.Color("#ffd9a0"), emissiveIntensity: 1.5, roughness: 0.6 });
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), bulbMat); bulb.position.set(W / 2 + 1.5, 6.4, dMid); scene.add(bulb);
     const corrLight = new THREE.PointLight(new THREE.Color("#ffb066"), 16, 12, 2); corrLight.position.set(W / 2 + 1.4, 6.2, dMid); scene.add(corrLight);

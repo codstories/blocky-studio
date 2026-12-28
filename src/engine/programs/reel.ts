@@ -49,6 +49,8 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     for (const f of a.faces ?? []) if (!EXPRESSIONS[f.v]) throw new Error(`shot ${spec.id}: unknown expression "${f.v}"`);
     const av = new Avatar(def, a.faces?.[0]?.v ?? "neutralTalk");
     av.root.position.set(a.pos[0], a.y ?? 0, a.pos[1]);
+    const actorScale = a.scale ?? 1;
+    if (actorScale !== 1) av.root.scale.setScalar(actorScale);
     av.root.rotation.y = THREE.MathUtils.degToRad(a.yaw ?? 0);
     scene.add(av.root);
     if (a.prop === "spear") {
@@ -66,7 +68,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.traverse((o) => { o.castShadow = true; });
       hand.add(g);
     }
-    const blob = contactShadow(3.4, a.contactShadow ?? 0.7);
+    const blob = contactShadow(3.4 * (a.scale ?? 1), a.contactShadow ?? 0.7); // the contact shadow scales with the actor
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
     // where the actor is at local frame f, and how far they have travelled by then

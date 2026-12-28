@@ -17,6 +17,8 @@ export const actorSpec = z.object({
   pos: z.tuple([z.number(), z.number()]), // x, z on the ground
   /** vertical offset in studs: negative sinks the actor so bedding or a step can hide the legs (default 0) */
   y: z.number().optional(),
+  /** uniform scale of the whole rig: 1 = the five-stud adult, 0.72 = a six-year-old (default 1) */
+  scale: z.number().min(0.2).max(3).optional(),
   yaw: z.number().optional(), // degrees; 0 faces +Z
   /** clips layered in start order: a later clip overrides the channels it animates */
   clips: z.array(z.object({ clip: z.string(), at: z.number() }).strict()).optional(),

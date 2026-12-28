@@ -135,7 +135,7 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
     const jamb = (z: number) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.72, DR.top, 0.24), doorDark); m.position.set(W / 2 - 0.05, DR.top / 2, z); m.castShadow = true; scene.add(m); };
     jamb(DR.z0 - 0.12); jamb(DR.z1 + 0.12);
     const head = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.26, dW + 0.5), doorDark); head.position.set(W / 2 - 0.05, DR.top + 0.13, dMid); scene.add(head);
-    const leafPivot = new THREE.Group(); leafPivot.position.set(W / 2 - 0.1, 0, DR.z1 - 0.08); leafPivot.rotation.y = 0.95; scene.add(leafPivot);
+    const leafPivot = new THREE.Group(); leafPivot.position.set(W / 2 - 0.1, 0, DR.z1 - 0.08); leafPivot.rotation.y = 0.14; // ajar, not swung into the room: an open leaf ate half of scenes 4 and 8b scene.add(leafPivot);
     const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.16, DR.top - 0.14, dW - 0.16), doorWood);
     leaf.position.set(0, (DR.top - 0.14) / 2, -(dW - 0.16) / 2); leaf.castShadow = true; leaf.receiveShadow = true; leafPivot.add(leaf);
     for (const py of [4.7, 2.1]) {

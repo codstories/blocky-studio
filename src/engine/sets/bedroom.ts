@@ -225,14 +225,28 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
   // wardrobe on the right wall
   const ward = new THREE.Group();
   const wb = new THREE.Mesh(new THREE.BoxGeometry(3.2, 7.4, 2.2), woodMat); wb.position.y = 3.7;
-  ward.add(wb);
+  const cornice = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.32, 2.45), flat(p.woodDark, { roughness: 0.9 }));
+  cornice.position.y = 7.56;
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(3.34, 0.36, 2.32), flat(p.woodDark, { roughness: 0.95 }));
+  plinth.position.y = 0.18;
+  ward.add(wb, cornice, plinth);
   for (const dx of [-0.8, 0.8]) {
-    const door = new THREE.Mesh(new THREE.BoxGeometry(1.5, 7.0, 0.1), flat(p.woodDark, { roughness: 0.92 }));
-    door.position.set(dx, 3.6, -1.16); ward.add(door);
-    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), flat(p.metal, { roughness: 0.5, metalness: 0.6 }));
-    knob.position.set(dx + (dx < 0 ? 0.55 : -0.55), 3.7, -1.24); ward.add(knob);
+    // oak doors, not near-black: at night the wardrobe has to read as furniture instead of a hole in the wall
+    const door = new THREE.Mesh(new THREE.BoxGeometry(1.5, 6.7, 0.1), flat(p.wood, { roughness: 0.9 }));
+    door.position.set(dx, 3.95, -1.14); ward.add(door);
+    // two raised panels per door, with a dark rebate around each, so the surface catches the room light
+    for (const py of [5.4, 2.6]) {
+      const rebate = new THREE.Mesh(new THREE.BoxGeometry(1.06, 2.1, 0.05), flat(p.woodDark, { roughness: 0.95 }));
+      rebate.position.set(dx, py, -1.09); ward.add(rebate);
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.96, 0.06), flat(p.wood, { roughness: 0.88 }));
+      panel.position.set(dx, py, -1.07); ward.add(panel);
+    }
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), flat(p.metal, { roughness: 0.5, metalness: 0.6 }));
+    knob.position.set(dx + (dx < 0 ? 0.6 : -0.6), 3.95, -1.22); ward.add(knob);
   }
-  ward.position.set(W / 2 - 1.4, 0, 1.2); ward.rotation.y = -Math.PI / 2;
+  const wardGap = new THREE.Mesh(new THREE.BoxGeometry(0.07, 6.7, 0.05), flat("#241a12", { roughness: 1 }));
+  wardGap.position.set(0, 3.95, -1.13); ward.add(wardGap);
+  ward.position.set(W / 2 - 1.4, 0, 1.2); ward.rotation.y = Math.PI / 2;
   ward.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
   scene.add(ward);
 
@@ -264,9 +278,18 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
     const cloth = new THREE.Mesh(new THREE.BoxGeometry(1.0 + r() * 0.6, 0.22, 0.8 + r() * 0.5), flat(i % 2 ? p.beddingAlt : "#c9a45a", { roughness: 1 }));
     put(cloth, -3.2 + i * 0.4, 0.12 + i * 0.22, -2.2 + i * 0.3, r() * 2);
   }
-  // a picture on the back wall, slightly crooked
-  const pic = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.3, 0.08), flat("#c9a45a", { roughness: 0.9 }));
-  pic.position.set(-3.4, 5.4, -D / 2 + 0.3); pic.rotation.z = 0.04; pic.castShadow = true; scene.add(pic);
+  // a small framed print on the back wall, slightly crooked: a dark frame, a pale mount and a two-tone print, so it
+  // reads as a picture and not as a bare tan rectangle hanging in the dark
+  const pic = new THREE.Group();
+  const picFrame = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.4, 0.1), flat(p.woodDark, { roughness: 0.9 }));
+  const picMount = new THREE.Mesh(new THREE.BoxGeometry(1.58, 1.08, 0.05), flat("#e4dcc8", { roughness: 0.95 }));
+  const picSky = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.42, 0.02), flat("#9fb0c2", { roughness: 0.95 }));
+  const picLand = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.3, 0.02), flat(p.blue, { roughness: 0.95 }));
+  picSky.position.set(0, 0.14, 0.04); picLand.position.set(0, -0.15, 0.04);
+  pic.add(picFrame, picMount, picSky, picLand);
+  pic.position.set(-3.4, 5.4, -D / 2 + 0.3); pic.rotation.z = 0.04;
+  pic.traverse((o) => { o.castShadow = true; });
+  scene.add(pic);
   // a cable from the desk down to the floor, in three sagging segments
   const cableMat = flat("#22242c", { roughness: 0.8 });
   let cx = 3.9, cy = 2.95, cz = -D / 2 + 1.7;

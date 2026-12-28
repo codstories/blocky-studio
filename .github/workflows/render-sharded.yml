@@ -21,6 +21,9 @@ on:
       props:
         description: Props file for the Final composition
         default: projects/example/final.json
+      shards:
+        description: Target number of render shards (0 = one job per scene, no splitting to reach a count)
+        default: "20"
 
 permissions:
   contents: read
@@ -31,6 +34,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      segs: ${{ steps.plan.outputs.segs }}
+      frames: ${{ steps.plan.outputs.frames }}
     steps:
       - uses: actions/checkout@v4
 
@@ -68,6 +73,11 @@ jobs:
                   merged[-1]["name"] += "+" + sc["name"]
               else:
                   merged.append(dict(sc))
+          # with a shard target, the target decides the split and the per-job cap is out of the way;
+          # without one, the per-job cap splits long scenes
+          target = int(os.environ["SHARDS"])
+          if target > 0:
+              hi = 10 ** 9
           # a scene longer than one job may take is cut into equal parts
           rows = []
           for sc in merged:
@@ -81,10 +91,39 @@ jobs:
                       continue
                   rows.append({"index": f"{len(rows):02d}", "start": s0, "end": e0,
                                "scene": sc["name"] + (f" part {k+1}/{parts}" if parts > 1 else "")})
+          # reach the shard target by halving the longest job, so every shard is roughly the same length
+          while target > 0 and len(rows) < target:
+              rows.sort(key=lambda r: (r["end"] - r["start"], r["start"]))
+              big = rows[-1]
+              n = big["end"] - big["start"] + 1
+              if n < 2:
+                  break
+              cut = big["start"] + n // 2
+              rows[-1] = {"index": big["index"], "start": big["start"], "end": cut - 1, "scene": big["scene"]}
+              rows.append({"index": "x", "start": cut, "end": big["end"], "scene": big["scene"]})
+          rows.sort(key=lambda r: r["start"])
+          for i, r in enumerate(rows):
+              r["index"] = f"{i:02d}"
+          # label the pieces of a split scene "part k/n", so a log or an artifact name says which piece it is
+          counts = {}
+          for r in rows:
+              counts[r["scene"]] = counts.get(r["scene"], 0) + 1
+          seen = {}
+          for r in rows:
+              base = r["scene"]
+              if counts[base] > 1:
+                  seen[base] = seen.get(base, 0) + 1
+                  r["scene"] = f"{base} part {seen[base]}/{counts[base]}"
+          covered = sum(r["end"] - r["start"] + 1 for r in rows)
+          if covered != b - a + 1:
+              print(f"plan covers {covered} frames but the range is {b - a + 1}", file=sys.stderr)
+              sys.exit(1)
           print("matrix=" + json.dumps({"include": rows}))
+          print(f'segs={len(rows)}')
+          print(f'frames={covered}')
           for r in rows:
               print(f'  {r["index"]}  {r["scene"]:<24} frames {r["start"]}-{r["end"]}  ({r["end"]-r["start"]+1})', file=sys.stderr)
-          print(f'{len(rows)} jobs over {b - a + 1} frames of {total_frames}', file=sys.stderr)
+          print(f'{len(rows)} jobs over {covered} frames of {total_frames}', file=sys.stderr)
           PY
         env:
           PROPS: ${{ inputs.props }}
@@ -92,6 +131,7 @@ jobs:
           END: ${{ inputs.end_frame }}
           MIN: ${{ inputs.min_frames }}
           MAX: ${{ inputs.max_frames }}
+          SHARDS: ${{ inputs.shards }}
 
   audio:
     needs: plan
@@ -172,6 +212,35 @@ jobs:
           pattern: segment-*
           merge-multiple: true
           path: parts
+      - name: Verify every segment arrived
+        env:
+          EXPECTED_SEGS: ${{ needs.plan.outputs.segs }}
+          EXPECTED_FRAMES: ${{ needs.plan.outputs.frames }}
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, subprocess, sys
+          segs = sorted(glob.glob("parts/seg_*.mp4"))
+          want_segs = int(os.environ["EXPECTED_SEGS"])
+          want_frames = int(os.environ["EXPECTED_FRAMES"])
+          print(f"segments: {len(segs)} of {want_segs} expected")
+          if len(segs) != want_segs:
+              missing = [f"seg_{i:02d}.mp4" for i in range(want_segs) if not os.path.exists(f"parts/seg_{i:02d}.mp4")]
+              print(f"FAIL: missing segments {missing}", file=sys.stderr)
+              sys.exit(1)
+          total = 0
+          for f in segs:
+              out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames",
+                                    "-show_entries", "stream=nb_read_frames", "-of", "json", f],
+                                   capture_output=True, text=True, check=True).stdout
+              n = int(json.loads(out)["streams"][0]["nb_read_frames"])
+              print(f"  {os.path.basename(f)}: {n} frames")
+              total += n
+          print(f"frames: {total} of {want_frames} expected")
+          if total != want_frames:
+              print(f"FAIL: the segments hold {total} frames, the plan says {want_frames}", file=sys.stderr)
+              sys.exit(1)
+          print("OK: every segment present, frame count matches the plan")
+          PY
       - name: Concatenate and mux
         run: |
           ls -l parts

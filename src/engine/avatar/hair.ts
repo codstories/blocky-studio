@@ -78,7 +78,7 @@ export const buildHair = (style: HairStyle, color: string) => {
       add(grp, new THREE.CylinderGeometry(R + 0.06, R + 0.08, 0.2, 18), mat, [0, 0.74, 0]);   // the band
       add(grp, box, mat, [0, 0.32, -0.5], [0.08, 0, 0], [1.0, 0.9, 0.34]);                    // the drape at the back
       add(grp, box, mat, [0, 0.06, -0.58], [0.06, 0, 0], [0.72, 0.6, 0.22]);                  // the tail
-      for (const sx of [-1, 1]) add(grp, box, mat, [sx * 0.62, 0.52, 0.04], [0, 0, sx * 0.05], [0.18, 0.78, 0.86]); // the sides framing the face
+      for (const sx of [-1, 1]) add(grp, box, mat, [sx * 0.62, 0.52, -0.06], [0, 0, sx * 0.05], [0.18, 0.78, 0.34]); // the sides, behind the face
       break;
     }
     case "beanie": // H11

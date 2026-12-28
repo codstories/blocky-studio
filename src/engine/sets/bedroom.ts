@@ -135,20 +135,20 @@ export const buildBedroom = (scene: THREE.Scene, p: BedroomParams) => {
     const jamb = (z: number) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.72, DR.top, 0.24), doorDark); m.position.set(W / 2 - 0.05, DR.top / 2, z); m.castShadow = true; scene.add(m); };
     jamb(DR.z0 - 0.12); jamb(DR.z1 + 0.12);
     const head = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.26, dW + 0.5), doorDark); head.position.set(W / 2 - 0.05, DR.top + 0.13, dMid); scene.add(head);
-    const leafPivot = new THREE.Group(); leafPivot.position.set(W / 2 - 0.1, 0, DR.z0 + 0.08); leafPivot.rotation.y = -0.62; scene.add(leafPivot);
+    const leafPivot = new THREE.Group(); leafPivot.position.set(W / 2 - 0.1, 0, DR.z1 - 0.08); leafPivot.rotation.y = 0.95; scene.add(leafPivot);
     const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.16, DR.top - 0.14, dW - 0.16), doorWood);
-    leaf.position.set(0, (DR.top - 0.14) / 2, (dW - 0.16) / 2); leaf.castShadow = true; leaf.receiveShadow = true; leafPivot.add(leaf);
+    leaf.position.set(0, (DR.top - 0.14) / 2, -(dW - 0.16) / 2); leaf.castShadow = true; leaf.receiveShadow = true; leafPivot.add(leaf);
     for (const py of [4.7, 2.1]) {
-      const reb = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.95, dW - 0.66), doorDark); reb.position.set(-0.1, py, (dW - 0.16) / 2); leafPivot.add(reb);
-      const pan = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.75, dW - 0.86), doorWood); pan.position.set(-0.12, py, (dW - 0.16) / 2); leafPivot.add(pan);
+      const reb = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.95, dW - 0.66), doorDark); reb.position.set(-0.1, py, -(dW - 0.16) / 2); leafPivot.add(reb);
+      const pan = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.75, dW - 0.86), doorWood); pan.position.set(-0.12, py, -(dW - 0.16) / 2); leafPivot.add(pan);
     }
-    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), iron); knob.position.set(-0.16, 3.1, dW - 0.3); leafPivot.add(knob);
-    const lockPlate = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.3), iron); lockPlate.position.set(-0.13, 3.1, dW - 0.3); leafPivot.add(lockPlate);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), iron); knob.position.set(-0.16, 3.1, -(dW - 0.46)); leafPivot.add(knob);
+    const lockPlate = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.5, 0.3), iron); lockPlate.position.set(-0.13, 3.1, -(dW - 0.46)); leafPivot.add(lockPlate);
     const corrMat = flat(p.plasterDark, { roughness: 0.95 });
     const cf = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.1, 3.2), flat(p.skirting, { roughness: 0.95 })); cf.position.set(W / 2 + 1.6, 0.05, dMid); cf.receiveShadow = true; scene.add(cf);
-    const cb = new THREE.Mesh(new THREE.BoxGeometry(0.4, H, 5.4), corrMat); cb.position.set(W / 2 + 3.2, H / 2, dMid); scene.add(cb);
-    for (const sz of [-1, 1]) { const cw = new THREE.Mesh(new THREE.BoxGeometry(3.4, H, 0.4), corrMat); cw.position.set(W / 2 + 1.8, H / 2, dMid + sz * 1.9); scene.add(cw); }
-    const cc = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.3, 4.4), corrMat); cc.position.set(W / 2 + 1.8, H - 0.2, dMid); scene.add(cc);
+    // the corridor is one inside-out box, so it is closed on every side by construction and no shot can find a gap
+    const corrBox = new THREE.Mesh(new THREE.BoxGeometry(3.4, H, 4.4), new THREE.MeshStandardMaterial({ color: p.plasterDark, roughness: 0.95, side: THREE.BackSide }));
+    corrBox.position.set(W / 2 + 1.5, H / 2, dMid); corrBox.receiveShadow = true; scene.add(corrBox);
     const bulbMat = new THREE.MeshStandardMaterial({ color: "#ffd9a0", emissive: new THREE.Color("#ffd9a0"), emissiveIntensity: 1.5, roughness: 0.6 });
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), bulbMat); bulb.position.set(W / 2 + 1.5, 6.4, dMid); scene.add(bulb);
     const corrLight = new THREE.PointLight(new THREE.Color("#ffb066"), 16, 12, 2); corrLight.position.set(W / 2 + 1.4, 6.2, dMid); scene.add(corrLight);

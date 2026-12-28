@@ -1,0 +1,894 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "shots": [
+   {
+    "id": "s06_arrive",
+    "frames": 240,
+    "set": "stairStreet",
+    "setParams": {},
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "am",
+      "pos": [
+       0.35,
+       -0.3
+      ],
+      "yaw": 104,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 60,
+        "v": "deadpan"
+       },
+       {
+        "f": 150,
+        "v": "neutralTalk"
+       }
+      ],
+      "y": 0.14
+     },
+     {
+      "character": "pip",
+      "pos": [
+       2.4,
+       5.4
+      ],
+      "yaw": 196,
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       },
+       {
+        "f": 40,
+        "v": "blank"
+       },
+       {
+        "f": 120,
+        "v": "nervous"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "rest",
+        "at": 0
+       },
+       {
+        "clip": "walk",
+        "at": 16
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         2.4,
+         5.4
+        ]
+       },
+       {
+        "f": 160,
+        "pos": [
+         2.6,
+         -2.0
+        ]
+       },
+       {
+        "f": 239,
+        "pos": [
+         2.6,
+         -2.0
+        ]
+       }
+      ],
+      "y": 0.14
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        13.2,
+        5.4,
+        8.2
+       ],
+       "target": [
+        1.2,
+        3.0,
+        -2.6
+       ]
+      },
+      {
+       "f": 239,
+       "pos": [
+        12.4,
+        5.4,
+        7.4
+       ],
+       "target": [
+        1.2,
+        3.0,
+        -2.6
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      1.2,
+      2,
+      -2.0
+     ],
+     "extent": 40
+    },
+    "motionBlur": "auto"
+   },
+   {
+    "id": "s06_together",
+    "frames": 210,
+    "set": "stairStreet",
+    "setParams": {},
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "am",
+      "pos": [
+       0.35,
+       -0.3
+      ],
+      "yaw": 104,
+      "faces": [
+       {
+        "f": 0,
+        "v": "deadpan"
+       },
+       {
+        "f": 40,
+        "v": "neutralTalk"
+       }
+      ],
+      "talk": [
+       [
+        40,
+        120
+       ]
+      ],
+      "y": 0.14
+     },
+     {
+      "character": "pip",
+      "pos": [
+       2.6,
+       -2.0
+      ],
+      "yaw": -53,
+      "faces": [
+       {
+        "f": 0,
+        "v": "nervous"
+       },
+       {
+        "f": 60,
+        "v": "blank"
+       },
+       {
+        "f": 120,
+        "v": "worried"
+       }
+      ],
+      "talk": [
+       [
+        0,
+        60
+       ],
+       [
+        130,
+        200
+       ]
+      ],
+      "y": 0.14
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        7.6,
+        4.2,
+        2.4
+       ],
+       "target": [
+        1.4,
+        3.6,
+        -1.2
+       ]
+      },
+      {
+       "f": 209,
+       "pos": [
+        7.1,
+        4.2,
+        2.2
+       ],
+       "target": [
+        1.4,
+        3.6,
+        -1.2
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      1.4,
+      2,
+      -1.0
+     ],
+     "extent": 30
+    },
+    "motionBlur": "auto"
+   },
+   {
+    "id": "s06_question",
+    "frames": 240,
+    "set": "stairStreet",
+    "setParams": {},
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "am",
+      "pos": [
+       0.35,
+       -0.3
+      ],
+      "yaw": 104,
+      "faces": [
+       {
+        "f": 0,
+        "v": "deadpan"
+       },
+       {
+        "f": 120,
+        "v": "blank"
+       },
+       {
+        "f": 170,
+        "v": "neutralTalk"
+       }
+      ],
+      "talk": [
+       [
+        170,
+        215
+       ]
+      ],
+      "y": 0.14
+     },
+     {
+      "character": "pip",
+      "pos": [
+       2.6,
+       -2.0
+      ],
+      "yaw": -53,
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       },
+       {
+        "f": 30,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 150,
+        "v": "nervous"
+       }
+      ],
+      "talk": [
+       [
+        30,
+        150
+       ]
+      ],
+      "y": 0.14
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        4.2,
+        4.3,
+        -0.9
+       ],
+       "target": [
+        0.35,
+        4.1,
+        -0.3
+       ]
+      },
+      {
+       "f": 239,
+       "pos": [
+        3.9,
+        4.3,
+        -0.95
+       ],
+       "target": [
+        0.35,
+        4.1,
+        -0.3
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      0.6,
+      2,
+      -0.4
+     ],
+     "extent": 26
+    },
+    "motionBlur": "auto"
+   },
+   {
+    "id": "s06_answer",
+    "frames": 240,
+    "set": "stairStreet",
+    "setParams": {},
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "am",
+      "pos": [
+       0.35,
+       -0.3
+      ],
+      "yaw": 104,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 90,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 180,
+        "v": "deadpan"
+       }
+      ],
+      "talk": [
+       [
+        90,
+        140
+       ]
+      ],
+      "y": 0.14
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.9,
+        4.45,
+        -2.9
+       ],
+       "target": [
+        0.35,
+        4.3,
+        -0.3
+       ]
+      },
+      {
+       "f": 239,
+       "pos": [
+        2.65,
+        4.45,
+        -2.6
+       ],
+       "target": [
+        0.35,
+        4.3,
+        -0.3
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      0.35,
+      2,
+      -0.3
+     ],
+     "extent": 26
+    },
+    "motionBlur": "auto"
+   },
+   {
+    "id": "s06_knows",
+    "frames": 240,
+    "set": "stairStreet",
+    "setParams": {},
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       2.6,
+       -2.0
+      ],
+      "yaw": -53,
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       },
+       {
+        "f": 60,
+        "v": "nervous"
+       },
+       {
+        "f": 150,
+        "v": "blank"
+       }
+      ],
+      "talk": [
+       [
+        20,
+        120
+       ],
+       [
+        170,
+        235
+       ]
+      ],
+      "y": 0.14
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        0.95,
+        4.35,
+        -4.3
+       ],
+       "target": [
+        2.6,
+        4.05,
+        -2.0
+       ]
+      },
+      {
+       "f": 239,
+       "pos": [
+        1.1,
+        4.35,
+        -4.0
+       ],
+       "target": [
+        2.6,
+        4.05,
+        -2.0
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      2.6,
+      2,
+      -2.0
+     ],
+     "extent": 26
+    },
+    "motionBlur": "auto"
+   },
+   {
+    "id": "s06_sea",
+    "frames": 210,
+    "set": "stairStreet",
+    "setParams": {},
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "am",
+      "pos": [
+       0.35,
+       -0.3
+      ],
+      "yaw": 104,
+      "faces": [
+       {
+        "f": 0,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 80,
+        "v": "deadpan"
+       },
+       {
+        "f": 150,
+        "v": "neutralTalk"
+       }
+      ],
+      "talk": [
+       [
+        0,
+        60
+       ],
+       [
+        110,
+        200
+       ]
+      ],
+      "y": 0.14
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.2,
+        4.5,
+        1.6
+       ],
+       "target": [
+        2.4,
+        3.1,
+        -16.0
+       ]
+      },
+      {
+       "f": 209,
+       "pos": [
+        2.05,
+        4.5,
+        1.4
+       ],
+       "target": [
+        2.4,
+        3.1,
+        -16.0
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      2.0,
+      2,
+      -6.0
+     ],
+     "extent": 40
+    },
+    "motionBlur": "auto"
+   },
+   {
+    "id": "s06_nothing_normal",
+    "frames": 210,
+    "set": "stairStreet",
+    "setParams": {},
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "am",
+      "pos": [
+       0.35,
+       -0.3
+      ],
+      "yaw": 104,
+      "faces": [
+       {
+        "f": 0,
+        "v": "neutralTalk"
+       },
+       {
+        "f": 70,
+        "v": "deadpan"
+       },
+       {
+        "f": 140,
+        "v": "smug"
+       }
+      ],
+      "talk": [
+       [
+        10,
+        80
+       ],
+       [
+        140,
+        205
+       ]
+      ],
+      "y": 0.14
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        2.5,
+        4.4,
+        -2.6
+       ],
+       "target": [
+        0.35,
+        4.25,
+        -0.3
+       ]
+      },
+      {
+       "f": 209,
+       "pos": [
+        2.3,
+        4.4,
+        -2.4
+       ],
+       "target": [
+        0.35,
+        4.25,
+        -0.3
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      0.35,
+      2,
+      -0.3
+     ],
+     "extent": 26
+    },
+    "motionBlur": "auto"
+   },
+   {
+    "id": "s06_goes_up",
+    "frames": 210,
+    "set": "stairStreet",
+    "setParams": {},
+    "look": "DAY_HIGHKEY",
+    "actors": [
+     {
+      "character": "am",
+      "pos": [
+       0.35,
+       -0.3
+      ],
+      "yaw": 104,
+      "faces": [
+       {
+        "f": 0,
+        "v": "deadpan"
+       },
+       {
+        "f": 120,
+        "v": "laugh"
+       }
+      ],
+      "talk": [
+       [
+        20,
+        80
+       ]
+      ],
+      "y": 0.14
+     },
+     {
+      "character": "pip",
+      "pos": [
+       2.6,
+       -2.0
+      ],
+      "yaw": -53,
+      "faces": [
+       {
+        "f": 0,
+        "v": "blank"
+       },
+       {
+        "f": 90,
+        "v": "worried"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": 60
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         2.6,
+         -2.0
+        ]
+       },
+       {
+        "f": 190,
+        "pos": [
+         0.3,
+         -0.45
+        ]
+       },
+       {
+        "f": 209,
+        "pos": [
+         0.3,
+         -0.45
+        ]
+       }
+      ],
+      "y": 0.14
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        10.2,
+        4.9,
+        4.8
+       ],
+       "target": [
+        0.6,
+        3.2,
+        -1.2
+       ]
+      },
+      {
+       "f": 209,
+       "pos": [
+        9.6,
+        4.9,
+        4.3
+       ],
+       "target": [
+        0.6,
+        3.2,
+        -1.2
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      1.0,
+      2,
+      -1.2
+     ],
+     "extent": 30
+    },
+    "motionBlur": "auto"
+   }
+  ],
+  "cast": {
+   "pip": {
+    "skin": "#d9a27a",
+    "hair": {
+     "style": "bun",
+     "color": "#2a6f6a"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#e6e1d4"
+     },
+     "sleeves": {
+      "color": "#e6e1d4",
+      "cuff": "#8a7a66"
+     },
+     "legs": {
+      "color": "#5a6472",
+      "shoes": "#2a2a30"
+     }
+    }
+   },
+   "nana": {
+    "skin": "#b98562",
+    "hair": {
+     "style": "headscarf",
+     "color": "#455c6b"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "stripes",
+      "color": "#8a5a52",
+      "color2": "#e6d8c2",
+      "bands": 6
+     },
+     "sleeves": {
+      "color": "#8a5a52"
+     },
+     "legs": {
+      "color": "#4a3a50",
+      "shoes": "#f2f0ee"
+     }
+    }
+   },
+   "am": {
+    "skin": "#a8785a",
+    "hair": {
+     "style": "tufts",
+     "color": "#d8d2c6"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#d8cfbe"
+     },
+     "sleeves": {
+      "color": "#d8cfbe",
+      "length": 0.72
+     },
+     "legs": {
+      "color": "#6a6058",
+      "shoes": "#3a3630"
+     }
+    }
+   },
+   "mariam": {
+    "skin": "#e2b48e",
+    "hair": {
+     "style": "ponytail",
+     "color": "#3a2418"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#c8564a"
+     },
+     "sleeves": {
+      "color": "#c8564a",
+      "length": 0.5,
+      "cuff": "#e6d8c2"
+     },
+     "legs": {
+      "color": "#7a3230",
+      "shoes": "#f2f0ee"
+     }
+    }
+   }
+  }
+ },
+ "captions": []
+}

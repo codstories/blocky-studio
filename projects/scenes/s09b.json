@@ -1,0 +1,654 @@
+{
+ "shots": {
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "shots": [
+   {
+    "id": "s09b_runs",
+    "frames": 210,
+    "set": "stairStreet",
+    "setParams": {
+     "lamps": true
+    },
+    "look": "RAIN_OVERCAST",
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       2.6,
+       4.8
+      ],
+      "yaw": 178,
+      "faces": [
+       {
+        "f": 0,
+        "v": "scream"
+       },
+       {
+        "f": 40,
+        "v": "nervous"
+       },
+       {
+        "f": 140,
+        "v": "worried"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "rest",
+        "at": 0
+       },
+       {
+        "clip": "runLeaning",
+        "at": 14
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         2.4,
+         3.4
+        ]
+       },
+       {
+        "f": 150,
+        "pos": [
+         1.5,
+         -1.15
+        ]
+       },
+       {
+        "f": 209,
+        "pos": [
+         1.5,
+         -1.15
+        ]
+       }
+      ],
+      "y": 0.14
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        12.6,
+        5.6,
+        4.6
+       ],
+       "target": [
+        1.5,
+        3.0,
+        0.3
+       ]
+      },
+      {
+       "f": 209,
+       "pos": [
+        11.9,
+        5.6,
+        4.0
+       ],
+       "target": [
+        1.5,
+        3.0,
+        0.3
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      1.2,
+      2,
+      -1.0
+     ],
+     "extent": 40
+    },
+    "motionBlur": "auto",
+    "vfx": [
+     {
+      "type": "water",
+      "pos": [
+       2.0,
+       0.045,
+       -6.0
+      ],
+      "size": [
+       74,
+       74
+      ],
+      "deep": "#5e4f38",
+      "light": "#7a6c50",
+      "line": "#9a8c70",
+      "foam": "#b4a68c",
+      "foamAmount": 0.02,
+      "lineAmount": 0.3,
+      "flow": 0.5,
+      "scale": 0.62
+     },
+     {
+      "type": "water",
+      "pos": [
+       7.5,
+       0.3,
+       -6.0
+      ],
+      "size": [
+       15.2,
+       74
+      ],
+      "deep": "#6a5a3e",
+      "light": "#8a7a58",
+      "line": "#b4a888",
+      "foam": "#c8bda4",
+      "foamAmount": 0.05,
+      "lineAmount": 0.5,
+      "flow": 0.85,
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "s09b_knock",
+    "frames": 240,
+    "set": "stairStreet",
+    "setParams": {
+     "lamps": true
+    },
+    "look": "RAIN_OVERCAST",
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       1.5,
+       -1.15
+      ],
+      "yaw": -78,
+      "faces": [
+       {
+        "f": 0,
+        "v": "nervous"
+       },
+       {
+        "f": 50,
+        "v": "scream"
+       },
+       {
+        "f": 140,
+        "v": "worried"
+       },
+       {
+        "f": 200,
+        "v": "nervous"
+       }
+      ],
+      "talk": [
+       [
+        20,
+        90
+       ],
+       [
+        120,
+        180
+       ]
+      ],
+      "clips": [
+       {
+        "clip": "handUpQuick",
+        "at": 10
+       }
+      ],
+      "y": 0.14
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        3.3,
+        4.3,
+        1.7
+       ],
+       "target": [
+        0.8,
+        3.6,
+        -1.0
+       ]
+      },
+      {
+       "f": 239,
+       "pos": [
+        3.0,
+        4.3,
+        1.5
+       ],
+       "target": [
+        0.8,
+        3.6,
+        -1.0
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      0.9,
+      2,
+      -0.9
+     ],
+     "extent": 26
+    },
+    "motionBlur": "auto",
+    "vfx": [
+     {
+      "type": "water",
+      "pos": [
+       2.0,
+       0.045,
+       -6.0
+      ],
+      "size": [
+       74,
+       74
+      ],
+      "deep": "#5e4f38",
+      "light": "#7a6c50",
+      "line": "#9a8c70",
+      "foam": "#b4a68c",
+      "foamAmount": 0.02,
+      "lineAmount": 0.3,
+      "flow": 0.5,
+      "scale": 0.62
+     },
+     {
+      "type": "water",
+      "pos": [
+       7.5,
+       0.3,
+       -6.0
+      ],
+      "size": [
+       15.2,
+       74
+      ],
+      "deep": "#6a5a3e",
+      "light": "#8a7a58",
+      "line": "#b4a888",
+      "foam": "#c8bda4",
+      "foamAmount": 0.05,
+      "lineAmount": 0.5,
+      "flow": 0.85,
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "s09b_shut",
+    "frames": 180,
+    "set": "stairStreet",
+    "setParams": {
+     "lamps": true
+    },
+    "look": "RAIN_OVERCAST",
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       1.5,
+       -1.15
+      ],
+      "yaw": -78,
+      "faces": [
+       {
+        "f": 0,
+        "v": "worried"
+       },
+       {
+        "f": 70,
+        "v": "blank"
+       },
+       {
+        "f": 130,
+        "v": "hollowShock"
+       }
+      ],
+      "talk": [
+       [
+        0,
+        40
+       ],
+       [
+        100,
+        150
+       ]
+      ],
+      "y": 0.14
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        1.1,
+        4.3,
+        -4.0
+       ],
+       "target": [
+        1.5,
+        4.0,
+        -1.15
+       ]
+      },
+      {
+       "f": 179,
+       "pos": [
+        1.25,
+        4.3,
+        -3.7
+       ],
+       "target": [
+        1.5,
+        4.0,
+        -1.15
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      0.9,
+      2,
+      -0.9
+     ],
+     "extent": 26
+    },
+    "motionBlur": "auto",
+    "vfx": [
+     {
+      "type": "water",
+      "pos": [
+       2.0,
+       0.045,
+       -6.0
+      ],
+      "size": [
+       74,
+       74
+      ],
+      "deep": "#5e4f38",
+      "light": "#7a6c50",
+      "line": "#9a8c70",
+      "foam": "#b4a68c",
+      "foamAmount": 0.02,
+      "lineAmount": 0.3,
+      "flow": 0.5,
+      "scale": 0.62
+     },
+     {
+      "type": "water",
+      "pos": [
+       7.5,
+       0.3,
+       -6.0
+      ],
+      "size": [
+       15.2,
+       74
+      ],
+      "deep": "#6a5a3e",
+      "light": "#8a7a58",
+      "line": "#b4a888",
+      "foam": "#c8bda4",
+      "foamAmount": 0.05,
+      "lineAmount": 0.5,
+      "flow": 0.85,
+      "scale": 0.5
+     }
+    ]
+   },
+   {
+    "id": "s09b_pulled",
+    "frames": 120,
+    "set": "stairStreet",
+    "setParams": {
+     "lamps": true
+    },
+    "look": "RAIN_OVERCAST",
+    "actors": [
+     {
+      "character": "pip",
+      "pos": [
+       1.35,
+       -1.2
+      ],
+      "yaw": -40,
+      "faces": [
+       {
+        "f": 0,
+        "v": "hollowShock"
+       },
+       {
+        "f": 50,
+        "v": "worried"
+       }
+      ],
+      "clips": [
+       {
+        "clip": "walk",
+        "at": 20
+       }
+      ],
+      "path": [
+       {
+        "f": 0,
+        "pos": [
+         1.35,
+         -1.2
+        ]
+       },
+       {
+        "f": 110,
+        "pos": [
+         0.3,
+         0.25
+        ]
+       },
+       {
+        "f": 119,
+        "pos": [
+         0.3,
+         0.25
+        ]
+       }
+      ],
+      "y": 0.14
+     }
+    ],
+    "camera": {
+     "fov": 47,
+     "keys": [
+      {
+       "f": 0,
+       "pos": [
+        6.4,
+        4.8,
+        0.6
+       ],
+       "target": [
+        0.2,
+        3.4,
+        0.4
+       ]
+      },
+      {
+       "f": 119,
+       "pos": [
+        5.9,
+        4.8,
+        0.4
+       ],
+       "target": [
+        0.2,
+        3.4,
+        0.4
+       ],
+       "ease": "linear"
+      }
+     ]
+    },
+    "shadow": {
+     "focus": [
+      0.6,
+      2,
+      -0.6
+     ],
+     "extent": 30
+    },
+    "motionBlur": "auto",
+    "vfx": [
+     {
+      "type": "water",
+      "pos": [
+       2.0,
+       0.045,
+       -6.0
+      ],
+      "size": [
+       74,
+       74
+      ],
+      "deep": "#5e4f38",
+      "light": "#7a6c50",
+      "line": "#9a8c70",
+      "foam": "#b4a68c",
+      "foamAmount": 0.02,
+      "lineAmount": 0.3,
+      "flow": 0.5,
+      "scale": 0.62
+     },
+     {
+      "type": "water",
+      "pos": [
+       7.5,
+       0.3,
+       -6.0
+      ],
+      "size": [
+       15.2,
+       74
+      ],
+      "deep": "#6a5a3e",
+      "light": "#8a7a58",
+      "line": "#b4a888",
+      "foam": "#c8bda4",
+      "foamAmount": 0.05,
+      "lineAmount": 0.5,
+      "flow": 0.85,
+      "scale": 0.5
+     }
+    ]
+   }
+  ],
+  "cast": {
+   "pip": {
+    "skin": "#d9a27a",
+    "hair": {
+     "style": "bun",
+     "color": "#2a6f6a"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#e6e1d4"
+     },
+     "sleeves": {
+      "color": "#e6e1d4",
+      "cuff": "#8a7a66"
+     },
+     "legs": {
+      "color": "#5a6472",
+      "shoes": "#2a2a30"
+     }
+    }
+   },
+   "nana": {
+    "skin": "#b98562",
+    "hair": {
+     "style": "headscarf",
+     "color": "#455c6b"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "stripes",
+      "color": "#8a5a52",
+      "color2": "#e6d8c2",
+      "bands": 6
+     },
+     "sleeves": {
+      "color": "#8a5a52"
+     },
+     "legs": {
+      "color": "#4a3a50",
+      "shoes": "#f2f0ee"
+     }
+    }
+   },
+   "am": {
+    "skin": "#a8785a",
+    "hair": {
+     "style": "tufts",
+     "color": "#d8d2c6"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#d8cfbe"
+     },
+     "sleeves": {
+      "color": "#d8cfbe",
+      "length": 0.72
+     },
+     "legs": {
+      "color": "#6a6058",
+      "shoes": "#3a3630"
+     }
+    }
+   },
+   "mariam": {
+    "skin": "#e2b48e",
+    "hair": {
+     "style": "ponytail",
+     "color": "#3a2418"
+    },
+    "outfit": {
+     "torso": {
+      "kind": "plain",
+      "color": "#c8564a"
+     },
+     "sleeves": {
+      "color": "#c8564a",
+      "length": 0.5,
+      "cuff": "#e6d8c2"
+     },
+     "legs": {
+      "color": "#7a3230",
+      "shoes": "#f2f0ee"
+     }
+    }
+   }
+  }
+ },
+ "captions": []
+}
